@@ -1,0 +1,142 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL coins",
+  ".type": "module",
+  ".description": "Registers the coin setting and the Coins menu and applies the stored coin set to pf1. Coin config is written at init because pf1 reads it lazily and pre-localizes the coin labels at i18nInit, so abbreviations go in as literal text; PF1.Currency.Abbr, Full and Inline translations are added at i18nInit for pf1's templates. A stored set that fails validation is ignored with a console warning.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Coins/main.mjs",
+  ".sourceHash": "3ccf2293ae2d6c4e52fa8b0f6df58f0a650fb4166873de792775755e7f1cc948",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "COINS_MENU",
+          "imported": "COINS_MENU"
+        },
+        {
+          "local": "COINS_SETTING",
+          "imported": "COINS_SETTING"
+        },
+        {
+          "local": "REQUIRED_COIN",
+          "imported": "REQUIRED_COIN"
+        },
+        {
+          "local": "coinProblems",
+          "imported": "coinProblems"
+        },
+        {
+          "local": "smallestCoinWorth",
+          "imported": "smallestCoinWorth"
+        },
+        {
+          "local": "storedCoins",
+          "imported": "storedCoins"
+        }
+      ]
+    },
+    {
+      ".from": "./config.mjs",
+      ".names": [
+        {
+          "local": "CoinConfig",
+          "imported": "CoinConfig"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "lang/en.json"
+  ],
+  "activeCoins": {
+    ".name": "activeCoins",
+    ".type": "function",
+    ".description": "The stored coin set when it passes validation, otherwise null.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module",
+    ".calls": [
+      "storedCoins",
+      "coinProblems"
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "object|null",
+      ".description": "Coin set or null."
+    }
+  },
+  "applyCoins": {
+    ".name": "applyCoins",
+    ".type": "function",
+    ".description": "Writes pf1.config.currencies (upper-case abbreviations), currency.rate (worth in the smallest coin, smallest coin left out), currency.base and currency.standard (the price coin). Prices keep their numbers, so changing the price coin is a rename of the unit.",
+    ".descriptionSource": "reviewed",
+    ".line": 14,
+    ".access": "module",
+    ".calls": [
+      "activeCoins",
+      "smallestCoinWorth"
+    ],
+    ".effects": [
+      "Replaces pf1's currency config."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "applyCoinLabels": {
+    ".name": "applyCoinLabels",
+    ".type": "function",
+    ".description": "Sets PF1.Currency.Abbr, Full and Inline translations for each coin. When gp is worth more than the price coin, Inline.gp is pointed at the price coin: pf1 templates label prices with Inline.gp, and pf1's coin formatter never shows coins worth more than the price coin.",
+    ".descriptionSource": "reviewed",
+    ".line": 25,
+    ".access": "module",
+    ".calls": [
+      "activeCoins",
+      "smallestCoinWorth"
+    ],
+    ".effects": [
+      "Adds translations to game.i18n.translations."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "registerCoins": {
+    ".name": "registerCoins",
+    ".type": "function",
+    ".description": "Registers the coins world setting and the GM-only Coins menu, applies the coin set and queues the labels for i18nInit.",
+    ".descriptionSource": "reviewed",
+    ".line": 41,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "game.settings.register",
+      "game.settings.registerMenu",
+      "applyCoins"
+    ],
+    ".effects": [
+      "Registers a setting and a menu.",
+      "Registers a one-time i18nInit hook."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

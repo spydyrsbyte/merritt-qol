@@ -1,0 +1,79 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL picks",
+  ".type": "module",
+  ".description": "Registers pick supplements.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Picks/main.mjs",
+  ".sourceHash": "be2e919f0705441be0d473796907e865d92a738f756d43236b065acf21b665d4",
+  ".imports": [
+    {
+      ".from": "./adapt.mjs",
+      ".names": [
+        {
+          "local": "registerAdapting",
+          "imported": "registerAdapting"
+        }
+      ]
+    },
+    {
+      ".from": "./browser.mjs",
+      ".names": [
+        {
+          "local": "registerNeedsFilter",
+          "imported": "registerNeedsFilter"
+        }
+      ]
+    },
+    {
+      ".from": "./links.mjs",
+      ".names": [
+        {
+          "local": "registerPickLinks",
+          "imported": "registerPickLinks"
+        }
+      ]
+    },
+    {
+      ".from": "./listing.mjs",
+      ".names": [
+        {
+          "local": "registerPickListing",
+          "imported": "registerPickListing"
+        }
+      ]
+    },
+    {
+      ".from": "./waiting.mjs",
+      ".names": [
+        {
+          "local": "registerWaiting",
+          "imported": "registerWaiting"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/merritt-qol.js",
+    "scripts/QOL/Picks/adapt.mjs",
+    "scripts/QOL/Picks/browser.mjs",
+    "scripts/QOL/Picks/waiting.mjs",
+    "scripts/QOL/Picks/listing.mjs",
+    "scripts/QOL/Picks/links.mjs"
+  ],
+  "registerPicks": {
+    ".name": "registerPicks",
+    ".type": "function",
+    ".description": "Registers the browser filter, the adaptation of new items, the waiting pick, the actor listing and the item sheet rows.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

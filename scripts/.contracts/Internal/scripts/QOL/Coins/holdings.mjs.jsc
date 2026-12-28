@@ -1,0 +1,244 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL removed coin conversion",
+  ".type": "module",
+  ".description": "Converts coins being removed into the remaining coins on every document that holds them: world actors and their items, world items, unlinked token deltas and actors in world Actor compendiums. Covers both system.currency and system.altCurrency. Old worth comes from pf1's live currency config; gp, present in both coin sets, anchors the old and new worth.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Coins/holdings.mjs",
+  ".sourceHash": "cda5ea9ec58fa7c311dbff3631f492e3f3614876cd385d9e22397d1d4bcba95b",
+  ".imports": [
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "REQUIRED_COIN",
+          "imported": "REQUIRED_COIN"
+        },
+        {
+          "local": "smallestCoinWorth",
+          "imported": "smallestCoinWorth"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [],
+  "HOLDING_PATHS": {
+    ".name": "HOLDING_PATHS",
+    ".type": "constant",
+    ".description": "System paths that hold coins: currency and altCurrency (weightless).",
+    ".descriptionSource": "reviewed",
+    ".line": 3,
+    ".access": "module",
+    ".valueType": "string[]"
+  },
+  "currentWorth": {
+    ".name": "currentWorth",
+    ".type": "function",
+    ".description": "Worth of each coin in pf1's current config, in its smallest coin.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module",
+    ".parameters": [],
+    ".return": {
+      ".type": "Record<string, number>",
+      ".description": "Worth by coin key."
+    }
+  },
+  "convertedCounts": {
+    ".name": "convertedCounts",
+    ".type": "function",
+    ".description": "Re-expresses the removed coins of one holding in the new coins, most valuable first. Value below the new smallest coin is dropped.",
+    ".descriptionSource": "reviewed",
+    ".line": 10,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "holding",
+        ".type": "object",
+        ".description": "Coin counts by key."
+      },
+      {
+        ".name": "removed",
+        ".type": "string[]",
+        ".description": "Removed coin keys."
+      },
+      {
+        ".name": "oldWorth",
+        ".type": "object",
+        ".description": "Old worth by key."
+      },
+      {
+        ".name": "coins",
+        ".type": "object[]",
+        ".description": "Coins, most valuable first: key, name, abbreviation, nextCoinCount."
+      }
+    ],
+    ".return": {
+      ".type": "Record<string, number>",
+      ".description": "Coins to add, by key."
+    }
+  },
+  "holdingUpdate": {
+    ".name": "holdingUpdate",
+    ".type": "function",
+    ".description": "Builds an update that adds the converted coins and deletes the removed keys from each holding path.",
+    ".descriptionSource": "reviewed",
+    ".line": 23,
+    ".access": "module",
+    ".calls": [
+      "convertedCounts"
+    ],
+    ".parameters": [
+      {
+        ".name": "source",
+        ".type": "object",
+        ".description": "System source data."
+      },
+      {
+        ".name": "removed",
+        ".type": "string[]",
+        ".description": "Removed coin keys."
+      },
+      {
+        ".name": "oldWorth",
+        ".type": "object",
+        ".description": "Old worth by key."
+      },
+      {
+        ".name": "coins",
+        ".type": "object[]",
+        ".description": "Coins, most valuable first: key, name, abbreviation, nextCoinCount."
+      }
+    ],
+    ".return": {
+      ".type": "object|null",
+      ".description": "Update data, or null when nothing holds a removed coin."
+    }
+  },
+  "itemUpdates": {
+    ".name": "itemUpdates",
+    ".type": "function",
+    ".description": "Builds embedded item updates for item sources that hold removed coins.",
+    ".descriptionSource": "reviewed",
+    ".line": 34,
+    ".access": "module",
+    ".calls": [
+      "holdingUpdate"
+    ],
+    ".parameters": [
+      {
+        ".name": "items",
+        ".type": "object[]",
+        ".description": "Item source data."
+      },
+      {
+        ".name": "removed",
+        ".type": "string[]",
+        ".description": "Removed coin keys."
+      },
+      {
+        ".name": "oldWorth",
+        ".type": "object",
+        ".description": "Old worth by key."
+      },
+      {
+        ".name": "coins",
+        ".type": "object[]",
+        ".description": "Coins, most valuable first: key, name, abbreviation, nextCoinCount."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Item updates with _id."
+    }
+  },
+  "collectHoldings": {
+    ".name": "collectHoldings",
+    ".type": "function",
+    ".description": "Finds every document holding a removed coin and prepares its update. Changes in locked world compendiums are dropped and their labels returned.",
+    ".descriptionSource": "reviewed",
+    ".line": 41,
+    ".access": "module",
+    ".async": true,
+    ".calls": [
+      "holdingUpdate",
+      "itemUpdates",
+      "CompendiumCollection#getDocuments"
+    ],
+    ".parameters": [
+      {
+        ".name": "removed",
+        ".type": "string[]",
+        ".description": "Removed coin keys."
+      },
+      {
+        ".name": "oldWorth",
+        ".type": "object",
+        ".description": "Old worth by key."
+      },
+      {
+        ".name": "coins",
+        ".type": "object[]",
+        ".description": "Coins, most valuable first: key, name, abbreviation, nextCoinCount."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<object>",
+      ".description": "{ changes: { label, count?, apply }[], lockedPacks: string[] }."
+    }
+  },
+  "holdingList": {
+    ".name": "holdingList",
+    ".type": "function",
+    ".description": "HTML list of the affected documents for the confirmation dialog.",
+    ".descriptionSource": "reviewed",
+    ".line": 79,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "changes",
+        ".type": "object[]",
+        ".description": "Prepared changes."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "HTML."
+    }
+  },
+  "convertRemovedCoins": {
+    ".name": "convertRemovedCoins",
+    ".type": "function",
+    ".description": "Shows the affected documents and, once confirmed, converts their removed coins. Refuses with an error when a locked world compendium holds removed coins.",
+    ".descriptionSource": "reviewed",
+    ".line": 84,
+    ".access": "internal",
+    ".exported": true,
+    ".async": true,
+    ".calls": [
+      "collectHoldings",
+      "DialogV2.confirm",
+      "ui.notifications.error"
+    ],
+    ".effects": [
+      "Updates actors, items and token deltas that hold removed coins."
+    ],
+    ".parameters": [
+      {
+        ".name": "removed",
+        ".type": "string[]",
+        ".description": "Removed coin keys."
+      },
+      {
+        ".name": "coins",
+        ".type": "object[]",
+        ".description": "Coins, most valuable first: key, name, abbreviation, nextCoinCount."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<boolean>",
+      ".description": "False when cancelled or refused; true otherwise."
+    }
+  }
+}

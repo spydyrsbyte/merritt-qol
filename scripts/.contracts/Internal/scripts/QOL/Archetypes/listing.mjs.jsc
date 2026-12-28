@@ -1,0 +1,267 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL archetype listing",
+  ".type": "module",
+  ".description": "Shows a class's archetypes on its sheet and on the actor sheets.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Archetypes/listing.mjs",
+  ".sourceHash": "587ca147557e02f8ff85365774c01c04d8a97e2907b380bd8b22f1b5d6df8292",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "ARCHETYPE_TYPE",
+          "imported": "ARCHETYPE_TYPE"
+        },
+        {
+          "local": "archetypesOf",
+          "imported": "archetypesOf"
+        },
+        {
+          "local": "classByTag",
+          "imported": "classByTag"
+        }
+      ]
+    },
+    {
+      ".from": "./picker.mjs",
+      ".names": [
+        {
+          "local": "activatePicker",
+          "imported": "activatePicker"
+        },
+        {
+          "local": "archetypeChoices",
+          "imported": "archetypeChoices"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "templates/archetype/class-tab.hbs",
+    "templates/archetype/actor-rows.hbs",
+    "styles/merritt-qol.css",
+    "lang/en.json"
+  ],
+  "TAB_ID": {
+    ".name": "TAB_ID",
+    ".type": "constant",
+    ".description": "Tab ID on class sheets.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "GROUP": {
+    ".name": "GROUP",
+    ".type": "constant",
+    ".description": "Tab group.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "TAB_TEMPLATE": {
+    ".name": "TAB_TEMPLATE",
+    ".type": "constant",
+    ".description": "Class tab template.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "ROWS_TEMPLATE": {
+    ".name": "ROWS_TEMPLATE",
+    ".type": "constant",
+    ".description": "Actor sheet rows template.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "renders": {
+    ".name": "renders",
+    ".type": "constant",
+    ".description": "Latest render number per sheet, so that an older render does not overwrite a newer one.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "module",
+    ".valueType": "WeakMap<object, number>"
+  },
+  "nextToken": {
+    ".name": "nextToken",
+    ".type": "function",
+    ".description": "Starts a new render number for a sheet.",
+    ".descriptionSource": "reviewed",
+    ".line": 11,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "sheet",
+        ".type": "ApplicationV2",
+        ".description": "Rendered sheet."
+      }
+    ],
+    ".return": {
+      ".type": "number",
+      ".description": "Render number."
+    }
+  },
+  "archetypeEntry": {
+    ".name": "archetypeEntry",
+    ".type": "function",
+    ".description": "Template data of an archetype.",
+    ".descriptionSource": "reviewed",
+    ".line": 17,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Archetype Item."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "{id, uuid, name, img, features}."
+    }
+  },
+  "htmlElement": {
+    ".name": "htmlElement",
+    ".type": "function",
+    ".description": "Parses HTML.",
+    ".descriptionSource": "reviewed",
+    ".line": 27,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "html",
+        ".type": "string",
+        ".description": "HTML."
+      }
+    ],
+    ".return": {
+      ".type": "DocumentFragment",
+      ".description": "Content."
+    }
+  },
+  "injectClassTab": {
+    ".name": "injectClassTab",
+    ".type": "function",
+    ".description": "Adds the Archetypes tab, with the archetype picker, to the sheet of a class on an actor.",
+    ".descriptionSource": "reviewed",
+    ".line": 33,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "sheet",
+        ".type": "ApplicationV2",
+        ".description": "Rendered sheet."
+      },
+      {
+        ".name": "element",
+        ".type": "HTMLElement",
+        ".description": "Sheet element."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when done."
+    },
+    ".calls": [
+      "archetypesOf",
+      "foundry.applications.handlebars.renderTemplate",
+      "archetypeChoices",
+      "activatePicker"
+    ],
+    ".effects": [
+      "Changes the sheet's DOM."
+    ]
+  },
+  "injectActorRows": {
+    ".name": "injectActorRows",
+    ".type": "function",
+    ".description": "Lists each class's archetypes under it on an actor sheet.",
+    ".descriptionSource": "reviewed",
+    ".line": 65,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "sheet",
+        ".type": "ApplicationV2",
+        ".description": "Rendered sheet."
+      },
+      {
+        ".name": "element",
+        ".type": "HTMLElement",
+        ".description": "Sheet element."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when done."
+    },
+    ".calls": [
+      "archetypesOf",
+      "foundry.applications.handlebars.renderTemplate"
+    ],
+    ".effects": [
+      "Changes the sheet's DOM."
+    ]
+  },
+  "rerenderClassSheet": {
+    ".name": "rerenderClassSheet",
+    ".type": "function",
+    ".description": "Renders the open class sheet again when one of its archetypes changes.",
+    ".descriptionSource": "reviewed",
+    ".line": 82,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Changed Item."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".calls": [
+      "classByTag"
+    ]
+  },
+  "registerArchetypeListing": {
+    ".name": "registerArchetypeListing",
+    ".type": "function",
+    ".description": "Registers the listing hooks.",
+    ".descriptionSource": "reviewed",
+    ".line": 89,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".calls": [
+      "Hooks.on"
+    ],
+    ".effects": [
+      "Registers class, character and NPC sheet render hooks and Item create, update and delete hooks."
+    ]
+  }
+}

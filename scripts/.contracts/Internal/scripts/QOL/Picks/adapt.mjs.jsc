@@ -1,0 +1,225 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL pick adaptation",
+  ".type": "module",
+  ".description": "Changes a new feature to fit the pick it fills: supplements left out, abilities swapped, and tokens such as %energy% filled from the actor's features.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Picks/adapt.mjs",
+  ".sourceHash": "b4be3910e9f63b5e83c172d451869141fefd537ad206712259f2bbec6b1a69ff",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "../Archetypes/data.mjs",
+      ".names": [
+        {
+          "local": "sourceUuid",
+          "imported": "sourceUuid"
+        },
+        {
+          "local": "uniformUuid",
+          "imported": "uniformUuid"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "PICK_TYPE",
+          "imported": "PICK_TYPE"
+        },
+        {
+          "local": "pickOf",
+          "imported": "pickOf"
+        }
+      ]
+    },
+    {
+      ".from": "./waiting.mjs",
+      ".names": [
+        {
+          "local": "claimPick",
+          "imported": "claimPick"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/Picks/data.mjs",
+    "scripts/QOL/Picks/waiting.mjs"
+  ],
+  "TOKENS_FLAG": {
+    ".name": "TOKENS_FLAG",
+    ".type": "constant",
+    ".description": "Flag that holds the token texts a feature supplies.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module"
+  },
+  "TOKEN": {
+    ".name": "TOKEN",
+    ".type": "constant",
+    ".description": "Finds tokens.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module"
+  },
+  "givingPick": {
+    ".name": "givingPick",
+    ".type": "function",
+    ".description": "The filled row whose item gives this one as a supplement.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      }
+    ],
+    ".return": {
+      ".type": "object|null",
+      ".description": "Parent and row."
+    }
+  },
+  "withoutSupplements": {
+    ".name": "withoutSupplements",
+    ".type": "function",
+    ".description": "Drops supplements by the start of their name.",
+    ".descriptionSource": "reviewed",
+    ".line": 20,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      },
+      {
+        ".name": "names",
+        ".type": "string[]",
+        ".description": "Name starts."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".effects": [
+      "Updates the source of the item."
+    ]
+  },
+  "rewrite": {
+    ".name": "rewrite",
+    ".type": "function",
+    ".description": "Changes the text of an item's system data, except description and links, and of its flags.",
+    ".descriptionSource": "reviewed",
+    ".line": 26,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      },
+      {
+        ".name": "change",
+        ".type": "Function",
+        ".description": "Takes and returns the JSON text."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".effects": [
+      "Updates the source of the item."
+    ]
+  },
+  "swapAbilities": {
+    ".name": "swapAbilities",
+    ".type": "function",
+    ".description": "Puts one ability in the place of another in formulas and actions.",
+    ".descriptionSource": "reviewed",
+    ".line": 31,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      },
+      {
+        ".name": "swaps",
+        ".type": "object",
+        ".description": "New ability by old ability."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "fillTokens": {
+    ".name": "fillTokens",
+    ".type": "function",
+    ".description": "Fills the tokens the actor's features know, description included.",
+    ".descriptionSource": "reviewed",
+    ".line": 36,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "adaptItem": {
+    ".name": "adaptItem",
+    ".type": "function",
+    ".description": "Claims the pick and adapts the item.",
+    ".descriptionSource": "reviewed",
+    ".line": 47,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "registerAdapting": {
+    ".name": "registerAdapting",
+    ".type": "function",
+    ".description": "Registers the item hook.",
+    ".descriptionSource": "reviewed",
+    ".line": 56,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

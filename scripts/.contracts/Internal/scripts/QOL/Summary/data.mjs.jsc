@@ -1,0 +1,144 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL summary data",
+  ".type": "module",
+  ".description": "Bench-Pressing data: Paizo's Monster Statistics by CR for CR 1–20 (HP, AC, low attack, primary ability DC, poor save; the average monster whose CR equals the character's level), the Core Rulebook wealth by level table, wealth colour bands, and the threshold formulas. Attack Blue/Green/Orange need 2+/7+/11+ against the monster's AC; AC is hit by the monster's low attack only on 20/15+/11+; saves succeed on 2+/7+/11+ against its primary DC; spell DCs make its poor save need 17+/14+/11+; expected damage per round is 50%/25%/16.5% of its HP; skills are level+10/level+5 with no Orange; wealth is 125%/90%/60% of the target. Anything below Orange is Red.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Summary/data.mjs",
+  ".sourceHash": "3188ffee872b6541f0529c36e293b1e5924b11d9bdbd483689f32e18ce6203de",
+  ".imports": [],
+  ".relatedSources": [
+    "templates/summary.hbs",
+    "lang/en.json",
+    "styles/merritt-qol.css"
+  ],
+  "TIERS": {
+    ".name": "TIERS",
+    ".type": "constant",
+    ".description": "Tier keys, best first: blue, green, orange, red.",
+    ".descriptionSource": "reviewed",
+    ".line": 1,
+    ".access": "module",
+    ".exported": true,
+    ".valueType": "string[]"
+  },
+  "MONSTER_STATS": {
+    ".name": "MONSTER_STATS",
+    ".type": "constant",
+    ".description": "Monster Statistics by CR rows for CR 1–20.",
+    ".descriptionSource": "reviewed",
+    ".line": 3,
+    ".access": "module",
+    ".exported": true,
+    ".valueType": "object[]"
+  },
+  "WEALTH_BY_LEVEL": {
+    ".name": "WEALTH_BY_LEVEL",
+    ".type": "constant",
+    ".description": "Wealth by level in the standard coin, index level−1; level 1 is null (class starting wealth is used).",
+    ".descriptionSource": "reviewed",
+    ".line": 26,
+    ".access": "module",
+    ".exported": true,
+    ".valueType": "(number|null)[]"
+  },
+  "WEALTH_BANDS": {
+    ".name": "WEALTH_BANDS",
+    ".type": "constant",
+    ".description": "Share of the wealth target for Blue, Green and Orange.",
+    ".descriptionSource": "reviewed",
+    ".line": 31,
+    ".access": "module",
+    ".exported": true,
+    ".valueType": "object"
+  },
+  "benchmarkLevel": {
+    ".name": "benchmarkLevel",
+    ".type": "function",
+    ".description": "Level clamped to the table, 1–20.",
+    ".descriptionSource": "reviewed",
+    ".line": 33,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "level",
+        ".type": "number",
+        ".description": "Character level."
+      }
+    ],
+    ".return": {
+      ".type": "number",
+      ".description": "Table level."
+    }
+  },
+  "benchmarks": {
+    ".name": "benchmarks",
+    ".type": "function",
+    ".description": "Monster row and Blue/Green/Orange thresholds for attack, AC, save, spell DC, damage and skill.",
+    ".descriptionSource": "reviewed",
+    ".line": 37,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "benchmarkLevel"
+    ],
+    ".parameters": [
+      {
+        ".name": "level",
+        ".type": "number",
+        ".description": "Character level."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "{ monster, attack, ac, save, spellDC, damage, skill }."
+    }
+  },
+  "wealthThresholds": {
+    ".name": "wealthThresholds",
+    ".type": "function",
+    ".description": "Blue/Green/Orange wealth thresholds for a target; null without a target.",
+    ".descriptionSource": "reviewed",
+    ".line": 50,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "target",
+        ".type": "number|null",
+        ".description": "Wealth target."
+      }
+    ],
+    ".return": {
+      ".type": "object|null",
+      ".description": "Thresholds."
+    }
+  },
+  "tierOf": {
+    ".name": "tierOf",
+    ".type": "function",
+    ".description": "First tier whose threshold the number meets, else red; a null Orange threshold is skipped. Null without thresholds or a finite number.",
+    ".descriptionSource": "reviewed",
+    ".line": 55,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "number",
+        ".type": "number",
+        ".description": "Value."
+      },
+      {
+        ".name": "thresholds",
+        ".type": "object|null",
+        ".description": "{ blue, green, orange }."
+      }
+    ],
+    ".return": {
+      ".type": "string|null",
+      ".description": "Tier."
+    }
+  }
+}

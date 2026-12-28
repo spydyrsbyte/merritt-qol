@@ -1,0 +1,13 @@
+<section class="merritt-qol-actor-tabs">
+  <p class="hint">{{localize "MERRITT_QOL.ActorOptions.Menu.Intro"}}</p>
+  <ol class="merritt-qol-actor-tab-list">
+    {{#each rows}}
+    <li data-index="{{index}}" draggable="true">
+      <i class="fa-solid fa-grip-vertical merritt-qol-drag-handle" inert></i>
+      <i class="{{icon}} fa-fw" inert></i>
+      <label>{{label}}</label>
+      <input type="checkbox" data-index="{{index}}" {{checked enabled}}>
+    </li>
+    {{/each}}
+  </ol>
+</section>

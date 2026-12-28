@@ -1,0 +1,141 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL logging menu",
+  ".type": "module",
+  ".description": "Logging settings window and menu registration.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Logging/config.mjs",
+  ".sourceHash": "75cdc90873825247cf97f266a0d6fc5ca4ba99b6c45fc7a4d15e2cbfa58c19d4",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "LOGGING_MENU",
+          "imported": "LOGGING_MENU"
+        },
+        {
+          "local": "LOGGING_SETTINGS",
+          "imported": "LOGGING_SETTINGS"
+        },
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        },
+        {
+          "local": "setting",
+          "imported": "setting"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "templates/logging-config.hbs"
+  ],
+  "LoggingConfig": {
+    ".name": "LoggingConfig",
+    ".type": "class",
+    ".description": "Logging settings window. Shows each logging setting as a form group built from the setting's data field and saves them on submit.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "internal",
+    ".extends": "HandlebarsApplicationMixin(ApplicationV2)",
+    "DEFAULT_OPTIONS": {
+      ".name": "DEFAULT_OPTIONS",
+      ".type": "property",
+      ".description": "Form window options; closes on submit.",
+      ".static": true,
+      ".line": 6,
+      ".access": "public"
+    },
+    "PARTS": {
+      ".name": "PARTS",
+      ".type": "property",
+      ".description": "The logging template and the generic form footer.",
+      ".static": true,
+      ".line": 15,
+      ".access": "public"
+    },
+    "_prepareContext": {
+      ".name": "_prepareContext",
+      ".type": "method",
+      ".description": "Adds the form groups for the logging settings and the Save button.",
+      ".descriptionSource": "reviewed",
+      ".line": 20,
+      ".access": "protected",
+      ".async": true,
+      ".parameters": [
+        {
+          ".name": "options",
+          ".type": "object",
+          ".description": "Render options."
+        }
+      ],
+      ".return": {
+        ".type": "Promise<object>",
+        ".description": "Render context."
+      },
+      ".calls": [
+        "DataField#toFormGroup",
+        "setting"
+      ]
+    },
+    "onSubmit": {
+      ".name": "onSubmit",
+      ".type": "method",
+      ".description": "Saves each logging setting present in the submitted form.",
+      ".descriptionSource": "reviewed",
+      ".static": true,
+      ".async": true,
+      ".line": 32,
+      ".access": "public",
+      ".parameters": [
+        {
+          ".name": "event",
+          ".type": "SubmitEvent",
+          ".description": "Submit event."
+        },
+        {
+          ".name": "form",
+          ".type": "HTMLFormElement",
+          ".description": "Form."
+        },
+        {
+          ".name": "formData",
+          ".type": "FormDataExtended",
+          ".description": "Form data."
+        }
+      ],
+      ".return": {
+        ".type": "Promise<void>",
+        ".description": "Resolves when saved."
+      },
+      ".calls": [
+        "game.settings.set"
+      ],
+      ".effects": [
+        "Writes world settings."
+      ]
+    }
+  },
+  "registerLoggingMenu": {
+    ".name": "registerLoggingMenu",
+    ".type": "function",
+    ".description": "Registers the GM-only Logging menu in the module settings.",
+    ".descriptionSource": "reviewed",
+    ".line": 40,
+    ".access": "internal",
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".calls": [
+      "game.settings.registerMenu"
+    ],
+    ".effects": [
+      "Registers a settings menu."
+    ]
+  }
+}

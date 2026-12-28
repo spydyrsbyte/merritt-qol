@@ -1,0 +1,141 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL script call categories",
+  ".type": "module",
+  ".description": "Script call categories merritt-qol adds to pf1's script call registry (pf1.registry.scriptCalls), so they show in pf1's own script call editor. Six roll categories (Attack, Damage, Action, D20, Skill, Save) are each tied to one pf1 hook; Custom runs on a hook the script call names. Attack, Damage and Action are offered on passive items and on attack, spell and consumable items, which only run them while being used; the others are offered on passive items only.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Scripts/categories.mjs",
+  ".sourceHash": "89a3604c05991c11b93b0ca5679f000b6eb363921abd86490dbb819ce4d3a186",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "lang/en.json"
+  ],
+  "PASSIVE_ITEM_TYPES": {
+    ".name": "PASSIVE_ITEM_TYPES",
+    ".type": "constant",
+    ".description": "Item types whose scripts run while active on the actor: feat, buff, equipment, weapon, loot, implant, class.",
+    ".descriptionSource": "reviewed",
+    ".line": 3,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string[]"
+  },
+  "USED_ITEM_TYPES": {
+    ".name": "USED_ITEM_TYPES",
+    ".type": "constant",
+    ".description": "Item types whose scripts run only while that item is being used: attack, spell, consumable.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string[]"
+  },
+  "SCRIPT_VARIABLES": {
+    ".name": "SCRIPT_VARIABLES",
+    ".type": "constant",
+    ".description": "Variables every script gets, in order: item (the script's item), actor, token, usedItem (the item being used, or null), hook (hook name), args (hook arguments).",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string[]"
+  },
+  "CUSTOM_CATEGORY": {
+    ".name": "CUSTOM_CATEGORY",
+    ".type": "constant",
+    ".description": "ID of the Custom category: merritt-qol-custom.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string"
+  },
+  "actorFrom": {
+    ".name": "actorFrom",
+    ".type": "function",
+    ".description": "The actor a hook's subject argument is, or belongs to; falls back to the roll's chat speaker. pf1 12.1 passes the actor's parent rather than the actor from one of its save roll paths, so the speaker fallback is needed there.",
+    ".descriptionSource": "reviewed",
+    ".line": 15,
+    ".access": "module",
+    ".calls": [
+      "ChatMessage.getSpeakerActor"
+    ],
+    ".parameters": [
+      {
+        ".name": "subject",
+        ".type": "any",
+        ".description": "Hook argument."
+      },
+      {
+        ".name": "speaker",
+        ".type": "object",
+        ".description": "Chat speaker data, optional."
+      }
+    ],
+    ".return": {
+      ".type": "Actor|null",
+      ".description": "Actor."
+    }
+  },
+  "ROLL_CATEGORIES": {
+    ".name": "ROLL_CATEGORIES",
+    ".type": "constant",
+    ".description": "The six roll categories. Each has id, key (lang key part), hook, usedItems (Attack, Damage, Action), cancelable (D20, Skill, Save: pf1 calls these hooks with Hooks.call), variables (names added after SCRIPT_VARIABLES), and read(...hookArgs) returning { actor, usedItem, values }. Hooks: Attack pf1.action.attack.configure (actionUse, attackConfig, rollOptions, rollData, parts, changes, options); Damage pf1.action.damage.configure (actionUse, options, rollData, parts, changes); Action pf1.action.configure (actionUse); D20 pf1.roll.d20.configure (roll, options); Skill pf1.roll.skill.configure (skillId, rollOptions); Save pf1.roll.save.configure (saveId, rollOptions).",
+    ".descriptionSource": "reviewed",
+    ".line": 21,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "object[]"
+  },
+  "registerScriptCategories": {
+    ".name": "registerScriptCategories",
+    ".type": "function",
+    ".description": "Registers the six roll categories and Custom in pf1.registry.scriptCalls under the merritt-qol namespace, with localized names and info text.",
+    ".descriptionSource": "reviewed",
+    ".line": 80,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "pf1.registry.scriptCalls.register"
+    ],
+    ".effects": [
+      "Adds script call categories to pf1's registry."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "TURN_VARIABLES": {
+    ".name": "TURN_VARIABLES",
+    ".type": "constant",
+    ".description": "Variables of the turn categories, after SCRIPT_VARIABLES.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string[]"
+  },
+  "TURN_CATEGORIES": {
+    ".name": "TURN_CATEGORIES",
+    ".type": "constant",
+    ".description": "Script category IDs for Combat Start, Turn Start, Turn End and Combat End.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "object"
+  }
+}

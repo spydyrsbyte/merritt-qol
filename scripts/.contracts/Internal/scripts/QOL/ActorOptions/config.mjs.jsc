@@ -1,0 +1,60 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL actor option tabs window",
+  ".type": "module",
+  ".description": "Actor Option Tabs window (ApplicationV2 form). Lists the registered tabs in the player's order with icon, label and an enabled checkbox; rows are reordered by dragging (native HTML drag and drop). Saved tabs not registered now stay in the list, hidden, at their place. Reset restores registration order and enabledByDefault. Save writes the player's tab list setting.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/ActorOptions/config.mjs",
+  ".sourceHash": "b3ef4d1984a055525679a566fb4dd58b30b168e42865eb11a940806a12f1687f",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./registry.mjs",
+      ".names": [
+        {
+          "local": "TABS_SETTING",
+          "imported": "TABS_SETTING"
+        },
+        {
+          "local": "defaultTabLayout",
+          "imported": "defaultTabLayout"
+        },
+        {
+          "local": "registeredActorTab",
+          "imported": "registeredActorTab"
+        },
+        {
+          "local": "tabLayout",
+          "imported": "tabLayout"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "templates/actor-tabs-config.hbs",
+    "lang/en.json",
+    "styles/merritt-qol.css"
+  ],
+  "ActorTabsConfig": {
+    ".name": "ActorTabsConfig",
+    ".type": "class",
+    ".description": "Window class; its #draft holds the full list, hidden entries included. _prepareContext gives the shown rows with their list index; _onRender wires dragstart, dragover and drop on rows, moving the dragged entry to the drop row's index after reading the checkboxes; onResetTabs and onSubmit are the Reset and Save handlers.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "internal",
+    ".exported": true,
+    ".extends": "HandlebarsApplicationMixin(ApplicationV2)",
+    ".effects": [
+      "Writes the actorTabList user setting."
+    ]
+  }
+}

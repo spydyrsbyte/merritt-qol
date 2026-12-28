@@ -1,0 +1,46 @@
+<section class="tab features {{tabs.primary.features.cssClass}}" data-group="primary" data-tab="features">
+  <table class="merritt-qol-archetype-features">
+    <thead>
+      <tr>
+        <th class="level">{{localize "MERRITT_QOL.Archetypes.Features.Level"}}</th>
+        <th>{{localize "MERRITT_QOL.Archetypes.Features.Lost"}}</th>
+        <th>{{localize "MERRITT_QOL.Archetypes.Features.Gained"}}</th>
+        <th class="controls">
+          {{#if editable}}<a data-action="addFeature" data-tooltip="MERRITT_QOL.Archetypes.Features.Add"><i class="fa-solid fa-plus" inert></i></a>{{/if}}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each featureRows}}
+      <tr data-feature-id="{{id}}">
+        <td class="level"><input type="number" data-feature-field="level" value="{{level}}" min="1" step="1" {{disabled (not @root.editable)}}></td>
+        <td data-feature-side="lost">
+          <div class="feature-side">
+            <select data-feature-field="lost" {{disabled (not @root.editable)}}>
+              <option value=""></option>
+              {{selectOptions choices selected=lost.selected valueAttr="key" labelAttr="label"}}
+            </select>
+            {{#if lost.unlisted}}<i class="fa-solid fa-triangle-exclamation" data-tooltip="MERRITT_QOL.Archetypes.Features.NotListed"></i>{{/if}}
+            {{#if lost.uuid}}<a data-action="openDocument" data-uuid="{{lost.uuid}}" data-tooltip="{{lost.uuid}}"><i class="fa-solid fa-book" inert></i></a>{{/if}}
+          </div>
+        </td>
+        <td data-feature-side="gained">
+          <div class="feature-side">
+            {{#if gained.uuid}}
+            <a class="feature-name" data-action="openDocument" data-uuid="{{gained.uuid}}" data-tooltip="{{gained.uuid}}">{{gained.name}}</a>
+            {{#if @root.editable}}<a data-action="clearFeature" data-tooltip="MERRITT_QOL.Archetypes.Features.Clear"><i class="fa-solid fa-xmark" inert></i></a>{{/if}}
+            {{else}}
+            <span class="feature-name placeholder">{{localize "MERRITT_QOL.Archetypes.Features.DropHint"}}</span>
+            {{/if}}
+          </div>
+        </td>
+        <td class="controls">
+          {{#if @root.editable}}<a data-action="deleteFeature" data-tooltip="MERRITT_QOL.Archetypes.Features.Delete"><i class="fa-solid fa-trash" inert></i></a>{{/if}}
+        </td>
+      </tr>
+      {{else}}
+      <tr><td colspan="4"><p class="placeholder">{{localize "MERRITT_QOL.Archetypes.Features.NoRows"}}</p></td></tr>
+      {{/each}}
+    </tbody>
+  </table>
+</section>

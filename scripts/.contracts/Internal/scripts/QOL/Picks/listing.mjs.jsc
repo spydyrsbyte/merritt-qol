@@ -1,0 +1,300 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL pick listing",
+  ".type": "module",
+  ".description": "Picked items and placeholders under their parent feature on actor sheets.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Picks/listing.mjs",
+  ".sourceHash": "baa155a7024946ee92d9be10e3c83305822e9f091a479beb6f4bc04e558f9fd4",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "isDue",
+          "imported": "isDue"
+        },
+        {
+          "local": "pickKey",
+          "imported": "pickKey"
+        },
+        {
+          "local": "pickedItem",
+          "imported": "pickedItem"
+        },
+        {
+          "local": "picksOf",
+          "imported": "picksOf"
+        }
+      ]
+    },
+    {
+      ".from": "./waiting.mjs",
+      ".names": [
+        {
+          "local": "PLACEHOLDER",
+          "imported": "PLACEHOLDER"
+        },
+        {
+          "local": "WAITING",
+          "imported": "WAITING"
+        },
+        {
+          "local": "isWaiting",
+          "imported": "isWaiting"
+        },
+        {
+          "local": "toggleWaiting",
+          "imported": "toggleWaiting"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/Picks/data.mjs",
+    "scripts/QOL/Picks/waiting.mjs",
+    "templates/picks/placeholder.hbs",
+    "styles/merritt-qol.css"
+  ],
+  "TEMPLATE": {
+    ".name": "TEMPLATE",
+    ".type": "constant",
+    ".description": "Placeholder template path.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module"
+  },
+  "MARKER": {
+    ".name": "MARKER",
+    ".type": "constant",
+    ".description": "CSS class of the tree marker.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module"
+  },
+  "DEPTH": {
+    ".name": "DEPTH",
+    ".type": "constant",
+    ".description": "CSS variable for the nesting depth.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module"
+  },
+  "renders": {
+    ".name": "renders",
+    ".type": "constant",
+    ".description": "Latest render token of each sheet.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module"
+  },
+  "placeholderLabel": {
+    ".name": "placeholderLabel",
+    ".type": "function",
+    ".description": "Label of an empty pick.",
+    ".descriptionSource": "reviewed",
+    ".line": 10,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "row",
+        ".type": "object",
+        ".description": "Pick row: id, level, name, filters and its optional rules."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Name, level and whether it is optional."
+    }
+  },
+  "pickEntries": {
+    ".name": "pickEntries",
+    ".type": "function",
+    ".description": "Rows of a parent to show: filled ones, and due ones as placeholder HTML.",
+    ".descriptionSource": "reviewed",
+    ".line": 16,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "parent",
+        ".type": "Item",
+        ".description": "Item that carries the pick rows."
+      },
+      {
+        ".name": "edit",
+        ".type": "boolean",
+        ".description": "Sheet in edit mode."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<object[]>",
+      ".description": "Entries with the row and either the picked item or the HTML."
+    }
+  },
+  "itemRow": {
+    ".name": "itemRow",
+    ".type": "function",
+    ".description": "Finds an item's row in the features tab.",
+    ".descriptionSource": "reviewed",
+    ".line": 25,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "tab",
+        ".type": "HTMLElement",
+        ".description": "Features tab."
+      },
+      {
+        ".name": "id",
+        ".type": "string",
+        ".description": "Item id."
+      }
+    ],
+    ".return": {
+      ".type": "HTMLElement|null",
+      ".description": "List row."
+    }
+  },
+  "placeholderRow": {
+    ".name": "placeholderRow",
+    ".type": "function",
+    ".description": "Builds a placeholder with the columns of its parent's row.",
+    ".descriptionSource": "reviewed",
+    ".line": 29,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "parent",
+        ".type": "Item",
+        ".description": "Item that carries the pick rows."
+      },
+      {
+        ".name": "parentRow",
+        ".type": "HTMLElement",
+        ".description": "Row of the parent."
+      },
+      {
+        ".name": "entry",
+        ".type": "object",
+        ".description": "Pick entry."
+      }
+    ],
+    ".return": {
+      ".type": "HTMLElement",
+      ".description": "List row."
+    }
+  },
+  "mark": {
+    ".name": "mark",
+    ".type": "function",
+    ".description": "Adds the tree marker to a row.",
+    ".descriptionSource": "reviewed",
+    ".line": 44,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "element",
+        ".type": "HTMLElement",
+        ".description": "List row."
+      },
+      {
+        ".name": "depth",
+        ".type": "number",
+        ".description": "Nesting depth."
+      },
+      {
+        ".name": "last",
+        ".type": "boolean",
+        ".description": "Last row of its parent."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "placePicks": {
+    ".name": "placePicks",
+    ".type": "function",
+    ".description": "Places the picks of a parent below it, nested picks included.",
+    ".descriptionSource": "reviewed",
+    ".line": 52,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "tab",
+        ".type": "HTMLElement",
+        ".description": "Features tab."
+      },
+      {
+        ".name": "parent",
+        ".type": "Item",
+        ".description": "Item that carries the pick rows."
+      },
+      {
+        ".name": "groups",
+        ".type": "Map",
+        ".description": "Entries by parent id."
+      },
+      {
+        ".name": "depth",
+        ".type": "number",
+        ".description": "Nesting depth."
+      }
+    ],
+    ".return": {
+      ".type": "HTMLElement",
+      ".description": "Last row placed."
+    }
+  },
+  "injectPicks": {
+    ".name": "injectPicks",
+    ".type": "function",
+    ".description": "Rebuilds the pick rows after an actor sheet renders.",
+    ".descriptionSource": "reviewed",
+    ".line": 66,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "sheet",
+        ".type": "Application",
+        ".description": "Rendered sheet."
+      },
+      {
+        ".name": "element",
+        ".type": "HTMLElement",
+        ".description": "Sheet element."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves after placement."
+    }
+  },
+  "registerPickListing": {
+    ".name": "registerPickListing",
+    ".type": "function",
+    ".description": "Registers the actor sheet hooks.",
+    ".descriptionSource": "reviewed",
+    ".line": 84,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

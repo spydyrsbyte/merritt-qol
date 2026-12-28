@@ -1,0 +1,91 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL actor options",
+  ".type": "module",
+  ".description": "Registers the actor option tabs, the Actor Option Tabs settings menu (open to every player) and the gear tab on actor sheets.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/ActorOptions/main.mjs",
+  ".sourceHash": "5694baa7109f4f937f8b31b78cd60b133b753e1cdebc4b266e734a3435f6c45b",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./registry.mjs",
+      ".names": [
+        {
+          "local": "TABS_MENU",
+          "imported": "TABS_MENU"
+        },
+        {
+          "local": "registerActorTabs",
+          "imported": "registerActorTabs"
+        }
+      ]
+    },
+    {
+      ".from": "./sheet.mjs",
+      ".names": [
+        {
+          "local": "registerActorOptionsTab",
+          "imported": "registerActorOptionsTab"
+        }
+      ]
+    },
+    {
+      ".from": "./config.mjs",
+      ".names": [
+        {
+          "local": "ActorTabsConfig",
+          "imported": "ActorTabsConfig"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [],
+  "registerActorOptions": {
+    ".name": "registerActorOptions",
+    ".type": "function",
+    ".description": "Calls the tab registration hook, registers the menu and hooks the sheets.",
+    ".descriptionSource": "reviewed",
+    ".line": 17,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "registerActorTabs",
+      "registerTabsMenu",
+      "registerActorOptionsTab"
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "registerTabsMenu": {
+    ".name": "registerTabsMenu",
+    ".type": "function",
+    ".description": "Registers the Actor Option Tabs menu, not restricted to GMs.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module",
+    ".calls": [
+      "game.settings.registerMenu"
+    ],
+    ".effects": [
+      "Adds a settings menu."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

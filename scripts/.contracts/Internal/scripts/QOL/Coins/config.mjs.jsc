@@ -1,0 +1,275 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL coin editor",
+  ".type": "module",
+  ".description": "The Coins settings window: a table of coins from most to least valuable where the GM renames, adds, deletes, reorders and re-rates coins and picks the price coin. Saving validates, converts removed coins on existing documents, stores the coin set and asks to reload.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Coins/config.mjs",
+  ".sourceHash": "36d690053fa271a9ace9ccf6dcfe999a22735a9e35d61539927dad5acb636e16",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "COINS_SETTING",
+          "imported": "COINS_SETTING"
+        },
+        {
+          "local": "PF1_COINS",
+          "imported": "PF1_COINS"
+        },
+        {
+          "local": "REQUIRED_COIN",
+          "imported": "REQUIRED_COIN"
+        },
+        {
+          "local": "coinProblems",
+          "imported": "coinProblems"
+        },
+        {
+          "local": "storedCoins",
+          "imported": "storedCoins"
+        }
+      ]
+    },
+    {
+      ".from": "./holdings.mjs",
+      ".names": [
+        {
+          "local": "convertRemovedCoins",
+          "imported": "convertRemovedCoins"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "templates/coins-config.hbs",
+    "lang/en.json",
+    "styles/merritt-qol.css"
+  ],
+  "pf1Coins": {
+    ".name": "pf1Coins",
+    ".type": "function",
+    ".description": "pf1's coin set with names from pf1's localized coin names.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module",
+    ".parameters": [],
+    ".return": {
+      ".type": "object",
+      ".description": "Coin set."
+    }
+  },
+  "CoinConfig": {
+    ".name": "CoinConfig",
+    ".type": "class",
+    ".description": "Coin editor window. Edits a draft copy of the coin set; row actions read the inputs into the draft before re-rendering.",
+    ".descriptionSource": "reviewed",
+    ".line": 14,
+    ".access": "internal",
+    ".exported": true,
+    ".extends": "HandlebarsApplicationMixin(ApplicationV2)",
+    "DEFAULT_OPTIONS": {
+      ".name": "DEFAULT_OPTIONS",
+      ".type": "property",
+      ".description": "Form window options and the addCoin, deleteCoin, moveCoin and resetCoins actions; stays open on submit until saved.",
+      ".static": true,
+      ".line": 15,
+      ".access": "public"
+    },
+    "PARTS": {
+      ".name": "PARTS",
+      ".type": "property",
+      ".description": "The coins template and the generic form footer.",
+      ".static": true,
+      ".line": 30,
+      ".access": "public"
+    },
+    "#savedKeys": {
+      ".name": "#savedKeys",
+      ".type": "property",
+      ".description": "Coin keys as stored when the window opened; keys missing on save are removed coins.",
+      ".line": 35,
+      ".access": "private"
+    },
+    "#draft": {
+      ".name": "#draft",
+      ".type": "property",
+      ".description": "Working coin set; each coin also carries isNew, which makes its key editable.",
+      ".line": 36,
+      ".access": "private"
+    },
+    "constructor": {
+      ".name": "constructor",
+      ".type": "method",
+      ".description": "Starts the draft from the stored coin set, or pf1's coins when none is stored.",
+      ".descriptionSource": "reviewed",
+      ".line": 38,
+      ".access": "public",
+      ".parameters": [
+        {
+          ".name": "options",
+          ".type": "object",
+          ".description": "Application options."
+        }
+      ],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      },
+      ".calls": [
+        "storedCoins",
+        "pf1Coins"
+      ]
+    },
+    "_prepareContext": {
+      ".name": "_prepareContext",
+      ".type": "method",
+      ".description": "Adds the coin rows (next coin label, smallest, first, price coin, gp flags) and the Reset and Save buttons.",
+      ".descriptionSource": "reviewed",
+      ".async": true,
+      ".line": 48,
+      ".access": "protected",
+      ".parameters": [
+        {
+          ".name": "options",
+          ".type": "object",
+          ".description": "Render options."
+        }
+      ],
+      ".return": {
+        ".type": "Promise<object>",
+        ".description": "Render context."
+      }
+    },
+    "#readForm": {
+      ".name": "#readForm",
+      ".type": "method",
+      ".description": "Copies the typed keys of new coins, names, abbreviations, nextCoinCount values and the price coin choice into the draft.",
+      ".descriptionSource": "reviewed",
+      ".line": 68,
+      ".access": "private",
+      ".parameters": [],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "onAddCoin": {
+      ".name": "onAddCoin",
+      ".type": "method",
+      ".description": "Adds an empty new coin as the smallest coin; the previous smallest coin gets a nextCoinCount of 10.",
+      ".descriptionSource": "reviewed",
+      ".static": true,
+      ".line": 81,
+      ".access": "public",
+      ".parameters": [],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "onDeleteCoin": {
+      ".name": "onDeleteCoin",
+      ".type": "method",
+      ".description": "Removes the row's coin. The new smallest coin loses its nextCoinCount; if the price coin was removed, gp becomes the price coin.",
+      ".descriptionSource": "reviewed",
+      ".static": true,
+      ".line": 89,
+      ".access": "public",
+      ".parameters": [
+        {
+          ".name": "event",
+          ".type": "PointerEvent",
+          ".description": "Click event."
+        },
+        {
+          ".name": "target",
+          ".type": "HTMLElement",
+          ".description": "Clicked control."
+        }
+      ],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "onMoveCoin": {
+      ".name": "onMoveCoin",
+      ".type": "method",
+      ".description": "Swaps the row's coin with its neighbour in data-direction; coins that gain a coin below them start at 10.",
+      ".descriptionSource": "reviewed",
+      ".static": true,
+      ".line": 99,
+      ".access": "public",
+      ".parameters": [
+        {
+          ".name": "event",
+          ".type": "PointerEvent",
+          ".description": "Click event."
+        },
+        {
+          ".name": "target",
+          ".type": "HTMLElement",
+          ".description": "Clicked control."
+        }
+      ],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "onResetCoins": {
+      ".name": "onResetCoins",
+      ".type": "method",
+      ".description": "Replaces the draft with pf1's coins; coins not stored before are marked new.",
+      ".descriptionSource": "reviewed",
+      ".static": true,
+      ".line": 111,
+      ".access": "public",
+      ".parameters": [],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      },
+      ".calls": [
+        "pf1Coins"
+      ]
+    },
+    "onSubmit": {
+      ".name": "onSubmit",
+      ".type": "method",
+      ".description": "Validates the draft and shows each problem as an error. Otherwise converts removed coins, stores the coin set, closes and asks to reload the world.",
+      ".descriptionSource": "reviewed",
+      ".static": true,
+      ".async": true,
+      ".line": 118,
+      ".access": "public",
+      ".parameters": [],
+      ".return": {
+        ".type": "Promise<void>",
+        ".description": "Resolves when done."
+      },
+      ".calls": [
+        "coinProblems",
+        "convertRemovedCoins",
+        "game.settings.set",
+        "SettingsConfig.reloadConfirm"
+      ],
+      ".effects": [
+        "Writes the coins world setting.",
+        "May update documents holding removed coins."
+      ]
+    }
+  }
+}

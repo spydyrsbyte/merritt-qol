@@ -1,0 +1,129 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL coin data",
+  ".type": "module",
+  ".description": "Coin setting keys, pf1's default coins, and the worth and validation helpers shared by the coin editor and the code that applies it. A coin set is { coins, priceCoin }: coins run from most to least valuable, each with key, name, abbreviation and nextCoinCount (how many of the next smaller coin it is worth; null on the smallest coin). priceCoin is the key of the coin item prices are written in.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Coins/data.mjs",
+  ".sourceHash": "41fb95e191b31cacb2a6369115917112e067cad2c698b0de442798bcd3544fcb",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [],
+  "COINS_SETTING": {
+    ".name": "COINS_SETTING",
+    ".type": "constant",
+    ".description": "World setting key holding the stored coin set, or null to leave pf1's coins alone.",
+    ".descriptionSource": "reviewed",
+    ".line": 3,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string"
+  },
+  "COINS_MENU": {
+    ".name": "COINS_MENU",
+    ".type": "constant",
+    ".description": "Settings menu key of the coin editor.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string"
+  },
+  "REQUIRED_COIN": {
+    ".name": "REQUIRED_COIN",
+    ".type": "constant",
+    ".description": "gp: pf1's currency transfer dialog totals the receiving side in gp by key, so this coin can be renamed and re-rated but not removed or made the smallest coin.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string"
+  },
+  "COIN_KEY": {
+    ".name": "COIN_KEY",
+    ".type": "constant",
+    ".description": "Pattern a coin key must match: two or more lowercase letters (pf1's item currency field accepts latin letters only).",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "RegExp"
+  },
+  "PF1_COINS": {
+    ".name": "PF1_COINS",
+    ".type": "constant",
+    ".description": "pf1's own coin set: pp, gp, sp, cp at 10 each, gold as the price coin. Frozen.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "object"
+  },
+  "storedCoins": {
+    ".name": "storedCoins",
+    ".type": "function",
+    ".description": "Reads the stored coin set.",
+    ".descriptionSource": "reviewed",
+    ".line": 18,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "game.settings.get"
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "object|null",
+      ".description": "Stored coin set, or null."
+    }
+  },
+  "smallestCoinWorth": {
+    ".name": "smallestCoinWorth",
+    ".type": "function",
+    ".description": "Worth of each coin in the smallest coin, multiplying nextCoinCount upward from the bottom.",
+    ".descriptionSource": "reviewed",
+    ".line": 22,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "coins",
+        ".type": "object[]",
+        ".description": "Coins, most valuable first: key, name, abbreviation, nextCoinCount."
+      }
+    ],
+    ".return": {
+      ".type": "Record<string, number>",
+      ".description": "Worth by coin key; the smallest coin is 1."
+    }
+  },
+  "coinProblems": {
+    ".name": "coinProblems",
+    ".type": "function",
+    ".description": "Checks a coin set: at least one coin, valid and unique keys, names and abbreviations, whole nextCoinCount of 2 or more above the smallest coin, gp present and not smallest, and a price coin that exists.",
+    ".descriptionSource": "reviewed",
+    ".line": 32,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "coinSet",
+        ".type": "object",
+        ".description": "Coin set { coins, priceCoin }."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Problems as { key, data } localization keys with format data; empty when usable."
+    }
+  }
+}

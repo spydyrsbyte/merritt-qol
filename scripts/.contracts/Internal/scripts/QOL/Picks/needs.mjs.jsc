@@ -1,0 +1,170 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL pick requirements",
+  ".type": "module",
+  ".description": "What an option needs before a pick accepts it: level, other features, and how often it can be taken.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Picks/needs.mjs",
+  ".sourceHash": "63d7c06fb364382e42f508d8f35bf4fe5cddcf89a8d79eb2b33d7827af2a88ad",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "../Archetypes/data.mjs",
+      ".names": [
+        {
+          "local": "sourceUuid",
+          "imported": "sourceUuid"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "PICK_TYPE",
+          "imported": "PICK_TYPE"
+        },
+        {
+          "local": "filterValues",
+          "imported": "filterValues"
+        },
+        {
+          "local": "pickLevel",
+          "imported": "pickLevel"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/Picks/data.mjs"
+  ],
+  "NEEDS_FLAG": {
+    ".name": "NEEDS_FLAG",
+    ".type": "constant",
+    ".description": "Flag that holds an option's requirements.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "internal",
+    ".exported": true
+  },
+  "NEEDS_FIELD": {
+    ".name": "NEEDS_FIELD",
+    ".type": "constant",
+    ".description": "Path of the flag.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "internal",
+    ".exported": true
+  },
+  "NEED_LISTS": {
+    ".name": "NEED_LISTS",
+    ".type": "constant",
+    ".description": "Lists of features: all needed, one needed, none allowed.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "internal",
+    ".exported": true
+  },
+  "needsOf": {
+    ".name": "needsOf",
+    ".type": "function",
+    ".description": "Requirements of an option.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "entry",
+        ".type": "object",
+        ".description": "Item or index entry."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Level, repeat and the three lists."
+    }
+  },
+  "canRepeat": {
+    ".name": "canRepeat",
+    ".type": "function",
+    ".description": "Whether an option can be taken again.",
+    ".descriptionSource": "reviewed",
+    ".line": 14,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "repeat",
+        ".type": "boolean|number[]",
+        ".description": "Always, never, or the level of each time."
+      },
+      {
+        ".name": "taken",
+        ".type": "number",
+        ".description": "Times taken."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "Can or not."
+    }
+  },
+  "repeatLevel": {
+    ".name": "repeatLevel",
+    ".type": "function",
+    ".description": "Level needed for the next time.",
+    ".descriptionSource": "reviewed",
+    ".line": 19,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "repeat",
+        ".type": "boolean|number[]",
+        ".description": "Repeat rule."
+      },
+      {
+        ".name": "taken",
+        ".type": "number",
+        ".description": "Times taken."
+      }
+    ],
+    ".return": {
+      ".type": "number",
+      ".description": "Level; 0 without one."
+    }
+  },
+  "openTo": {
+    ".name": "openTo",
+    ".type": "function",
+    ".description": "Builds the check of what a row accepts from the actor's present items.",
+    ".descriptionSource": "reviewed",
+    ".line": 23,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "parent",
+        ".type": "Item",
+        ".description": "Item that carries the pick rows."
+      },
+      {
+        ".name": "row",
+        ".type": "object",
+        ".description": "Pick row: id, level, name, filters and its optional rules."
+      }
+    ],
+    ".return": {
+      ".type": "Function",
+      ".description": "Takes an entry and its uuid; true when the row accepts it."
+    }
+  }
+}

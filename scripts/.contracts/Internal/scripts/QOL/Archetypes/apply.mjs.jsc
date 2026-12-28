@@ -1,0 +1,802 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL archetype effects",
+  ".type": "module",
+  ".description": "Applies archetypes to the class they alter and puts the class back when they are removed. The class's flags.merritt-qol.archetypes keeps the replaced features, original statistics, removed list entries, original casting and a removed spellcasting profile.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Archetypes/apply.mjs",
+  ".sourceHash": "18f9992b7e239ce25c94d0deb72d9d80e44b222f7400a3027151f9d015f253b2",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "ARCHETYPE_TYPE",
+          "imported": "ARCHETYPE_TYPE"
+        },
+        {
+          "local": "CASTING_KEYS",
+          "imported": "CASTING_KEYS"
+        },
+        {
+          "local": "REMOVABLE_LISTS",
+          "imported": "REMOVABLE_LISTS"
+        },
+        {
+          "local": "archetypesOf",
+          "imported": "archetypesOf"
+        },
+        {
+          "local": "classByTag",
+          "imported": "classByTag"
+        },
+        {
+          "local": "classFeatureLinks",
+          "imported": "classFeatureLinks"
+        },
+        {
+          "local": "classLevel",
+          "imported": "classLevel"
+        },
+        {
+          "local": "conflictWith",
+          "imported": "conflictWith"
+        },
+        {
+          "local": "isReplaced",
+          "imported": "isReplaced"
+        },
+        {
+          "local": "sameFeature",
+          "imported": "sameFeature"
+        },
+        {
+          "local": "sourceUuid",
+          "imported": "sourceUuid"
+        },
+        {
+          "local": "uniformUuid",
+          "imported": "uniformUuid"
+        }
+      ]
+    },
+    {
+      ".from": "../Picks/archetypes.mjs",
+      ".names": [
+        {
+          "local": "replacedPicks",
+          "imported": "replacedPicks"
+        },
+        {
+          "local": "restorePicks",
+          "imported": "restorePicks"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/Archetypes/data.mjs",
+    "lang/en.json"
+  ],
+  "CLASS_FLAG": {
+    ".name": "CLASS_FLAG",
+    ".type": "constant",
+    ".description": "Class flag key.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "PREVIOUS_FEATURES": {
+    ".name": "PREVIOUS_FEATURES",
+    ".type": "constant",
+    ".description": "Update option carrying an archetype's feature rows from before the update.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "queues": {
+    ".name": "queues",
+    ".type": "constant",
+    ".description": "Last queued task per actor.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module",
+    ".valueType": "WeakMap<Actor, Promise>"
+  },
+  "enqueue": {
+    ".name": "enqueue",
+    ".type": "function",
+    ".description": "Runs a task after the actor's earlier archetype tasks. A failure is logged and shown as an error notification.",
+    ".descriptionSource": "reviewed",
+    ".line": 10,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      },
+      {
+        ".name": "task",
+        ".type": "function",
+        ".description": "Async task."
+      }
+    ],
+    ".return": {
+      ".type": "Promise",
+      ".description": "Settles when the task ends."
+    },
+    ".calls": [
+      "ui.notifications.error"
+    ]
+  },
+  "associations": {
+    ".name": "associations",
+    ".type": "function",
+    ".description": "Items pf1 recorded as granted by an Item.",
+    ".descriptionSource": "reviewed",
+    ".line": 19,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Class or archetype Item."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Embedded Item ID to level."
+    }
+  },
+  "addFeatures": {
+    ".name": "addFeatures",
+    ".type": "function",
+    ".description": "Adds features up to a level through pf1, which records them on the owner. Links with no level count as level 1.",
+    ".descriptionSource": "reviewed",
+    ".line": 23,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "owner",
+        ".type": "Item",
+        ".description": "Class or archetype that grants them."
+      },
+      {
+        ".name": "links",
+        ".type": "object[]",
+        ".description": "{uuid, level}."
+      },
+      {
+        ".name": "level",
+        ".type": "number",
+        ".description": "Class level."
+      },
+      {
+        ".name": "tag",
+        ".type": "string",
+        ".description": "Class tag."
+      }
+    ],
+    ".return": {
+      ".type": "Promise|null",
+      ".description": "The addition, or null when there is none."
+    },
+    ".calls": [
+      "pf1.models.item.utils.level.addItems"
+    ]
+  },
+  "replacedItems": {
+    ".name": "replacedItems",
+    ".type": "function",
+    ".description": "The class's features on the actor that have become replaced. Items the archetypes granted are left out.",
+    ".descriptionSource": "reviewed",
+    ".line": 29,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "cls",
+        ".type": "Item",
+        ".description": "Class Item on an actor."
+      },
+      {
+        ".name": "archetypes",
+        ".type": "Item[]",
+        ".description": "The class's archetypes."
+      },
+      {
+        ".name": "isNewlyReplaced",
+        ".type": "function",
+        ".description": "Test given {uuid, level}."
+      }
+    ],
+    ".return": {
+      ".type": "Item[]",
+      ".description": "Items to delete."
+    },
+    ".calls": [
+      "associations",
+      "sourceUuid",
+      "uniformUuid"
+    ]
+  },
+  "syncFeatures": {
+    ".name": "syncFeatures",
+    ".type": "function",
+    ".description": "Deletes newly replaced class features, adds back those no longer replaced and stores the replaced list.",
+    ".descriptionSource": "reviewed",
+    ".line": 42,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "cls",
+        ".type": "Item",
+        ".description": "Class Item on an actor."
+      },
+      {
+        ".name": "archetypes",
+        ".type": "Item[]",
+        ".description": "The class's archetypes."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when done."
+    },
+    ".calls": [
+      "replacedItems",
+      "isReplaced",
+      "addFeatures",
+      "Item#update"
+    ],
+    ".effects": [
+      "Deletes and creates embedded Items.",
+      "Writes the class flag."
+    ]
+  },
+  "statisticChanges": {
+    ".name": "statisticChanges",
+    ".type": "function",
+    ".description": "Class update for the statistics: overrides from the archetypes, and originals for those no longer overridden.",
+    ".descriptionSource": "reviewed",
+    ".line": 68,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "cls",
+        ".type": "Item",
+        ".description": "Class Item on an actor."
+      },
+      {
+        ".name": "archetypes",
+        ".type": "Item[]",
+        ".description": "The class's archetypes."
+      },
+      {
+        ".name": "stored",
+        ".type": "object",
+        ".description": "Stored archetype flag of the class."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "{update, originals: [{path, original}]}."
+    }
+  },
+  "listChanges": {
+    ".name": "listChanges",
+    ".type": "function",
+    ".description": "Class update for class skills and proficiencies, leaving out removed entries and putting back those no longer removed.",
+    ".descriptionSource": "reviewed",
+    ".line": 86,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "cls",
+        ".type": "Item",
+        ".description": "Class Item on an actor."
+      },
+      {
+        ".name": "archetypes",
+        ".type": "Item[]",
+        ".description": "The class's archetypes."
+      },
+      {
+        ".name": "stored",
+        ".type": "object",
+        ".description": "Stored archetype flag of the class."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "{update, removed}."
+    }
+  },
+  "castingChanges": {
+    ".name": "castingChanges",
+    ".type": "function",
+    ".description": "Class update for spellcasting. The last archetype with a spellcasting change applies.",
+    ".descriptionSource": "reviewed",
+    ".line": 100,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "cls",
+        ".type": "Item",
+        ".description": "Class Item on an actor."
+      },
+      {
+        ".name": "archetypes",
+        ".type": "Item[]",
+        ".description": "The class's archetypes."
+      },
+      {
+        ".name": "stored",
+        ".type": "object",
+        ".description": "Stored archetype flag of the class."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "{update, casting: original to store or null, changed}."
+    }
+  },
+  "syncSpellcasting": {
+    ".name": "syncSpellcasting",
+    ".type": "function",
+    ".description": "Matches the class's pf1 spellcasting profile to its casting data: updates it, creates it, or deletes it after storing it on the class. A stored profile is used when casting returns.",
+    ".descriptionSource": "reviewed",
+    ".line": 115,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "cls",
+        ".type": "Item",
+        ".description": "Class Item on an actor."
+      },
+      {
+        ".name": "storedProfile",
+        ".type": "object|null",
+        ".description": "Profile stored earlier."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when done."
+    },
+    ".calls": [
+      "pf1.models.item.SpellcastingModel.fromClassData",
+      "Item#update",
+      "Item#delete",
+      "Actor#createEmbeddedDocuments"
+    ],
+    ".effects": [
+      "Creates, updates or deletes a spellcasting Item."
+    ]
+  },
+  "syncStatistics": {
+    ".name": "syncStatistics",
+    ".type": "function",
+    ".description": "Updates the class's statistics, lists and casting and stores their originals.",
+    ".descriptionSource": "reviewed",
+    ".line": 168,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "cls",
+        ".type": "Item",
+        ".description": "Class Item on an actor."
+      },
+      {
+        ".name": "archetypes",
+        ".type": "Item[]",
+        ".description": "The class's archetypes."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when done."
+    },
+    ".calls": [
+      "statisticChanges",
+      "listChanges",
+      "castingChanges",
+      "syncSpellcasting",
+      "Item#update"
+    ],
+    ".effects": [
+      "Updates the class Item."
+    ]
+  },
+  "applyArchetypes": {
+    ".name": "applyArchetypes",
+    ".type": "function",
+    ".description": "Brings a class in line with its archetypes. Does nothing without the class.",
+    ".descriptionSource": "reviewed",
+    ".line": 180,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      },
+      {
+        ".name": "tag",
+        ".type": "string",
+        ".description": "Class tag."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when done."
+    },
+    ".calls": [
+      "syncFeatures",
+      "syncPicks",
+      "syncStatistics"
+    ]
+  },
+  "syncGainedFeatures": {
+    ".name": "syncGainedFeatures",
+    ".type": "function",
+    ".description": "After an archetype's rows change, deletes the gained features that were dropped and adds the new ones up to the class level.",
+    ".descriptionSource": "reviewed",
+    ".line": 190,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Archetype Item."
+      },
+      {
+        ".name": "previousRows",
+        ".type": "object[]",
+        ".description": "Feature rows before the update."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when done."
+    },
+    ".calls": [
+      "addFeatures",
+      "associations",
+      "sameFeature"
+    ],
+    ".effects": [
+      "Deletes and creates embedded Items."
+    ]
+  },
+  "warn": {
+    ".name": "warn",
+    ".type": "function",
+    ".description": "Shows a warning from the archetype lang keys.",
+    ".descriptionSource": "reviewed",
+    ".line": 208,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "key",
+        ".type": "string",
+        ".description": "Key under MERRITT_QOL.Archetypes."
+      },
+      {
+        ".name": "format",
+        ".type": "object",
+        ".description": "Format data."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".calls": [
+      "ui.notifications.warn"
+    ]
+  },
+  "onPreCreateItem": {
+    ".name": "onPreCreateItem",
+    ".type": "function",
+    ".description": "Refuses an archetype on an actor when it has no class, the actor lacks the class, or it conflicts with another archetype. Warns when it replaces features the class does not grant.",
+    ".descriptionSource": "reviewed",
+    ".line": 212,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Archetype Item."
+      }
+    ],
+    ".return": {
+      ".type": "false|undefined",
+      ".description": "False to refuse."
+    },
+    ".calls": [
+      "conflictWith",
+      "warn"
+    ]
+  },
+  "onCreateItem": {
+    ".name": "onCreateItem",
+    ".type": "function",
+    ".description": "Applies a new archetype, for the user who created it.",
+    ".descriptionSource": "reviewed",
+    ".line": 234,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Archetype Item."
+      },
+      {
+        ".name": "options",
+        ".type": "object",
+        ".description": "Operation options."
+      },
+      {
+        ".name": "userId",
+        ".type": "string",
+        ".description": "User ID."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".calls": [
+      "enqueue",
+      "applyArchetypes"
+    ]
+  },
+  "onPreUpdateItem": {
+    ".name": "onPreUpdateItem",
+    ".type": "function",
+    ".description": "Stores the feature rows from before the update in its options.",
+    ".descriptionSource": "reviewed",
+    ".line": 239,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Archetype Item."
+      },
+      {
+        ".name": "changed",
+        ".type": "object",
+        ".description": "Update."
+      },
+      {
+        ".name": "options",
+        ".type": "object",
+        ".description": "Operation options."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "onUpdateItem": {
+    ".name": "onUpdateItem",
+    ".type": "function",
+    ".description": "Applies changed feature rows or statistics, for the user who updated them.",
+    ".descriptionSource": "reviewed",
+    ".line": 244,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Archetype Item."
+      },
+      {
+        ".name": "changed",
+        ".type": "object",
+        ".description": "Update."
+      },
+      {
+        ".name": "options",
+        ".type": "object",
+        ".description": "Operation options."
+      },
+      {
+        ".name": "userId",
+        ".type": "string",
+        ".description": "User ID."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".calls": [
+      "enqueue",
+      "syncGainedFeatures",
+      "applyArchetypes"
+    ]
+  },
+  "removeClassArchetypes": {
+    ".name": "removeClassArchetypes",
+    ".type": "function",
+    ".description": "Deletes a removed class's archetypes and the features they granted.",
+    ".descriptionSource": "reviewed",
+    ".line": 254,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      },
+      {
+        ".name": "tag",
+        ".type": "string",
+        ".description": "Class tag."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when done."
+    },
+    ".calls": [
+      "Actor#deleteEmbeddedDocuments"
+    ]
+  },
+  "onDeleteItem": {
+    ".name": "onDeleteItem",
+    ".type": "function",
+    ".description": "Reapplies the class when an archetype is deleted; deletes the archetypes when their class is.",
+    ".descriptionSource": "reviewed",
+    ".line": 262,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Deleted Item."
+      },
+      {
+        ".name": "options",
+        ".type": "object",
+        ".description": "Operation options."
+      },
+      {
+        ".name": "userId",
+        ".type": "string",
+        ".description": "User ID."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".calls": [
+      "enqueue",
+      "applyArchetypes",
+      "removeClassArchetypes"
+    ]
+  },
+  "skipReplacedFeatures": {
+    ".name": "skipReplacedFeatures",
+    ".type": "function",
+    ".description": "Wraps the pf1 class model's _onLevelChange so features replaced by an archetype are not added when the class gains levels.",
+    ".descriptionSource": "reviewed",
+    ".line": 269,
+    ".access": "module",
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".calls": [
+      "pf1.models.item.utils.level.addItems"
+    ],
+    ".effects": [
+      "Replaces ClassModel.prototype._onLevelChange."
+    ]
+  },
+  "registerArchetypeEffects": {
+    ".name": "registerArchetypeEffects",
+    ".type": "function",
+    ".description": "Wraps the class level change and registers the Item hooks.",
+    ".descriptionSource": "reviewed",
+    ".line": 283,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".calls": [
+      "skipReplacedFeatures",
+      "Hooks.on"
+    ],
+    ".effects": [
+      "Registers preCreateItem, createItem, preUpdateItem, updateItem and deleteItem hooks."
+    ]
+  },
+  "syncPicks": {
+    ".name": "syncPicks",
+    ".type": "function",
+    ".description": "Removes the items that fill replaced picks, keeps their data on the class, and restores kept items whose pick is no longer replaced.",
+    ".descriptionSource": "reviewed",
+    ".line": 54,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "cls",
+        ".type": "Item",
+        ".description": "Class item."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when done."
+    },
+    ".calls": [
+      "replacedPicks",
+      "restorePicks"
+    ],
+    ".effects": [
+      "Stores the data on the class before deleting items."
+    ]
+  },
+  "SPELL_LEVELS": {
+    ".name": "SPELL_LEVELS",
+    ".type": "constant",
+    ".description": "Spell levels changed by a spells per day change; cantrips are left alone.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module"
+  },
+  "syncSpellsPerDay": {
+    ".name": "syncSpellsPerDay",
+    ".type": "function",
+    ".description": "Adds the spells per day change of the archetypes to each spell level of the class's spellcasting profile: to the prepared formula of a prepared caster, otherwise to the casts formula. The formulas it replaced are kept on the class and return with the last such archetype.",
+    ".descriptionSource": "reviewed",
+    ".line": 147,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "cls",
+        ".type": "Item",
+        ".description": "Class."
+      },
+      {
+        ".name": "archetypes",
+        ".type": "Item[]",
+        ".description": "Archetypes of the class."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when stored."
+    }
+  }
+}

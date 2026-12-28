@@ -1,0 +1,302 @@
+{
+  ".name": "merritt-qol",
+  ".description": "First-party source contracts for Merritt QOL.",
+  ".type": "project",
+  ".dependencies": [],
+  ".sources": [
+    {
+      ".name": "merritt-qol",
+      ".type": "module",
+      ".description": "Foundry module entry point: settings, Logging menu, health log, coin editor, feature scripts, archetypes, Character Setup, Summary, Item Editor, Token Editor and actor options registration.",
+      ".source": "scripts/merritt-qol.js",
+      ".contract": "scripts/.contracts/Internal/scripts/merritt-qol.js.jsc"
+    },
+    {
+      ".name": "QOL settings",
+      ".type": "module",
+      ".description": "Setting keys and registration.",
+      ".source": "scripts/QOL/settings.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/settings.mjs.jsc"
+    },
+    {
+      ".name": "QOL logging menu",
+      ".type": "module",
+      ".description": "Logging settings window.",
+      ".source": "scripts/QOL/Logging/config.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Logging/config.mjs.jsc"
+    },
+    {
+      ".name": "QOL health log",
+      ".type": "module",
+      ".description": "Health change chat messages.",
+      ".source": "scripts/QOL/HealthLog/main.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/HealthLog/main.mjs.jsc"
+    },
+    {
+      ".name": "QOL coins",
+      ".type": "module",
+      ".description": "Coin setting, menu and applying coins to pf1.",
+      ".source": "scripts/QOL/Coins/main.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Coins/main.mjs.jsc"
+    },
+    {
+      ".name": "QOL coin data",
+      ".type": "module",
+      ".description": "Coin set keys, defaults, worth and validation.",
+      ".source": "scripts/QOL/Coins/data.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Coins/data.mjs.jsc"
+    },
+    {
+      ".name": "QOL coin editor",
+      ".type": "module",
+      ".description": "Coins settings window.",
+      ".source": "scripts/QOL/Coins/config.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Coins/config.mjs.jsc"
+    },
+    {
+      ".name": "QOL removed coin conversion",
+      ".type": "module",
+      ".description": "Converts removed coins on existing documents.",
+      ".source": "scripts/QOL/Coins/holdings.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Coins/holdings.mjs.jsc"
+    },
+    {
+      ".name": "QOL feature scripts",
+      ".type": "module",
+      ".description": "Feature script engine registration.",
+      ".source": "scripts/QOL/Scripts/main.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Scripts/main.mjs.jsc"
+    },
+    {
+      ".name": "QOL script call categories",
+      ".type": "module",
+      ".description": "Script call categories added to pf1.",
+      ".source": "scripts/QOL/Scripts/categories.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Scripts/categories.mjs.jsc"
+    },
+    {
+      ".name": "QOL script runner",
+      ".type": "module",
+      ".description": "Synchronous script execution on an actor's items.",
+      ".source": "scripts/QOL/Scripts/runner.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Scripts/runner.mjs.jsc"
+    },
+    {
+      ".name": "QOL custom hook scripts",
+      ".type": "module",
+      ".description": "Custom category hook listeners.",
+      ".source": "scripts/QOL/Scripts/custom.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Scripts/custom.mjs.jsc"
+    },
+    {
+      ".name": "QOL script editor fields",
+      ".type": "module",
+      ".description": "Hook and Run On fields in pf1's script editor.",
+      ".source": "scripts/QOL/Scripts/editor.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Scripts/editor.mjs.jsc"
+    },
+    {
+      ".name": "QOL actor options",
+      ".type": "module",
+      ".description": "Actor options registration.",
+      ".source": "scripts/QOL/ActorOptions/main.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/ActorOptions/main.mjs.jsc"
+    },
+    {
+      ".name": "QOL actor option tabs registry",
+      ".type": "module",
+      ".description": "Registry of the gear tab's sub-tabs and the per-player tab list.",
+      ".source": "scripts/QOL/ActorOptions/registry.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/ActorOptions/registry.mjs.jsc"
+    },
+    {
+      ".name": "QOL actor options tab",
+      ".type": "module",
+      ".description": "Gear tab on actor sheets in edit mode.",
+      ".source": "scripts/QOL/ActorOptions/sheet.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/ActorOptions/sheet.mjs.jsc"
+    },
+    {
+      ".name": "QOL actor option tabs window",
+      ".type": "module",
+      ".description": "Window for choosing and ordering the gear tab's sub-tabs.",
+      ".source": "scripts/QOL/ActorOptions/config.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/ActorOptions/config.mjs.jsc"
+    },
+    {
+      ".name": "QOL item editor",
+      ".type": "module",
+      ".description": "Item Editor sub-tab of the actor gear tab.",
+      ".source": "scripts/QOL/ItemEditor/main.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/ItemEditor/main.mjs.jsc"
+    },
+    {
+      ".name": "QOL summary",
+      ".type": "module",
+      ".description": "Summary sub-tab of the actor gear tab.",
+      ".source": "scripts/QOL/Summary/main.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Summary/main.mjs.jsc"
+    },
+    {
+      ".name": "QOL summary data",
+      ".type": "module",
+      ".description": "Bench-Pressing and wealth by level tables and thresholds.",
+      ".source": "scripts/QOL/Summary/data.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Summary/data.mjs.jsc"
+    },
+    {
+      ".name": "QOL summary statistics",
+      ".type": "module",
+      ".description": "Actor numbers for the Summary tab.",
+      ".source": "scripts/QOL/Summary/stats.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Summary/stats.mjs.jsc"
+    },
+    {
+      ".name": "QOL character setup",
+      ".type": "module",
+      ".description": "Character Setup sub-tab of the actor gear tab.",
+      ".source": "scripts/QOL/CharacterSetup/main.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/CharacterSetup/main.mjs.jsc"
+    },
+    {
+      ".name": "QOL token editor",
+      ".type": "module",
+      ".description": "Token Editor sub-tab of the actor gear tab.",
+      ".source": "scripts/QOL/TokenEditor/main.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/TokenEditor/main.mjs.jsc"
+    },
+    {
+      ".name": "QOL archetypes",
+      ".type": "module",
+      ".description": "Registration of the archetype Item type.",
+      ".source": "scripts/QOL/Archetypes/main.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Archetypes/main.mjs.jsc"
+    },
+    {
+      ".name": "QOL archetype tabs",
+      ".type": "module",
+      ".description": "Extra tabs on the archetype sheet and their registration hook.",
+      ".source": "scripts/QOL/Archetypes/registry.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Archetypes/registry.mjs.jsc"
+    },
+    {
+      ".name": "QOL archetype data",
+      ".type": "module",
+      ".description": "Data model of the archetype Item.",
+      ".source": "scripts/QOL/Archetypes/data.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Archetypes/data.mjs.jsc"
+    },
+    {
+      ".name": "QOL archetype effects",
+      ".type": "module",
+      ".description": "Applying archetypes to classes.",
+      ".source": "scripts/QOL/Archetypes/apply.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Archetypes/apply.mjs.jsc"
+    },
+    {
+      ".name": "QOL archetype sheet",
+      ".type": "module",
+      ".description": "Sheet of the archetype Item.",
+      ".source": "scripts/QOL/Archetypes/sheet.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Archetypes/sheet.mjs.jsc"
+    },
+    {
+      ".name": "QOL archetype listing",
+      ".type": "module",
+      ".description": "Archetypes on class and actor sheets.",
+      ".source": "scripts/QOL/Archetypes/listing.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Archetypes/listing.mjs.jsc"
+    },
+    {
+      ".name": "QOL turn scripts",
+      ".type": "module",
+      ".description": "Turn and combat script categories.",
+      ".source": "scripts/QOL/Scripts/turns.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Scripts/turns.mjs.jsc"
+    },
+    {
+      ".name": "QOL damage parts",
+      ".type": "module",
+      ".description": "Lets pf1 migrate damage parts that have no damage types.",
+      ".source": "scripts/QOL/DamageParts/main.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/DamageParts/main.mjs.jsc"
+    },
+    {
+      ".name": "QOL archetype picker",
+      ".type": "module",
+      ".description": "Offers a class's archetypes on its sheet and adds the chosen one to the actor.",
+      ".source": "scripts/QOL/Archetypes/picker.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Archetypes/picker.mjs.jsc"
+    },
+    {
+      ".name": "QOL pick data",
+      ".type": "module",
+      ".description": "Pick rows of features: reading them, whether they are due, what they accept and which item fills them.",
+      ".source": "scripts/QOL/Picks/data.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Picks/data.mjs.jsc"
+    },
+    {
+      ".name": "QOL waiting pick",
+      ".type": "module",
+      ".description": "The one placeholder that waits for the next matching item, and how items fill and link to it.",
+      ".source": "scripts/QOL/Picks/waiting.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Picks/waiting.mjs.jsc"
+    },
+    {
+      ".name": "QOL pick listing",
+      ".type": "module",
+      ".description": "Picked items and placeholders under their parent feature on actor sheets.",
+      ".source": "scripts/QOL/Picks/listing.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Picks/listing.mjs.jsc"
+    },
+    {
+      ".name": "QOL pick links",
+      ".type": "module",
+      ".description": "Pick rows in the Supplements table of the item sheet.",
+      ".source": "scripts/QOL/Picks/links.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Picks/links.mjs.jsc"
+    },
+    {
+      ".name": "QOL picks",
+      ".type": "module",
+      ".description": "Registers pick supplements.",
+      ".source": "scripts/QOL/Picks/main.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Picks/main.mjs.jsc"
+    },
+    {
+      ".name": "QOL replaced picks",
+      ".type": "module",
+      ".description": "Removal and restoration of the items that fill picks an archetype replaces.",
+      ".source": "scripts/QOL/Picks/archetypes.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Picks/archetypes.mjs.jsc"
+    },
+    {
+      ".name": "QOL pick requirements",
+      ".type": "module",
+      ".description": "What an option needs before a pick accepts it: level, other features, and how often it can be taken.",
+      ".source": "scripts/QOL/Picks/needs.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Picks/needs.mjs.jsc"
+    },
+    {
+      ".name": "QOL pick adaptation",
+      ".type": "module",
+      ".description": "Changes a new feature to fit the pick it fills: supplements left out, abilities swapped, and tokens such as %energy% filled from the actor's features.",
+      ".source": "scripts/QOL/Picks/adapt.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Picks/adapt.mjs.jsc"
+    },
+    {
+      ".name": "QOL pick browser filter",
+      ".type": "module",
+      ".description": "Filter of pf1's feat browser that shows the entries the waiting pick accepts.",
+      ".source": "scripts/QOL/Picks/browser.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Picks/browser.mjs.jsc"
+    },
+    {
+      ".name": "QOL pick requirements form",
+      ".type": "module",
+      ".description": "Requirements of an option on the Supplements tab of the item sheet.",
+      ".source": "scripts/QOL/Picks/needs-form.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Picks/needs-form.mjs.jsc"
+    }
+  ]
+}

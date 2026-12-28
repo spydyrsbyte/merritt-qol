@@ -1,0 +1,181 @@
+<section class="tab details {{tabs.primary.details.cssClass}}" data-group="primary" data-tab="details">
+  <div class="form-group">
+    <label>{{localize "MERRITT_QOL.Archetypes.Class"}}</label>
+    <div class="form-fields">
+      {{#if archetypeClass.name}}
+      {{#if archetypeClass.uuid}}
+      <a data-action="openDocument" data-uuid="{{archetypeClass.uuid}}">{{archetypeClass.name}}</a>
+      {{else}}
+      <span>{{archetypeClass.name}}</span>
+      {{/if}}
+      {{#unless embedded}}{{#if editable}}<a data-action="clearClass" data-tooltip="MERRITT_QOL.Archetypes.ClearClass"><i class="fa-solid fa-xmark" inert></i></a>{{/if}}{{/unless}}
+      {{else}}
+      <span class="placeholder">{{localize "MERRITT_QOL.Archetypes.ClassHint"}}</span>
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "MERRITT_QOL.Archetypes.ClassTag"}}</label>
+    <div class="form-fields">
+      <input type="text" name="system.class" value="{{archetypeClass.tag}}" {{disabled embedded}}>
+    </div>
+  </div>
+
+  <h3 class="form-header">{{localize "MERRITT_QOL.Archetypes.Statistics.Label"}}</h3>
+
+  <div class="form-group">
+    <label>{{localize "PF1.HitDie.one"}}</label>
+    <div class="form-fields">
+      <select name="system.statistics.hd" data-dtype="Number">
+        {{selectOptions hitDice selected=statistics.hd blank=(localize "MERRITT_QOL.Archetypes.Statistics.Unchanged")}}
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "PF1.BAB.Abbr"}}</label>
+    <div class="form-fields">
+      <select name="system.statistics.bab">
+        {{selectOptions config.classBAB selected=statistics.bab blank=(localize "MERRITT_QOL.Archetypes.Statistics.Unchanged")}}
+      </select>
+      {{#if (eq statistics.bab "custom")}}
+      <label>{{localize "PF1.Formula"}}</label>
+      <input type="text" class="formula" name="system.statistics.babFormula" value="{{statistics.babFormula}}" placeholder="0">
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "PF1.ItemConfig.Class.SkillsPerLevel"}}</label>
+    <div class="form-fields">
+      <input type="number" name="system.statistics.skillsPerLevel" value="{{statistics.skillsPerLevel}}" min="0" step="1" placeholder="{{localize "MERRITT_QOL.Archetypes.Statistics.Unchanged"}}">
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "MERRITT_QOL.Archetypes.Statistics.SpellsPerDay"}}</label>
+    <div class="form-fields">
+      <input type="number" name="system.statistics.spellsPerDay" value="{{statistics.spellsPerDay}}" step="1" placeholder="{{localize "MERRITT_QOL.Archetypes.Statistics.Unchanged"}}">
+    </div>
+  </div>
+
+  {{#each saves}}
+  <div class="form-group">
+    <label>{{label}}</label>
+    <div class="form-fields">
+      <select name="system.statistics.savingThrows.{{id}}.value">
+        {{selectOptions @root.config.classSavingThrows selected=value blank=(localize "MERRITT_QOL.Archetypes.Statistics.Unchanged")}}
+      </select>
+      {{#if (eq value "custom")}}
+      <label>{{localize "PF1.Formula"}}</label>
+      <input type="text" class="formula" name="system.statistics.savingThrows.{{id}}.custom" value="{{custom}}" placeholder="0">
+      {{/if}}
+    </div>
+  </div>
+  {{/each}}
+
+  {{#each lists}}
+  <h3 class="form-header">{{localize label}}</h3>
+
+  <div class="form-group">
+    <label>{{localize "MERRITT_QOL.Archetypes.Statistics.Added"}}</label>
+    <div class="form-fields">
+      <ul class="traits-list tag-list">
+        {{#each added}}<li class="tag">{{label}}</li>{{/each}}
+      </ul>
+      <div class="controls">
+        <a class="trait-selector {{#unless @root.editable}}disabled{{/unless}}" data-action="editTraits" data-title="{{label}}" data-options="{{options}}" data-for="system.{{key}}"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "MERRITT_QOL.Archetypes.Statistics.Removed"}}</label>
+    <div class="form-fields">
+      <ul class="traits-list tag-list">
+        {{#each removed}}<li class="tag">{{label}}</li>{{/each}}
+      </ul>
+      <div class="controls">
+        <a class="trait-selector {{#unless @root.editable}}disabled{{/unless}}" data-action="editTraits" data-title="{{label}}" data-options="{{options}}" data-for="system.statistics.removed.{{key}}"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      </div>
+    </div>
+  </div>
+  {{/each}}
+
+  <h3 class="form-header">{{localize "PF1.Spellcasting.Label"}}</h3>
+
+  <div class="form-group">
+    <label>{{localize "MERRITT_QOL.Archetypes.Casting.Mode"}}</label>
+    <div class="form-fields">
+      <select name="system.statistics.casting.mode">
+        {{selectOptions castingModes selected=statistics.casting.mode localize=true blank=(localize "MERRITT_QOL.Archetypes.Statistics.Unchanged")}}
+      </select>
+    </div>
+  </div>
+
+  {{#if replacesCasting}}
+  <div class="form-group">
+    <label>{{localize "PF1.Type"}}</label>
+    <div class="form-fields">
+      <select name="system.statistics.casting.type">
+        {{selectOptions castingChoices.types selected=statistics.casting.type blank=(localize "PF1.None")}}
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "PF1.Spellcasting.Config.Scale.Label"}}</label>
+    <div class="form-fields">
+      <select name="system.statistics.casting.progression">
+        {{selectOptions castingChoices.scale selected=statistics.casting.progression blank=(localize "PF1.None")}}
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "PF1.Spellcasting.Ability"}}</label>
+    <div class="form-fields">
+      <select name="system.statistics.casting.ability">
+        {{selectOptions config.abilities selected=statistics.casting.ability blank=(localize "PF1.None")}}
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "PF1.Spellcasting.Kind.Label"}}</label>
+    <div class="form-fields">
+      <select name="system.statistics.casting.spells">
+        {{selectOptions castingChoices.spells selected=statistics.casting.spells blank=(localize "PF1.None")}}
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "PF1.Spellcasting.Config.DomainSlots.Label"}}</label>
+    <div class="form-fields">
+      <input type="number" name="system.statistics.casting.domain" value="{{statistics.casting.domain}}" min="0" step="1" placeholder="0">
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "PF1.CasterLevel.Offset"}}</label>
+    <div class="form-fields">
+      <input type="number" name="system.statistics.casting.offset" value="{{statistics.casting.offset}}" step="1" placeholder="0">
+    </div>
+  </div>
+
+  <div class="form-group stacked">
+    <label class="checkbox">
+      <input type="checkbox" name="system.statistics.casting.cantrips" {{checked statistics.casting.cantrips}}>
+      {{localize "PF1.Spellcasting.Config.Cantrips"}}
+    </label>
+  </div>
+  {{/if}}
+
+  <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
+
+  {{> "systems/pf1/templates/items/parts/item-tags.hbs"}}
+
+  {{> "systems/pf1/templates/items/parts/item-tag.hbs"}}
+</section>

@@ -1,0 +1,421 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL pick data",
+  ".type": "module",
+  ".description": "Pick rows of features: reading them, whether they are due, what they accept and which item fills them.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Picks/data.mjs",
+  ".sourceHash": "bab8ceb2294cb594a04091e0fc365ac13c2ad86f77ac3c476eca4f50216c765e",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "../Archetypes/data.mjs",
+      ".names": [
+        {
+          "local": "archetypesOf",
+          "imported": "archetypesOf"
+        },
+        {
+          "local": "classByTag",
+          "imported": "classByTag"
+        },
+        {
+          "local": "classLevel",
+          "imported": "classLevel"
+        },
+        {
+          "local": "sourceUuid",
+          "imported": "sourceUuid"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/Archetypes/data.mjs"
+  ],
+  "PICKS_FLAG": {
+    ".name": "PICKS_FLAG",
+    ".type": "constant",
+    ".description": "Flag on the parent feature that holds its pick rows.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "internal",
+    ".exported": true
+  },
+  "PICK_FLAG": {
+    ".name": "PICK_FLAG",
+    ".type": "constant",
+    ".description": "Flag on a picked item that holds the parent id and the row id.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "internal",
+    ".exported": true
+  },
+  "PICK_TYPE": {
+    ".name": "PICK_TYPE",
+    ".type": "constant",
+    ".description": "Item type that carries and fills picks.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "internal",
+    ".exported": true
+  },
+  "PACK_UUID": {
+    ".name": "PACK_UUID",
+    ".type": "constant",
+    ".description": "Reads the compendium from a uuid.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module"
+  },
+  "picksOf": {
+    ".name": "picksOf",
+    ".type": "function",
+    ".description": "Pick rows of a feature in level order.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Pick rows; empty for other item types."
+    }
+  },
+  "pickKey": {
+    ".name": "pickKey",
+    ".type": "function",
+    ".description": "Identifies one pick row across actors.",
+    ".descriptionSource": "reviewed",
+    ".line": 14,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "parent",
+        ".type": "Item",
+        ".description": "Item that carries the pick rows."
+      },
+      {
+        ".name": "row",
+        ".type": "object",
+        ".description": "Pick row: id, level, name, filters and its optional rules."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Parent uuid and row id."
+    }
+  },
+  "pickedItem": {
+    ".name": "pickedItem",
+    ".type": "function",
+    ".description": "The item that fills a row.",
+    ".descriptionSource": "reviewed",
+    ".line": 18,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "parent",
+        ".type": "Item",
+        ".description": "Item that carries the pick rows."
+      },
+      {
+        ".name": "row",
+        ".type": "object",
+        ".description": "Pick row: id, level, name, filters and its optional rules."
+      }
+    ],
+    ".return": {
+      ".type": "Item|null",
+      ".description": "First item of the actor whose flag names the row."
+    }
+  },
+  "rowById": {
+    ".name": "rowById",
+    ".type": "function",
+    ".description": "Finds a pick row on an actor.",
+    ".descriptionSource": "reviewed",
+    ".line": 25,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Owner."
+      },
+      {
+        ".name": "parentId",
+        ".type": "string",
+        ".description": "Parent item id."
+      },
+      {
+        ".name": "rowId",
+        ".type": "string",
+        ".description": "Row id."
+      }
+    ],
+    ".return": {
+      ".type": "object|null",
+      ".description": "Parent and row."
+    }
+  },
+  "pickOf": {
+    ".name": "pickOf",
+    ".type": "function",
+    ".description": "The parent and row an item fills.",
+    ".descriptionSource": "reviewed",
+    ".line": 31,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      }
+    ],
+    ".return": {
+      ".type": "object|null",
+      ".description": "Parent and row."
+    }
+  },
+  "levelOfClass": {
+    ".name": "levelOfClass",
+    ".type": "function",
+    ".description": "Level of an item's class.",
+    ".descriptionSource": "reviewed",
+    ".line": 36,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      }
+    ],
+    ".return": {
+      ".type": "number|null",
+      ".description": "Null without the class."
+    }
+  },
+  "pickLevel": {
+    ".name": "pickLevel",
+    ".type": "function",
+    ".description": "Class level at which a pick is made. A row without a level takes the level of the pick that holds its parent, or the level of the class.",
+    ".descriptionSource": "reviewed",
+    ".line": 41,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "parent",
+        ".type": "Item",
+        ".description": "Item that carries the pick rows."
+      },
+      {
+        ".name": "row",
+        ".type": "object",
+        ".description": "Pick row: id, level, name, filters and its optional rules."
+      }
+    ],
+    ".return": {
+      ".type": "number",
+      ".description": "Level; Infinity without a class."
+    }
+  },
+  "takenLevel": {
+    ".name": "takenLevel",
+    ".type": "function",
+    ".description": "Level at which a picked item was taken.",
+    ".descriptionSource": "reviewed",
+    ".line": 47,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      }
+    ],
+    ".return": {
+      ".type": "number",
+      ".description": "0 for an item that is not a pick."
+    }
+  },
+  "isFirstCopy": {
+    ".name": "isFirstCopy",
+    ".type": "function",
+    ".description": "Whether an item is the first of its copies in the class.",
+    ".descriptionSource": "reviewed",
+    ".line": 52,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "First or not."
+    }
+  },
+  "isReplacedPick": {
+    ".name": "isReplacedPick",
+    ".type": "function",
+    ".description": "Whether an archetype of the class takes the row away.",
+    ".descriptionSource": "reviewed",
+    ".line": 58,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "parent",
+        ".type": "Item",
+        ".description": "Item that carries the pick rows."
+      },
+      {
+        ".name": "row",
+        ".type": "object",
+        ".description": "Pick row: id, level, name, filters and its optional rules."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "Taken away or not."
+    }
+  },
+  "isDue": {
+    ".name": "isDue",
+    ".type": "function",
+    ".description": "Whether a row is open: not taken away, on the first copy when it is given once, and its level reached.",
+    ".descriptionSource": "reviewed",
+    ".line": 63,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "parent",
+        ".type": "Item",
+        ".description": "Item that carries the pick rows."
+      },
+      {
+        ".name": "row",
+        ".type": "object",
+        ".description": "Pick row: id, level, name, filters and its optional rules."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "Due or not."
+    }
+  },
+  "packOf": {
+    ".name": "packOf",
+    ".type": "function",
+    ".description": "Compendium of a uuid.",
+    ".descriptionSource": "reviewed",
+    ".line": 70,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "uuid",
+        ".type": "string",
+        ".description": "Uuid."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Collection id; empty outside a compendium."
+    }
+  },
+  "filterValues": {
+    ".name": "filterValues",
+    ".type": "function",
+    ".description": "Tags, associated classes and compendium of an item or index entry.",
+    ".descriptionSource": "reviewed",
+    ".line": 74,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "entry",
+        ".type": "object",
+        ".description": "Item or index entry."
+      },
+      {
+        ".name": "uuid",
+        ".type": "string",
+        ".description": "Its source uuid."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Arrays under the browser's filter ids tag, class and pack."
+    }
+  },
+  "activeFilters": {
+    ".name": "activeFilters",
+    ".type": "function",
+    ".description": "The row's filters that have values.",
+    ".descriptionSource": "reviewed",
+    ".line": 83,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "row",
+        ".type": "object",
+        ".description": "Pick row: id, level, name, filters and its optional rules."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Filter id to values."
+    }
+  },
+  "matches": {
+    ".name": "matches",
+    ".type": "function",
+    ".description": "Whether an item carries every tag and one of the values of each other filter, as pf1's feat browser filters.",
+    ".descriptionSource": "reviewed",
+    ".line": 87,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      },
+      {
+        ".name": "row",
+        ".type": "object",
+        ".description": "Pick row: id, level, name, filters and its optional rules."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "Match."
+    }
+  }
+}

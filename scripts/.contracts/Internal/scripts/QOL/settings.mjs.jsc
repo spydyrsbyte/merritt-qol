@@ -1,0 +1,271 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL settings",
+  ".type": "module",
+  ".description": "Setting keys, choices and registration for Merritt QOL.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/settings.mjs",
+  ".sourceHash": "7f3649276100f02f8871dd2ccb4ce48ede050783d8500571aca06104367ca38b",
+  ".imports": [],
+  "MODULE_ID": {
+    ".name": "MODULE_ID",
+    ".type": "constant",
+    ".description": "The module's ID.",
+    ".valueType": "string",
+    ".initialExpression": "\"merritt-qol\"",
+    ".line": 1,
+    ".access": "internal"
+  },
+  "LOGGING_MENU": {
+    ".name": "LOGGING_MENU",
+    ".type": "constant",
+    ".description": "Settings menu key for the Logging window.",
+    ".valueType": "string",
+    ".initialExpression": "\"loggingMenu\"",
+    ".line": 2,
+    ".access": "internal"
+  },
+  "HEALTH_LOG_DETAIL": {
+    ".name": "HEALTH_LOG_DETAIL",
+    ".type": "constant",
+    ".description": "Setting key for the health log detail: off, summary or detailed.",
+    ".valueType": "string",
+    ".initialExpression": "\"healthLogDetail\"",
+    ".line": 3,
+    ".access": "internal"
+  },
+  "HEALTH_LOG_AUDIENCE": {
+    ".name": "HEALTH_LOG_AUDIENCE",
+    ".type": "constant",
+    ".description": "Setting key for who sees health log messages.",
+    ".valueType": "string",
+    ".initialExpression": "\"healthLogAudience\"",
+    ".line": 4,
+    ".access": "internal"
+  },
+  "HEALTH_LOG_ACTORS": {
+    ".name": "HEALTH_LOG_ACTORS",
+    ".type": "constant",
+    ".description": "Setting key for which actor types are logged.",
+    ".valueType": "string",
+    ".initialExpression": "\"healthLogActors\"",
+    ".line": 5,
+    ".access": "internal"
+  },
+  "HEALTH_LOG_DAMAGE_COLOR": {
+    ".name": "HEALTH_LOG_DAMAGE_COLOR",
+    ".type": "constant",
+    ".description": "Setting key for the damage message colour.",
+    ".valueType": "string",
+    ".initialExpression": "\"healthLogDamageColor\"",
+    ".line": 6,
+    ".access": "internal"
+  },
+  "HEALTH_LOG_HEALING_COLOR": {
+    ".name": "HEALTH_LOG_HEALING_COLOR",
+    ".type": "constant",
+    ".description": "Setting key for the healing message colour.",
+    ".valueType": "string",
+    ".initialExpression": "\"healthLogHealingColor\"",
+    ".line": 7,
+    ".access": "internal"
+  },
+  "HEALTH_LOG_TEXT_COLOR": {
+    ".name": "HEALTH_LOG_TEXT_COLOR",
+    ".type": "constant",
+    ".description": "Setting key for the message text colour.",
+    ".valueType": "string",
+    ".initialExpression": "\"healthLogTextColor\"",
+    ".line": 8,
+    ".access": "internal"
+  },
+  "HEALTH_LOG_FONT": {
+    ".name": "HEALTH_LOG_FONT",
+    ".type": "constant",
+    ".description": "Setting key for the message font family; blank uses the chat font.",
+    ".valueType": "string",
+    ".initialExpression": "\"healthLogFont\"",
+    ".line": 9,
+    ".access": "internal"
+  },
+  "HEALTH_LOG_FONT_SIZE": {
+    ".name": "HEALTH_LOG_FONT_SIZE",
+    ".type": "constant",
+    ".description": "Setting key for the message font size in pixels; null uses the chat size; defaults to 11.",
+    ".valueType": "string",
+    ".initialExpression": "\"healthLogFontSize\"",
+    ".line": 10,
+    ".access": "internal"
+  },
+  "HEALTH_LOG_BOLD": {
+    ".name": "HEALTH_LOG_BOLD",
+    ".type": "constant",
+    ".description": "Setting key for bold messages.",
+    ".valueType": "string",
+    ".initialExpression": "\"healthLogBold\"",
+    ".line": 11,
+    ".access": "internal"
+  },
+  "HEALTH_LOG_ITALIC": {
+    ".name": "HEALTH_LOG_ITALIC",
+    ".type": "constant",
+    ".description": "Setting key for italic messages.",
+    ".valueType": "string",
+    ".initialExpression": "\"healthLogItalic\"",
+    ".line": 12,
+    ".access": "internal"
+  },
+  "HEALTH_LOG_DETAILS": {
+    ".name": "HEALTH_LOG_DETAILS",
+    ".type": "constant",
+    ".description": "Health log detail choices.",
+    ".valueType": "string[]",
+    ".initialExpression": "[\"off\", \"summary\", \"detailed\"]",
+    ".line": 13,
+    ".access": "internal"
+  },
+  "HEALTH_LOG_AUDIENCES": {
+    ".name": "HEALTH_LOG_AUDIENCES",
+    ".type": "constant",
+    ".description": "Health log audience choices.",
+    ".valueType": "string[]",
+    ".initialExpression": "[\"everyone\", \"owners\", \"gm\"]",
+    ".line": 14,
+    ".access": "internal"
+  },
+  "HEALTH_LOG_ACTOR_TYPES": {
+    ".name": "HEALTH_LOG_ACTOR_TYPES",
+    ".type": "constant",
+    ".description": "Health log actor choices.",
+    ".valueType": "string[]",
+    ".initialExpression": "[\"all\", \"characters\", \"npcs\"]",
+    ".line": 15,
+    ".access": "internal"
+  },
+  "LOGGING_SETTINGS": {
+    ".name": "LOGGING_SETTINGS",
+    ".type": "constant",
+    ".description": "Setting keys shown in the Logging window, in display order.",
+    ".valueType": "string[]",
+    ".line": 17,
+    ".access": "internal"
+  },
+  "choices": {
+    ".name": "choices",
+    ".type": "function",
+    ".description": "Builds a choices object mapping each key to its localization key.",
+    ".descriptionSource": "reviewed",
+    ".line": 30,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "prefix",
+        ".type": "string",
+        ".description": "Localization key prefix."
+      },
+      {
+        ".name": "keys",
+        ".type": "string[]",
+        ".description": "Choice keys."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Key to localization key."
+    }
+  },
+  "fontChoices": {
+    ".name": "fontChoices",
+    ".type": "function",
+    ".description": "Returns the font choices: blank for the chat default, then every font Foundry makes available.",
+    ".descriptionSource": "reviewed",
+    ".line": 34,
+    ".access": "module",
+    ".parameters": [],
+    ".return": {
+      ".type": "object",
+      ".description": "Font family to label."
+    },
+    ".calls": [
+      "FontConfig.getAvailableFontChoices",
+      "game.i18n.localize"
+    ]
+  },
+  "register": {
+    ".name": "register",
+    ".type": "function",
+    ".description": "Registers a world setting hidden from the settings list, with its name and hint taken from MERRITT_QOL.HealthLog.<label>.",
+    ".descriptionSource": "reviewed",
+    ".line": 39,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "key",
+        ".type": "string",
+        ".description": "Setting key."
+      },
+      {
+        ".name": "label",
+        ".type": "string",
+        ".description": "Localization group under MERRITT_QOL.HealthLog."
+      },
+      {
+        ".name": "type",
+        ".type": "DataField",
+        ".description": "Setting type."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".calls": [
+      "game.settings.register"
+    ],
+    ".effects": [
+      "Registers a world setting."
+    ]
+  },
+  "registerSettings": {
+    ".name": "registerSettings",
+    ".type": "function",
+    ".description": "Registers the health log settings: detail (default summary), audience (default everyone), actors (default all), damage colour (#b40000), healing colour (#2e7d32), text colour (#ffffff), font (default chat font), font size (default 11), bold (default off) and italic (default off).",
+    ".descriptionSource": "reviewed",
+    ".line": 49,
+    ".access": "internal",
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".calls": [
+      "register"
+    ],
+    ".effects": [
+      "Registers ten world settings."
+    ]
+  },
+  "setting": {
+    ".name": "setting",
+    ".type": "function",
+    ".description": "Reads one of this module's settings.",
+    ".descriptionSource": "reviewed",
+    ".line": 69,
+    ".access": "internal",
+    ".parameters": [
+      {
+        ".name": "key",
+        ".type": "string",
+        ".description": "Setting key."
+      }
+    ],
+    ".return": {
+      ".type": "any",
+      ".description": "Setting value."
+    },
+    ".calls": [
+      "game.settings.get"
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL pick browser filter",
+  ".type": "module",
+  ".description": "Filter of pf1's feat browser that shows the entries the waiting pick accepts.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Picks/browser.mjs",
+  ".sourceHash": "66ce4b1d44908266e859fca01d163cf82cacd810771e9c6354f734905a4e8a13",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./needs.mjs",
+      ".names": [
+        {
+          "local": "NEEDS_FIELD",
+          "imported": "NEEDS_FIELD"
+        }
+      ]
+    },
+    {
+      ".from": "./waiting.mjs",
+      ".names": [
+        {
+          "local": "waitingAccepts",
+          "imported": "waitingAccepts"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/Picks/needs.mjs",
+    "scripts/QOL/Picks/waiting.mjs",
+    "lang/en.json"
+  ],
+  "createNeedsFilter": {
+    ".name": "createNeedsFilter",
+    ".type": "function",
+    ".description": "Builds the filter on pf1's base filter.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module",
+    ".parameters": [],
+    ".return": {
+      ".type": "Function",
+      ".description": "Filter class."
+    }
+  },
+  "registerNeedsFilter": {
+    ".name": "registerNeedsFilter",
+    ".type": "function",
+    ".description": "Adds the filter to the feat browser on setup.",
+    ".descriptionSource": "reviewed",
+    ".line": 28,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".effects": [
+      "Extends FeatBrowser.filterClasses."
+    ]
+  }
+}

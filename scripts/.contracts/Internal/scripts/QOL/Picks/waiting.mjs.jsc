@@ -1,0 +1,290 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL waiting pick",
+  ".type": "module",
+  ".description": "The one placeholder that waits for the next matching item, and how items fill and link to it.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Picks/waiting.mjs",
+  ".sourceHash": "405735aa5e44ddce7d5701a351d7e3c75fc3ff17e1260d130497d73a728feb88",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "../Archetypes/data.mjs",
+      ".names": [
+        {
+          "local": "sourceUuid",
+          "imported": "sourceUuid"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "PICK_FLAG",
+          "imported": "PICK_FLAG"
+        },
+        {
+          "local": "activeFilters",
+          "imported": "activeFilters"
+        },
+        {
+          "local": "isDue",
+          "imported": "isDue"
+        },
+        {
+          "local": "isReplacedPick",
+          "imported": "isReplacedPick"
+        },
+        {
+          "local": "matches",
+          "imported": "matches"
+        },
+        {
+          "local": "pickKey",
+          "imported": "pickKey"
+        },
+        {
+          "local": "pickOf",
+          "imported": "pickOf"
+        },
+        {
+          "local": "pickedItem",
+          "imported": "pickedItem"
+        },
+        {
+          "local": "rowById",
+          "imported": "rowById"
+        }
+      ]
+    },
+    {
+      ".from": "./needs.mjs",
+      ".names": [
+        {
+          "local": "openTo",
+          "imported": "openTo"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/Picks/data.mjs",
+    "scripts/QOL/Picks/needs.mjs",
+    "scripts/QOL/Picks/adapt.mjs",
+    "scripts/QOL/Picks/listing.mjs"
+  ],
+  "PLACEHOLDER": {
+    ".name": "PLACEHOLDER",
+    ".type": "constant",
+    ".description": "CSS class of a placeholder row.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "internal",
+    ".exported": true
+  },
+  "WAITING": {
+    ".name": "WAITING",
+    ".type": "constant",
+    ".description": "CSS class of the waiting placeholder.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "internal",
+    ".exported": true
+  },
+  "waiting": {
+    ".name": "waiting",
+    ".type": "variable",
+    ".description": "The waiting row: key, actor uuid, parent id, row id and its check; null when none waits.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "module"
+  },
+  "isWaiting": {
+    ".name": "isWaiting",
+    ".type": "function",
+    ".description": "Whether the row with this key waits.",
+    ".descriptionSource": "reviewed",
+    ".line": 11,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "key",
+        ".type": "string",
+        ".description": "Pick key."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "Waiting or not."
+    }
+  },
+  "waitingAccepts": {
+    ".name": "waitingAccepts",
+    ".type": "function",
+    ".description": "Check of the waiting row.",
+    ".descriptionSource": "reviewed",
+    ".line": 15,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "Function|null",
+      ".description": "Null when none waits."
+    }
+  },
+  "showWaiting": {
+    ".name": "showWaiting",
+    ".type": "function",
+    ".description": "Marks the waiting placeholder on every open sheet.",
+    ".descriptionSource": "reviewed",
+    ".line": 19,
+    ".access": "module",
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "stopWaiting": {
+    ".name": "stopWaiting",
+    ".type": "function",
+    ".description": "Ends the wait.",
+    ".descriptionSource": "reviewed",
+    ".line": 25,
+    ".access": "module",
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".effects": [
+      "Clears the marker on open sheets."
+    ]
+  },
+  "toggleWaiting": {
+    ".name": "toggleWaiting",
+    ".type": "function",
+    ".description": "Makes a row wait and opens pf1's feat browser with its filters, or ends the wait when the row already waits.",
+    ".descriptionSource": "reviewed",
+    ".line": 31,
+    ".access": "internal",
+    ".exported": true,
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "parent",
+        ".type": "Item",
+        ".description": "Item that carries the pick rows."
+      },
+      {
+        ".name": "row",
+        ".type": "object",
+        ".description": "Pick row: id, level, name, filters and its optional rules."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves after the browser renders."
+    },
+    ".effects": [
+      "Replaces the row that waited before."
+    ]
+  },
+  "fillWaiting": {
+    ".name": "fillWaiting",
+    ".type": "function",
+    ".description": "Marks a new accepted item as the pick of the waiting row and gives a class feature the parent's class.",
+    ".descriptionSource": "reviewed",
+    ".line": 39,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      }
+    ],
+    ".return": {
+      ".type": "object|null",
+      ".description": "Filled parent and row."
+    },
+    ".effects": [
+      "Updates the source of the item before creation."
+    ]
+  },
+  "claimPick": {
+    ".name": "claimPick",
+    ".type": "function",
+    ".description": "Fills the waiting row, or clears a pick flag whose row is missing or filled.",
+    ".descriptionSource": "reviewed",
+    ".line": 55,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      }
+    ],
+    ".return": {
+      ".type": "object|null",
+      ".description": "Filled parent and row."
+    }
+  },
+  "linkPick": {
+    ".name": "linkPick",
+    ".type": "function",
+    ".description": "Links a created pick as a child of its parent.",
+    ".descriptionSource": "reviewed",
+    ".line": 64,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      },
+      {
+        ".name": "options",
+        ".type": "object",
+        ".description": "Creation options."
+      },
+      {
+        ".name": "userId",
+        ".type": "string",
+        ".description": "Creating user."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves after the link is stored."
+    }
+  },
+  "registerWaiting": {
+    ".name": "registerWaiting",
+    ".type": "function",
+    ".description": "Registers the item and browser hooks.",
+    ".descriptionSource": "reviewed",
+    ".line": 71,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

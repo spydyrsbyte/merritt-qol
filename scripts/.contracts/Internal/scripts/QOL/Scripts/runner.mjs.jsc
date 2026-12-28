@@ -1,0 +1,281 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL script runner",
+  ".type": "module",
+  ".description": "Runs the scripts of one category on an actor's items, synchronously, so roll scripts finish inside pf1's synchronous roll hooks. Scripts are compiled once per source text and variable list as plain functions; a script that only compiles as an async function (it uses await) runs as one, without being waited for, and cannot cancel. Each script's error is logged with its item and shown as a notification, and the remaining scripts still run.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Scripts/runner.mjs",
+  ".sourceHash": "299a50814a35298056e9e9f655da605b47e71fd427fb46ae15069d0a3f9984bb",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./categories.mjs",
+      ".names": [
+        {
+          "local": "PASSIVE_ITEM_TYPES",
+          "imported": "PASSIVE_ITEM_TYPES"
+        },
+        {
+          "local": "SCRIPT_VARIABLES",
+          "imported": "SCRIPT_VARIABLES"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [],
+  "AsyncFunction": {
+    ".name": "AsyncFunction",
+    ".type": "constant",
+    ".description": "The AsyncFunction constructor.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "module",
+    ".valueType": "Function"
+  },
+  "compiled": {
+    ".name": "compiled",
+    ".type": "constant",
+    ".description": "Compiled scripts keyed by variable names and source text.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module",
+    ".valueType": "Map<string, Function>"
+  },
+  "compile": {
+    ".name": "compile",
+    ".type": "function",
+    ".description": "Compiles a script as a plain function, or as an async function when it only parses as one; caches the result.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "source",
+        ".type": "string",
+        ".description": "Script source."
+      },
+      {
+        ".name": "names",
+        ".type": "string[]",
+        ".description": "Parameter names."
+      }
+    ],
+    ".return": {
+      ".type": "Function",
+      ".description": "Compiled script."
+    }
+  },
+  "scriptSource": {
+    ".name": "scriptSource",
+    ".type": "function",
+    ".description": "A script call's source: its own text, or the command of the macro it points to.",
+    ".descriptionSource": "reviewed",
+    ".line": 23,
+    ".access": "module",
+    ".calls": [
+      "fromUuidSync"
+    ],
+    ".parameters": [
+      {
+        ".name": "script",
+        ".type": "ScriptCall",
+        ".description": "pf1 script call."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Source."
+    }
+  },
+  "report": {
+    ".name": "report",
+    ".type": "function",
+    ".description": "Logs a failed script with its item and shows an error notification.",
+    ".descriptionSource": "reviewed",
+    ".line": 27,
+    ".access": "module",
+    ".calls": [
+      "ui.notifications.error"
+    ],
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item."
+      },
+      {
+        ".name": "script",
+        ".type": "ScriptCall",
+        ".description": "Script call."
+      },
+      {
+        ".name": "error",
+        ".type": "Error",
+        ".description": "Error."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "actorToken": {
+    ".name": "actorToken",
+    ".type": "function",
+    ".description": "The actor's token: its synthetic token, else its first active token.",
+    ".descriptionSource": "reviewed",
+    ".line": 32,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "Token|null",
+      ".description": "Token."
+    }
+  },
+  "scriptItems": {
+    ".name": "scriptItems",
+    ".type": "function",
+    ".description": "Items whose scripts run: the actor's active items of PASSIVE_ITEM_TYPES, plus the item being used.",
+    ".descriptionSource": "reviewed",
+    ".line": 36,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      },
+      {
+        ".name": "usedItem",
+        ".type": "Item|null",
+        ".description": "Item being used."
+      }
+    ],
+    ".return": {
+      ".type": "Item[]",
+      ".description": "Items."
+    }
+  },
+  "runScripts": {
+    ".name": "runScripts",
+    ".type": "function",
+    ".description": "Runs every script of the category on the actor's script items synchronously, highest priority first across all items. accepts(item, script) filters scripts (Custom uses it for the hook and run-on choice).",
+    ".descriptionSource": "reviewed",
+    ".line": 53,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "matchingScripts",
+      "execute",
+      "report"
+    ],
+    ".parameters": [
+      {
+        ".name": "run",
+        ".type": "object",
+        ".description": "{ category, variables, actor, usedItem, values, hook, args, accepts }."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "False when a synchronous script returned false; true otherwise, including when there is no actor."
+    }
+  },
+  "matchingScripts": {
+    ".name": "matchingScripts",
+    ".type": "function",
+    ".description": "Scripts of the category on the actor's script items that accepts allows, highest priority first across all items; equal priorities keep item order.",
+    ".descriptionSource": "reviewed",
+    ".line": 42,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "run",
+        ".type": "object",
+        ".description": "{ category, variables, actor, usedItem, values, hook, args, accepts }."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "{ item, script }."
+    },
+    ".calls": [
+      "scriptItems"
+    ]
+  },
+  "execute": {
+    ".name": "execute",
+    ".type": "function",
+    ".description": "Compiles and calls one script with SCRIPT_VARIABLES then the category's variables.",
+    ".descriptionSource": "reviewed",
+    ".line": 48,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item the script is on."
+      },
+      {
+        ".name": "script",
+        ".type": "ScriptCall",
+        ".description": "Script call."
+      },
+      {
+        ".name": "run",
+        ".type": "object",
+        ".description": "{ category, variables, actor, usedItem, values, hook, args, accepts }."
+      }
+    ],
+    ".return": {
+      ".type": "any",
+      ".description": "The script's result."
+    },
+    ".calls": [
+      "compile",
+      "scriptSource",
+      "actorToken"
+    ]
+  },
+  "runScriptsInOrder": {
+    ".name": "runScriptsInOrder",
+    ".type": "function",
+    ".description": "Runs every script of the category one after another, waiting for each. Errors are reported and the remaining scripts still run.",
+    ".descriptionSource": "reviewed",
+    ".line": 69,
+    ".access": "internal",
+    ".exported": true,
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "run",
+        ".type": "object",
+        ".description": "{ category, variables, actor, usedItem, values, hook, args, accepts }."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when all have finished."
+    },
+    ".calls": [
+      "matchingScripts",
+      "execute",
+      "report"
+    ]
+  }
+}

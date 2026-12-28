@@ -1,0 +1,27 @@
+import { registerSettings } from "./QOL/settings.mjs";
+import { registerLoggingMenu } from "./QOL/Logging/config.mjs";
+import { registerDamageParts } from "./QOL/DamageParts/main.mjs";
+import { registerHealthLog } from "./QOL/HealthLog/main.mjs";
+import { registerCoins } from "./QOL/Coins/main.mjs";
+import { registerScripts } from "./QOL/Scripts/main.mjs";
+import { registerArchetypes } from "./QOL/Archetypes/main.mjs";
+import { registerPicks } from "./QOL/Picks/main.mjs";
+import { registerCharacterSetup } from "./QOL/CharacterSetup/main.mjs";
+import { registerSummary } from "./QOL/Summary/main.mjs";
+import { registerItemEditor } from "./QOL/ItemEditor/main.mjs";
+import { registerTokenEditor } from "./QOL/TokenEditor/main.mjs";
+import { registerActorOptions } from "./QOL/ActorOptions/main.mjs";
+
+Hooks.once("init", registerSettings);
+Hooks.once("init", registerLoggingMenu);
+Hooks.once("init", registerDamageParts);
+Hooks.once("init", registerHealthLog);
+Hooks.once("init", registerCoins);
+Hooks.once("init", registerScripts);
+Hooks.once("init", registerArchetypes);
+Hooks.once("init", registerPicks);
+Hooks.once("init", registerCharacterSetup);
+Hooks.once("init", registerSummary);
+Hooks.once("init", registerItemEditor);
+Hooks.once("init", registerTokenEditor);
+Hooks.once("init", registerActorOptions);

@@ -1,0 +1,333 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL character setup",
+  ".type": "module",
+  ".description": "Character Setup sub-tab of the actor gear tab, registered through the merritt-qol.registerActorTabs hook. Duplicates pf1 12.1's character settings window (CharacterSettingsPF) as a tab: the No Maneuvers option, every ability score link (HP or Vigor, each save, initiative, CMB, melee, ranged, AC, touch AC, CMD Strength and Dexterity parts), and the Point Buy and default skills buttons. The spellcasting profile manager is part of the tab instead of a button: profiles listed with pf1's own markup and styles, sorted, with caster level and spell count, reordered by dragging, created, edited, renamed and deleted. Profile, point buy and default skills controls call pf1's own action handlers from SpellcastingManager and CharacterSettingsPF DEFAULT_OPTIONS.actions, on an unrendered instance of that window, so pf1's dialogs and checks run unchanged. Fields carry data-path instead of form names and stop their change events; each change updates the actor at that path.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/CharacterSetup/main.mjs",
+  ".sourceHash": "6bb07416b0a32128c256da2d8e02b33f35bdc20584645513a284b3ca5fc8183c",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "../ActorOptions/registry.mjs",
+      ".names": [
+        {
+          "local": "ACTOR_TAB_HOOK",
+          "imported": "ACTOR_TAB_HOOK"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "templates/character-setup.hbs",
+    "lang/en.json",
+    "styles/merritt-qol.css"
+  ],
+  "TAB_ID": {
+    ".name": "TAB_ID",
+    ".type": "constant",
+    ".description": "Sub-tab ID: character-setup.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "TEMPLATE": {
+    ".name": "TEMPLATE",
+    ".type": "constant",
+    ".description": "Template path.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "LANG": {
+    ".name": "LANG",
+    ".type": "constant",
+    ".description": "Language key prefix.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "abilityChoices": {
+    ".name": "abilityChoices",
+    ".type": "function",
+    ".description": "Ability keys and localized labels from pf1.config.abilities.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module",
+    ".parameters": [],
+    ".return": {
+      ".type": "object[]",
+      ".description": "{ key, label }."
+    }
+  },
+  "link": {
+    ".name": "link",
+    ".type": "function",
+    ".description": "One ability link: actor path, localized label and current value (blank for none).",
+    ".descriptionSource": "reviewed",
+    ".line": 12,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      },
+      {
+        ".name": "path",
+        ".type": "string",
+        ".description": "Actor data path."
+      },
+      {
+        ".name": "label",
+        ".type": "string",
+        ".description": "Localization key."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "{ path, label, value }."
+    }
+  },
+  "hpLabel": {
+    ".name": "hpLabel",
+    ".type": "function",
+    ".description": "Vigor label when pf1's health config uses Wounds and Vigor for the actor, else Hit Points.",
+    ".descriptionSource": "reviewed",
+    ".line": 16,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Localization key."
+    }
+  },
+  "linkGroups": {
+    ".name": "linkGroups",
+    ".type": "function",
+    ".description": "Ability links grouped as pf1's window groups them: General, Saving Throws, Combat, Defense.",
+    ".descriptionSource": "reviewed",
+    ".line": 21,
+    ".access": "module",
+    ".calls": [
+      "link",
+      "hpLabel"
+    ],
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "{ label, links }."
+    }
+  },
+  "profileEntries": {
+    ".name": "profileEntries",
+    ".type": "function",
+    ".description": "Spellcasting profiles sorted by sort: item ID, identifier, name, caster level total and number of spells using the profile.",
+    ".descriptionSource": "reviewed",
+    ".line": 42,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Profiles."
+    }
+  },
+  "setupContext": {
+    ".name": "setupContext",
+    ".type": "function",
+    ".description": "Template data.",
+    ".descriptionSource": "reviewed",
+    ".line": 53,
+    ".access": "module",
+    ".calls": [
+      "abilityChoices",
+      "linkGroups",
+      "profileEntries"
+    ],
+    ".parameters": [
+      {
+        ".name": "tab",
+        ".type": "object",
+        ".description": "{ actor, sheet, editable }."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "{ editable, noManeuvers, abilities, groups, profiles }."
+    }
+  },
+  "pf1Action": {
+    ".name": "pf1Action",
+    ".type": "function",
+    ".description": "Runs a pf1 window's action handler with an unrendered instance of that window for the actor as this.",
+    ".descriptionSource": "reviewed",
+    ".line": 63,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "AppClass",
+        ".type": "class",
+        ".description": "pf1 window class."
+      },
+      {
+        ".name": "name",
+        ".type": "string",
+        ".description": "Action name."
+      },
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      },
+      {
+        ".name": "event",
+        ".type": "Event",
+        ".description": "Event."
+      },
+      {
+        ".name": "target",
+        ".type": "HTMLElement",
+        ".description": "Clicked element."
+      }
+    ],
+    ".return": {
+      ".type": "any",
+      ".description": "Handler result."
+    }
+  },
+  "openPointBuy": {
+    ".name": "openPointBuy",
+    ".type": "function",
+    ".description": "Brings up the actor's open Point Buy window or opens a new one.",
+    ".descriptionSource": "reviewed",
+    ".line": 70,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "SETUP_ACTIONS": {
+    ".name": "SETUP_ACTIONS",
+    ".type": "constant",
+    ".description": "Tab controls by data-setup-action: createProfile, editProfile, renameProfile, deleteProfile (SpellcastingManager), pointBuy, initSkills (CharacterSettingsPF).",
+    ".descriptionSource": "reviewed",
+    ".line": 76,
+    ".access": "module",
+    ".valueType": "object"
+  },
+  "activateProfileDrag": {
+    ".name": "activateProfileDrag",
+    ".type": "function",
+    ".description": "Native drag and drop between profile rows; a drop sorts the dragged profile onto the row with SpellcastingManager#_onSort.",
+    ".descriptionSource": "reviewed",
+    ".line": 85,
+    ".access": "module",
+    ".effects": [
+      "Updates profile sort values."
+    ],
+    ".parameters": [
+      {
+        ".name": "element",
+        ".type": "HTMLElement",
+        ".description": "Tab body."
+      },
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "activateSetup": {
+    ".name": "activateSetup",
+    ".type": "function",
+    ".description": "Wires data-path fields to actor updates, data-setup-action controls to SETUP_ACTIONS and profile dragging; nothing is wired when the sheet is not editable.",
+    ".descriptionSource": "reviewed",
+    ".line": 107,
+    ".access": "module",
+    ".calls": [
+      "activateProfileDrag"
+    ],
+    ".effects": [
+      "Updates the actor and its spellcasting profiles."
+    ],
+    ".parameters": [
+      {
+        ".name": "element",
+        ".type": "HTMLElement",
+        ".description": "Tab body."
+      },
+      {
+        ".name": "tab",
+        ".type": "object",
+        ".description": "{ actor, sheet, editable }."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "registerCharacterSetup": {
+    ".name": "registerCharacterSetup",
+    ".type": "function",
+    ".description": "Registers the Character Setup sub-tab when merritt-qol calls its actor tab hook; must run before registerActorOptions.",
+    ".descriptionSource": "reviewed",
+    ".line": 126,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "Hooks.once"
+    ],
+    ".effects": [
+      "Registers a one-time merritt-qol.registerActorTabs hook."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

@@ -1,0 +1,193 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL item editor",
+  ".type": "module",
+  ".description": "Item Editor sub-tab of the actor gear tab, registered through the merritt-qol.registerActorTabs hook. Lists every item on the actor (pf1 12 keeps contained items as actor items, so container contents are included with their container's name) using pf1's own item-list markup, one list per item type sorted by name, so pf1's sheet styling applies. Quantity, equip, chat card, edit and delete use pf1's own sheet actions (adjustQuantity, equipItem, displayItemCard, editItem, deleteItem), so they behave as on pf1's tabs, including pf1's delete confirmation and Shift. Names are edited inline in a borderless input; an equipped column shows only for types that have equippable items. Inline inputs carry no form names and stop their change events, so the sheet does not submit them.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/ItemEditor/main.mjs",
+  ".sourceHash": "e842541edb09674a95b2095b5aec93122249f991412365bfb3a691c7999d8002",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "../ActorOptions/registry.mjs",
+      ".names": [
+        {
+          "local": "ACTOR_TAB_HOOK",
+          "imported": "ACTOR_TAB_HOOK"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "templates/item-editor.hbs",
+    "lang/en.json",
+    "styles/merritt-qol.css"
+  ],
+  "TAB_ID": {
+    ".name": "TAB_ID",
+    ".type": "constant",
+    ".description": "Sub-tab ID: item-editor.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "TEMPLATE": {
+    ".name": "TEMPLATE",
+    ".type": "constant",
+    ".description": "Template path.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "typeLabel": {
+    ".name": "typeLabel",
+    ".type": "function",
+    ".description": "Localized item type label from CONFIG.Item.typeLabels.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "type",
+        ".type": "string",
+        ".description": "Item type."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Label."
+    }
+  },
+  "itemEntry": {
+    ".name": "itemEntry",
+    ".type": "function",
+    ".description": "Row data: id, name, image, container name, and quantity and equipped when the item's system data has them.",
+    ".descriptionSource": "reviewed",
+    ".line": 11,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Row."
+    }
+  },
+  "editorContext": {
+    ".name": "editorContext",
+    ".type": "function",
+    ".description": "Item groups by type, sorted by type label then item name; each group notes whether any of its items can be equipped.",
+    ".descriptionSource": "reviewed",
+    ".line": 25,
+    ".access": "module",
+    ".calls": [
+      "itemEntry",
+      "typeLabel"
+    ],
+    ".parameters": [
+      {
+        ".name": "tab",
+        ".type": "object",
+        ".description": "{ actor, sheet, editable }."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "{ groups }."
+    }
+  },
+  "updateItem": {
+    ".name": "updateItem",
+    ".type": "function",
+    ".description": "Updates the item of the input's row.",
+    ".descriptionSource": "reviewed",
+    ".line": 40,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      },
+      {
+        ".name": "input",
+        ".type": "HTMLElement",
+        ".description": "Row input."
+      },
+      {
+        ".name": "data",
+        ".type": "object",
+        ".description": "Update data."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<Item>|undefined",
+      ".description": "Update."
+    }
+  },
+  "activateEditor": {
+    ".name": "activateEditor",
+    ".type": "function",
+    ".description": "Wires inline name edits; an empty name restores the old one.",
+    ".descriptionSource": "reviewed",
+    ".line": 45,
+    ".access": "module",
+    ".calls": [
+      "updateItem"
+    ],
+    ".effects": [
+      "Updates item names."
+    ],
+    ".parameters": [
+      {
+        ".name": "element",
+        ".type": "HTMLElement",
+        ".description": "Item Editor body element."
+      },
+      {
+        ".name": "tab",
+        ".type": "object",
+        ".description": "{ actor, sheet, editable }."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "registerItemEditor": {
+    ".name": "registerItemEditor",
+    ".type": "function",
+    ".description": "Registers the Item Editor sub-tab when merritt-qol calls its actor tab hook; must run before registerActorOptions.",
+    ".descriptionSource": "reviewed",
+    ".line": 56,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "Hooks.once"
+    ],
+    ".effects": [
+      "Registers a one-time merritt-qol.registerActorTabs hook."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

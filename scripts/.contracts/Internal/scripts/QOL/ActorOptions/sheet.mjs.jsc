@@ -1,0 +1,297 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL actor options tab",
+  ".type": "module",
+  ".description": "Adds a gear tab at the end of the pf1 character and NPC sheets' primary tab bar, only while the sheet is editable, in edit mode, and the current player has at least one registered tab for the actor's type turned on; otherwise it is removed, and if it was the active tab the first tab is shown. The tab holds a row of sub-tabs, one per tab the player has turned on, each showing that tab's own template. The active sub-tab is remembered per sheet. The section carries data-application-part, which pf1 12 uses to place tab content in the sheet body (grid-area content).",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/ActorOptions/sheet.mjs",
+  ".sourceHash": "1fbd137fbc945993222a83b7067e29cf5988cfd2add37d5d5a3fe77d0fbd9b53",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./registry.mjs",
+      ".names": [
+        {
+          "local": "actorTabs",
+          "imported": "actorTabs"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "templates/actor-options.hbs",
+    "lang/en.json",
+    "styles/merritt-qol.css"
+  ],
+  "OPTIONS_TAB": {
+    ".name": "OPTIONS_TAB",
+    ".type": "constant",
+    ".description": "Sheet tab ID of the gear tab: merritt-qol-options.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "GROUP": {
+    ".name": "GROUP",
+    ".type": "constant",
+    ".description": "Sheet tab group the gear tab joins: primary.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "TEMPLATE": {
+    ".name": "TEMPLATE",
+    ".type": "constant",
+    ".description": "Gear tab template path.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "renders": {
+    ".name": "renders",
+    ".type": "constant",
+    ".description": "Render counter per sheet; a slower render that is no longer the latest is dropped.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module",
+    ".valueType": "WeakMap"
+  },
+  "activeSubTabs": {
+    ".name": "activeSubTabs",
+    ".type": "constant",
+    ".description": "Active sub-tab ID per sheet.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "module",
+    ".valueType": "WeakMap"
+  },
+  "editMode": {
+    ".name": "editMode",
+    ".type": "function",
+    ".description": "Whether the sheet is editable, not fragile, and in pf1's edit mode.",
+    ".descriptionSource": "reviewed",
+    ".line": 11,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "sheet",
+        ".type": "ActorSheetPF",
+        ".description": "pf1 actor sheet."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "In edit mode."
+    }
+  },
+  "nextToken": {
+    ".name": "nextToken",
+    ".type": "function",
+    ".description": "Advances and returns the sheet's render counter.",
+    ".descriptionSource": "reviewed",
+    ".line": 15,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "sheet",
+        ".type": "ActorSheetPF",
+        ".description": "pf1 actor sheet."
+      }
+    ],
+    ".return": {
+      ".type": "number",
+      ".description": "Counter."
+    }
+  },
+  "removeOptionsTab": {
+    ".name": "removeOptionsTab",
+    ".type": "function",
+    ".description": "Removes the gear link and section; switches to the first tab if the gear tab was active.",
+    ".descriptionSource": "reviewed",
+    ".line": 21,
+    ".access": "module",
+    ".calls": [
+      "ActorSheetPF#changeTab"
+    ],
+    ".parameters": [
+      {
+        ".name": "sheet",
+        ".type": "ActorSheetPF",
+        ".description": "pf1 actor sheet."
+      },
+      {
+        ".name": "nav",
+        ".type": "HTMLElement",
+        ".description": "Primary tab bar."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "optionsLink": {
+    ".name": "optionsLink",
+    ".type": "function",
+    ".description": "The gear link in the tab bar, created at the end when missing.",
+    ".descriptionSource": "reviewed",
+    ".line": 29,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "nav",
+        ".type": "HTMLElement",
+        ".description": "Primary tab bar."
+      }
+    ],
+    ".return": {
+      ".type": "HTMLElement",
+      ".description": "Link."
+    }
+  },
+  "subTabContexts": {
+    ".name": "subTabContexts",
+    ".type": "function",
+    ".description": "Builds each sub-tab's label, icon, active state and rendered body.",
+    ".descriptionSource": "reviewed",
+    ".line": 43,
+    ".access": "module",
+    ".async": true,
+    ".calls": [
+      "actorTabs",
+      "renderTemplate"
+    ],
+    ".parameters": [
+      {
+        ".name": "sheet",
+        ".type": "ActorSheetPF",
+        ".description": "pf1 actor sheet."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<object[]>",
+      ".description": "Sub-tab contexts."
+    }
+  },
+  "showSubTab": {
+    ".name": "showSubTab",
+    ".type": "function",
+    ".description": "Marks one sub-tab and its content active and remembers it.",
+    ".descriptionSource": "reviewed",
+    ".line": 59,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "sheet",
+        ".type": "ActorSheetPF",
+        ".description": "pf1 actor sheet."
+      },
+      {
+        ".name": "section",
+        ".type": "HTMLElement",
+        ".description": "Gear tab section."
+      },
+      {
+        ".name": "id",
+        ".type": "string",
+        ".description": "Sub-tab ID."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "activateSection": {
+    ".name": "activateSection",
+    ".type": "function",
+    ".description": "Wires sub-tab clicks and calls each tab's onRender with its body element.",
+    ".descriptionSource": "reviewed",
+    ".line": 64,
+    ".access": "module",
+    ".calls": [
+      "showSubTab"
+    ],
+    ".parameters": [
+      {
+        ".name": "sheet",
+        ".type": "ActorSheetPF",
+        ".description": "pf1 actor sheet."
+      },
+      {
+        ".name": "section",
+        ".type": "HTMLElement",
+        ".description": "Gear tab section."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "injectOptionsTab": {
+    ".name": "injectOptionsTab",
+    ".type": "function",
+    ".description": "Adds, refreshes or removes the gear tab on each sheet render.",
+    ".descriptionSource": "reviewed",
+    ".line": 78,
+    ".access": "module",
+    ".async": true,
+    ".calls": [
+      "editMode",
+      "removeOptionsTab",
+      "subTabContexts",
+      "optionsLink",
+      "activateSection",
+      "actorTabs"
+    ],
+    ".parameters": [
+      {
+        ".name": "sheet",
+        ".type": "ActorSheetPF",
+        ".description": "pf1 actor sheet."
+      },
+      {
+        ".name": "element",
+        ".type": "HTMLElement",
+        ".description": "Sheet element."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "registerActorOptionsTab": {
+    ".name": "registerActorOptionsTab",
+    ".type": "function",
+    ".description": "Hooks the character and NPC sheet renders.",
+    ".descriptionSource": "reviewed",
+    ".line": 105,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "Hooks.on"
+    ],
+    ".effects": [
+      "Registers renderCharacterSheetPF and renderNPCSheetPF hooks."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

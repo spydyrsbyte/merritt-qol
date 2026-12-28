@@ -1,0 +1,348 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL pick links",
+  ".type": "module",
+  ".description": "Pick rows and the requirements of an option in the Supplements table of the item sheet.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Picks/links.mjs",
+  ".sourceHash": "6ad0c73d3d63f988731fee0730672ef6d32deaf9a9def776a168629490ab5de0",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "PICKS_FLAG",
+          "imported": "PICKS_FLAG"
+        },
+        {
+          "local": "PICK_TYPE",
+          "imported": "PICK_TYPE"
+        },
+        {
+          "local": "filterValues",
+          "imported": "filterValues"
+        },
+        {
+          "local": "picksOf",
+          "imported": "picksOf"
+        }
+      ]
+    },
+    {
+      ".from": "./needs-form.mjs",
+      ".names": [
+        {
+          "local": "activateNeeds",
+          "imported": "activateNeeds"
+        },
+        {
+          "local": "needsContext",
+          "imported": "needsContext"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/Picks/data.mjs",
+    "scripts/QOL/Picks/needs-form.mjs",
+    "templates/picks/link-rows.hbs"
+  ],
+  "TEMPLATE": {
+    ".name": "TEMPLATE",
+    ".type": "constant",
+    ".description": "Rows template path.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module"
+  },
+  "ROWS": {
+    ".name": "ROWS",
+    ".type": "constant",
+    ".description": "CSS class of the rows' table body.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module"
+  },
+  "INDEX_FIELDS": {
+    ".name": "INDEX_FIELDS",
+    ".type": "constant",
+    ".description": "Compendium index fields the filters read.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module"
+  },
+  "FILTERS": {
+    ".name": "FILTERS",
+    ".type": "constant",
+    ".description": "Filter ids and their labels.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module"
+  },
+  "TOGGLES": {
+    ".name": "TOGGLES",
+    ".type": "constant",
+    ".description": "On and off rules of a row.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "module"
+  },
+  "renders": {
+    ".name": "renders",
+    ".type": "constant",
+    ".description": "Latest render token of each sheet.",
+    ".descriptionSource": "reviewed",
+    ".line": 10,
+    ".access": "module"
+  },
+  "feats": {
+    ".name": "feats",
+    ".type": "function",
+    ".description": "Whether a compendium holds visible features.",
+    ".descriptionSource": "reviewed",
+    ".line": 12,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "pack",
+        ".type": "CompendiumCollection",
+        ".description": "Compendium."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "Holds or not."
+    }
+  },
+  "valueLabel": {
+    ".name": "valueLabel",
+    ".type": "function",
+    ".description": "Label of a filter value.",
+    ".descriptionSource": "reviewed",
+    ".line": 16,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "key",
+        ".type": "string",
+        ".description": "Filter id."
+      },
+      {
+        ".name": "value",
+        ".type": "string",
+        ".description": "Value."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Compendium title or the value."
+    }
+  },
+  "knownValues": {
+    ".name": "knownValues",
+    ".type": "function",
+    ".description": "Tags, classes and compendiums of the features in the world and the visible compendiums.",
+    ".descriptionSource": "reviewed",
+    ".line": 20,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "Promise<object>",
+      ".description": "Sets by filter id."
+    }
+  },
+  "swapLabels": {
+    ".name": "swapLabels",
+    ".type": "function",
+    ".description": "Texts of the ability swaps.",
+    ".descriptionSource": "reviewed",
+    ".line": 30,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "swaps",
+        ".type": "object",
+        ".description": "New ability by old ability."
+      }
+    ],
+    ".return": {
+      ".type": "string[]",
+      ".description": "Localized texts."
+    }
+  },
+  "rowContext": {
+    ".name": "rowContext",
+    ".type": "function",
+    ".description": "Template data of a pick row.",
+    ".descriptionSource": "reviewed",
+    ".line": 35,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "row",
+        ".type": "object",
+        ".description": "Pick row: id, level, name, filters and its optional rules."
+      },
+      {
+        ".name": "known",
+        ".type": "object|null",
+        ".description": "Known filter values."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Id, level, name, filters with options, rules and notes."
+    }
+  },
+  "savePicks": {
+    ".name": "savePicks",
+    ".type": "function",
+    ".description": "Stores changed pick rows.",
+    ".descriptionSource": "reviewed",
+    ".line": 54,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      },
+      {
+        ".name": "change",
+        ".type": "Function",
+        ".description": "Receives a copy of the rows and returns the new rows."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<Item>",
+      ".description": "Updated item."
+    }
+  },
+  "saveRow": {
+    ".name": "saveRow",
+    ".type": "function",
+    ".description": "Stores a change to one row.",
+    ".descriptionSource": "reviewed",
+    ".line": 59,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      },
+      {
+        ".name": "id",
+        ".type": "string",
+        ".description": "Row id."
+      },
+      {
+        ".name": "change",
+        ".type": "Function",
+        ".description": "Changes the row."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<Item>",
+      ".description": "Updated item."
+    }
+  },
+  "changeRow": {
+    ".name": "changeRow",
+    ".type": "function",
+    ".description": "Applies an input to a row.",
+    ".descriptionSource": "reviewed",
+    ".line": 67,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "row",
+        ".type": "object",
+        ".description": "Pick row: id, level, name, filters and its optional rules."
+      },
+      {
+        ".name": "input",
+        ".type": "HTMLElement",
+        ".description": "Input."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "activateRows": {
+    ".name": "activateRows",
+    ".type": "function",
+    ".description": "Binds the controls of the rows.",
+    ".descriptionSource": "reviewed",
+    ".line": 75,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "body",
+        ".type": "HTMLElement",
+        ".description": "Table body of the rows."
+      },
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "injectPickRows": {
+    ".name": "injectPickRows",
+    ".type": "function",
+    ".description": "Adds the pick rows after an item sheet renders.",
+    ".descriptionSource": "reviewed",
+    ".line": 91,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "sheet",
+        ".type": "Application",
+        ".description": "Rendered sheet."
+      },
+      {
+        ".name": "element",
+        ".type": "HTMLElement",
+        ".description": "Sheet element."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves after insertion."
+    }
+  },
+  "registerPickLinks": {
+    ".name": "registerPickLinks",
+    ".type": "function",
+    ".description": "Registers the item sheet hook.",
+    ".descriptionSource": "reviewed",
+    ".line": 119,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

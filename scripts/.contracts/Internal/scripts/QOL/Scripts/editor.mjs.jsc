@@ -1,0 +1,214 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL script editor fields",
+  ".type": "module",
+  ".description": "Adds Hook and Run On fields to pf1's script call editor (ScriptEditor), shown only while the category is Custom, and saves them to the item flag when the editor is submitted. Removes a script call's flag entry when pf1 deletes the script call or its category is no longer Custom.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Scripts/editor.mjs",
+  ".sourceHash": "432e7afa900f3df315f4e7e322a3cae5e4677f537c2c494c63d3e74d04462a07",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./categories.mjs",
+      ".names": [
+        {
+          "local": "CUSTOM_CATEGORY",
+          "imported": "CUSTOM_CATEGORY"
+        }
+      ]
+    },
+    {
+      ".from": "./custom.mjs",
+      ".names": [
+        {
+          "local": "RUN_ON_CHOICES",
+          "imported": "RUN_ON_CHOICES"
+        },
+        {
+          "local": "SCRIPT_HOOKS_FLAG",
+          "imported": "SCRIPT_HOOKS_FLAG"
+        },
+        {
+          "local": "scriptHook",
+          "imported": "scriptHook"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "lang/en.json",
+    "styles/merritt-qol.css"
+  ],
+  "HOOK_INPUT": {
+    ".name": "HOOK_INPUT",
+    ".type": "constant",
+    ".description": "Form input name of the hook field; pf1's submit handler ignores it.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "RUN_ON_INPUT": {
+    ".name": "RUN_ON_INPUT",
+    ".type": "constant",
+    ".description": "Form input name of the run-on field.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "flagPath": {
+    ".name": "flagPath",
+    ".type": "function",
+    ".description": "Update path of a script call's flag entry.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "scriptId",
+        ".type": "string",
+        ".description": "Script call ID."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Path."
+    }
+  },
+  "customFields": {
+    ".name": "customFields",
+    ".type": "function",
+    ".description": "Builds the Hook and Run On fields from the stored values; disabled when the editor is not editable.",
+    ".descriptionSource": "reviewed",
+    ".line": 12,
+    ".access": "module",
+    ".calls": [
+      "scriptHook"
+    ],
+    ".parameters": [
+      {
+        ".name": "app",
+        ".type": "ScriptEditor",
+        ".description": "Editor."
+      }
+    ],
+    ".return": {
+      ".type": "HTMLElement",
+      ".description": "Fields."
+    }
+  },
+  "saveHook": {
+    ".name": "saveHook",
+    ".type": "function",
+    ".description": "Stores the hook and run-on choice when the category is Custom and they changed; deletes the entry when the category is not Custom.",
+    ".descriptionSource": "reviewed",
+    ".line": 30,
+    ".access": "module",
+    ".effects": [
+      "Updates the item's merritt-qol.scriptHooks flag."
+    ],
+    ".parameters": [
+      {
+        ".name": "app",
+        ".type": "ScriptEditor",
+        ".description": "Editor."
+      },
+      {
+        ".name": "form",
+        ".type": "HTMLFormElement",
+        ".description": "Editor form."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "onRenderScriptEditor": {
+    ".name": "onRenderScriptEditor",
+    ".type": "function",
+    ".description": "Inserts the fields after the category and priority row once, toggles them with the category select, and saves them on submit.",
+    ".descriptionSource": "reviewed",
+    ".line": 45,
+    ".access": "module",
+    ".calls": [
+      "customFields",
+      "saveHook"
+    ],
+    ".parameters": [
+      {
+        ".name": "app",
+        ".type": "ScriptEditor",
+        ".description": "Editor."
+      },
+      {
+        ".name": "element",
+        ".type": "HTMLElement",
+        ".description": "Editor element."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "onPreUpdateItem": {
+    ".name": "onPreUpdateItem",
+    ".type": "function",
+    ".description": "When pf1 deletes a script call (update option pf1.action deleteScript), also deletes its flag entry.",
+    ".descriptionSource": "reviewed",
+    ".line": 59,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item."
+      },
+      {
+        ".name": "changed",
+        ".type": "object",
+        ".description": "Update data."
+      },
+      {
+        ".name": "options",
+        ".type": "object",
+        ".description": "Update options."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "registerScriptEditor": {
+    ".name": "registerScriptEditor",
+    ".type": "function",
+    ".description": "Registers the renderScriptEditor and preUpdateItem hooks.",
+    ".descriptionSource": "reviewed",
+    ".line": 65,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "Hooks.on"
+    ],
+    ".effects": [
+      "Registers hooks."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

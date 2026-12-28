@@ -1,0 +1,259 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL actor option tabs registry",
+  ".type": "module",
+  ".description": "Registry of the sub-tabs shown in the actor sheet's gear (Options) tab. merritt-qol calls the merritt-qol.registerActorTabs hook once during its init with { register, enabled }, so other modules register their tabs by listening for it. Which tabs each player sees, and their order, is one user-scoped setting (stored per player in the world, hidden from Configure Settings): an ordered list of { id, enabled }, edited in the Actor Option Tabs window. Tabs registered after a player saved the list are added at its end with their enabledByDefault; saved tabs whose module is not registering them keep their place and are skipped. Changing the setting re-renders open actor sheets.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/ActorOptions/registry.mjs",
+  ".sourceHash": "08eb5a919979cabdd8a560ec7fdc0cc3736f5604362e952d732f06c7fe6f54ed",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "lang/en.json"
+  ],
+  "ACTOR_TAB_HOOK": {
+    ".name": "ACTOR_TAB_HOOK",
+    ".type": "constant",
+    ".description": "Hook other modules listen to for registering tabs: merritt-qol.registerActorTabs, called once during init with { register: registerActorTab, enabled: actorTabEnabled }.",
+    ".descriptionSource": "reviewed",
+    ".line": 3,
+    ".access": "public",
+    ".exported": true,
+    ".valueType": "string"
+  },
+  "DEFAULT_ACTOR_TYPES": {
+    ".name": "DEFAULT_ACTOR_TYPES",
+    ".type": "constant",
+    ".description": "Actor types a tab is offered on when it does not name any: character, npc.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string[]"
+  },
+  "TAB_ID": {
+    ".name": "TAB_ID",
+    ".type": "constant",
+    ".description": "Pattern a tab ID must match: a lowercase letter, then letters, digits or hyphens.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module",
+    ".valueType": "RegExp"
+  },
+  "tabs": {
+    ".name": "tabs",
+    ".type": "constant",
+    ".description": "Registered tabs by ID, in registration order.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "module",
+    ".valueType": "Map<string, object>"
+  },
+  "registerActorTab": {
+    ".name": "registerActorTab",
+    ".type": "function",
+    ".description": "Registers a tab. label is a localization key (defaults to the ID); icon is a Font Awesome class (default fa-solid fa-puzzle-piece); template is a Handlebars template path; context({ actor, sheet, editable }) returns the template data, sync or async; onRender(element, { actor, sheet, editable }) runs after the tab body is in the sheet; enabledByDefault (default true) is the tab's state before a player saves their list; actorTypes limits the actor types.",
+    ".descriptionSource": "reviewed",
+    ".line": 11,
+    ".access": "public",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "data",
+        ".type": "object",
+        ".description": "{ id, label, icon, template, context, onRender, enabledByDefault, actorTypes }."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".errors": [
+      "Throws when the ID is invalid.",
+      "Throws when the ID is already registered.",
+      "Throws when there is no template."
+    ]
+  },
+  "actorTabEnabled": {
+    ".name": "actorTabEnabled",
+    ".type": "function",
+    ".description": "Whether the tab is registered and turned on in the player's list.",
+    ".descriptionSource": "reviewed",
+    ".line": 34,
+    ".access": "public",
+    ".exported": true,
+    ".calls": [
+      "tabLayout"
+    ],
+    ".parameters": [
+      {
+        ".name": "id",
+        ".type": "string",
+        ".description": "Tab ID."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "Enabled; false for unregistered IDs."
+    }
+  },
+  "actorTabs": {
+    ".name": "actorTabs",
+    ".type": "function",
+    ".description": "Registered tabs offered on the actor's type that the player has turned on, in the player's order.",
+    ".descriptionSource": "reviewed",
+    ".line": 38,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "tabLayout"
+    ],
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Tabs."
+    }
+  },
+  "rerenderActorSheets": {
+    ".name": "rerenderActorSheets",
+    ".type": "function",
+    ".description": "Re-renders every open actor sheet.",
+    ".descriptionSource": "reviewed",
+    ".line": 42,
+    ".access": "module",
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "registerTabSettings": {
+    ".name": "registerTabSettings",
+    ".type": "function",
+    ".description": "Registers the user-scoped tab list setting (ArrayField of { id, enabled }, enabled initially true, default empty, not shown in Configure Settings).",
+    ".descriptionSource": "reviewed",
+    ".line": 48,
+    ".access": "module",
+    ".calls": [
+      "game.settings.register",
+      "settingKey"
+    ],
+    ".effects": [
+      "Registers one setting per tab."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "registerActorTabs": {
+    ".name": "registerActorTabs",
+    ".type": "function",
+    ".description": "Calls the registration hook, then registers the tab list setting.",
+    ".descriptionSource": "reviewed",
+    ".line": 62,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "Hooks.callAll",
+      "registerTabSettings"
+    ],
+    ".effects": [
+      "Calls merritt-qol.registerActorTabs.",
+      "Registers settings."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "TABS_SETTING": {
+    ".name": "TABS_SETTING",
+    ".type": "constant",
+    ".description": "Setting key of the per-player tab list: actorTabList.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string"
+  },
+  "TABS_MENU": {
+    ".name": "TABS_MENU",
+    ".type": "constant",
+    ".description": "Settings menu key of the Actor Option Tabs window: actorTabsMenu.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string"
+  },
+  "registeredActorTab": {
+    ".name": "registeredActorTab",
+    ".type": "function",
+    ".description": "Registered tab by ID, or null.",
+    ".descriptionSource": "reviewed",
+    ".line": 18,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "id",
+        ".type": "string",
+        ".description": "Tab ID."
+      }
+    ],
+    ".return": {
+      ".type": "object|null",
+      ".description": "Tab."
+    }
+  },
+  "defaultTabLayout": {
+    ".name": "defaultTabLayout",
+    ".type": "function",
+    ".description": "Registered tabs in registration order with their enabledByDefault.",
+    ".descriptionSource": "reviewed",
+    ".line": 22,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "object[]",
+      ".description": "{ id, enabled }."
+    }
+  },
+  "tabLayout": {
+    ".name": "tabLayout",
+    ".type": "function",
+    ".description": "The player's saved list without repeated IDs, followed by registered tabs missing from it with their enabledByDefault.",
+    ".descriptionSource": "reviewed",
+    ".line": 26,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "defaultTabLayout"
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "object[]",
+      ".description": "{ id, enabled }."
+    }
+  }
+}

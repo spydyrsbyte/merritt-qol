@@ -1,0 +1,12 @@
+<section class="sidebar">
+  <header>
+    <h3 class="item-type">{{itemType}}</h3>
+    {{#if archetypeClass.name}}<h4 class="item-subtype">{{archetypeClass.name}}</h4>{{/if}}
+  </header>
+
+  <section class="properties">
+    {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs"}}
+  </section>
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-tags.hbs"}}
+</section>

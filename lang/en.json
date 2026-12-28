@@ -1,0 +1,311 @@
+{
+  "TYPES": {
+    "Item": {
+      "merritt-qol.archetype": "Archetype"
+    }
+  },
+  "MERRITT_QOL": {
+    "Logging": {
+      "Title": "Logging",
+      "Label": "Configure Logging",
+      "Hint": "Chat logging of game events."
+    },
+    "HealthLog": {
+      "Title": "Health Logging",
+      "Detail": {
+        "Label": "Health Logging",
+        "Hint": "Posts a chat message when an actor's hit points, temporary hit points or nonlethal damage change. Summary shows the net change; Detailed also lists each pool.",
+        "off": "Off",
+        "summary": "Summary",
+        "detailed": "Detailed"
+      },
+      "Audience": {
+        "Label": "Shown To",
+        "Hint": "Who sees health log messages.",
+        "everyone": "Everyone",
+        "owners": "GM and the actor's owners",
+        "gm": "GM only"
+      },
+      "Actors": {
+        "Label": "Actors",
+        "Hint": "Which actors are logged.",
+        "all": "All",
+        "characters": "Player characters",
+        "npcs": "NPCs"
+      },
+      "DamageColor": {
+        "Label": "Damage Colour",
+        "Hint": "Banner colour of messages for hit points lost, temporary hit points lost and nonlethal damage taken."
+      },
+      "HealingColor": {
+        "Label": "Healing Colour",
+        "Hint": "Banner colour of messages for hit points restored, temporary hit points gained and nonlethal damage healed."
+      },
+      "TextColor": {
+        "Label": "Text Colour",
+        "Hint": "Colour of the text in health log messages."
+      },
+      "Font": {
+        "Label": "Font",
+        "Hint": "Font of health log messages.",
+        "Default": "Chat default"
+      },
+      "FontSize": {
+        "Label": "Font Size",
+        "Hint": "Font size in pixels. Leave blank to use the chat size."
+      },
+      "Bold": {
+        "Label": "Bold",
+        "Hint": "Show health log messages in bold."
+      },
+      "Italic": {
+        "Label": "Italic",
+        "Hint": "Show health log messages in italics."
+      },
+      "Pools": {
+        "hp": "HP",
+        "temp": "Temp HP",
+        "nonlethal": "Nonlethal"
+      },
+      "Text": {
+        "Loses": "loses {amount} Hit Points",
+        "LosesOne": "loses {amount} Hit Point",
+        "Gains": "gains {amount} Hit Points",
+        "GainsOne": "gains {amount} Hit Point",
+        "TakesNonlethal": "takes {amount} nonlethal damage",
+        "HealsNonlethal": "heals {amount} nonlethal damage",
+        "And": " and "
+      }
+    },
+    "Coins": {
+      "Title": "Coins",
+      "Label": "Edit Coins",
+      "Hint": "Rename, add, remove and re-rate the coins pf1 uses, and choose the coin prices are written in.",
+      "Intro": "Coins are listed from most to least valuable. Each coin is worth a number of the coin below it; the last coin is the smallest.",
+      "Columns": {
+        "Key": "Key",
+        "Name": "Name",
+        "Abbreviation": "Abbreviation",
+        "Worth": "Worth",
+        "PriceCoin": "Price Coin"
+      },
+      "Smallest": "Smallest coin",
+      "PriceCoinHint": "Prices keep their numbers when the price coin changes: a 15 gp item becomes 15 of the new price coin.",
+      "Add": "Add Coin",
+      "Delete": "Delete Coin",
+      "MoveUp": "Move Up",
+      "MoveDown": "Move Down",
+      "Reset": "Reset to pf1 Coins",
+      "Problems": {
+        "None": "There must be at least one coin.",
+        "Key": "Coin key \"{key}\" must be two or more lowercase letters.",
+        "Names": "Coin \"{key}\" needs a name and an abbreviation.",
+        "Count": "Coin \"{key}\" must be worth a whole number of 2 or more of the coin below it.",
+        "Duplicate": "Two coins have the same key.",
+        "Required": "The {key} coin can be renamed but not removed: pf1 uses its key directly.",
+        "RequiredSmallest": "The {key} coin cannot be the smallest coin.",
+        "PriceCoin": "Choose a price coin."
+      },
+      "Remove": {
+        "Title": "Convert Removed Coins",
+        "Content": "These hold removed coins ({coins}). Their coins will be converted into the remaining coins at their worth. {count} affected:",
+        "Locked": "Unlock these compendiums before removing coins they hold: {packs}"
+      }
+    },
+    "Scripts": {
+      "Categories": {
+        "Attack": {
+          "Name": "Attack",
+          "Info": "Runs on every active feature, buff and equipped item of the rolling actor, and on the item being used, while each attack roll is built. Variables: <code>item</code> (this script's item), <code>actor</code>, <code>token</code>, <code>usedItem</code> (the item being used, if any), <code>hook</code>, <code>args</code>, <code>actionUse</code>, <code>attackConfig</code>, <code>rollOptions</code> (holds <code>critical</code>), <code>rollData</code>, <code>parts</code>, <code>changes</code>, <code>options</code>. Changes must be made without <code>await</code>."
+        },
+        "Damage": {
+          "Name": "Damage",
+          "Info": "Runs on every active feature, buff and equipped item of the rolling actor, and on the item being used, while each damage roll is built. Variables: <code>item</code> (this script's item), <code>actor</code>, <code>token</code>, <code>usedItem</code> (the item being used, if any), <code>hook</code>, <code>args</code>, <code>actionUse</code>, <code>options</code>, <code>rollData</code>, <code>parts</code> (each <code>{ base, extra, damageType, type }</code>), <code>changes</code>. Changes must be made without <code>await</code>."
+        },
+        "Action": {
+          "Name": "Action",
+          "Info": "Runs on every active feature, buff and equipped item of the rolling actor, and on the item being used, once the action is configured and before attacks are rolled. Variables: <code>item</code> (this script's item), <code>actor</code>, <code>token</code>, <code>usedItem</code> (the item being used, if any), <code>hook</code>, <code>args</code>, <code>actionUse</code>. Changes must be made without <code>await</code>."
+        },
+        "D20": {
+          "Name": "D20",
+          "Info": "Runs on every active feature, buff and equipped item of the rolling actor before any d20 check pf1 rolls (skills, saves, ability checks, BAB, CL, concentration, initiative). Variables: <code>item</code> (this script's item), <code>actor</code>, <code>token</code>, <code>usedItem</code> (the item being used, if any), <code>hook</code>, <code>args</code>, <code>roll</code>, <code>options</code>. Return <code>false</code> to cancel the roll; that only works without <code>await</code>."
+        },
+        "Skill": {
+          "Name": "Skill",
+          "Info": "Runs on every active feature, buff and equipped item of the rolling actor before a skill check. Variables: <code>item</code> (this script's item), <code>actor</code>, <code>token</code>, <code>usedItem</code> (the item being used, if any), <code>hook</code>, <code>args</code>, <code>skillId</code>, <code>rollOptions</code>. Return <code>false</code> to cancel the roll; that only works without <code>await</code>."
+        },
+        "Save": {
+          "Name": "Save",
+          "Info": "Runs on every active feature, buff and equipped item of the rolling actor before a saving throw. Variables: <code>item</code> (this script's item), <code>actor</code>, <code>token</code>, <code>usedItem</code> (the item being used, if any), <code>hook</code>, <code>args</code>, <code>saveId</code>, <code>rollOptions</code>. Return <code>false</code> to cancel the roll; that only works without <code>await</code>."
+        },
+        "CombatStart": {
+          "Name": "Combat Start",
+          "Info": "Runs on every active feature, buff and equipped item of each combatant's actor when the combat begins, before the first turn. Variables: <code>item</code> (this script's item), <code>actor</code>, <code>token</code>, <code>hook</code>, <code>args</code>, <code>combat</code>, <code>combatant</code>, <code>round</code>. Runs on the GM's client. Scripts run one at a time, and each is waited for, so <code>await</code> can be used."
+        },
+        "TurnStart": {
+          "Name": "Turn Start",
+          "Info": "Runs on every active feature, buff and equipped item of the actor whose turn starts. Variables: <code>item</code> (this script's item), <code>actor</code>, <code>token</code>, <code>hook</code>, <code>args</code>, <code>combat</code>, <code>combatant</code>, <code>round</code>. Runs on the GM's client. Scripts run one at a time, and each is waited for, so <code>await</code> can be used."
+        },
+        "TurnEnd": {
+          "Name": "Turn End",
+          "Info": "Runs on every active feature, buff and equipped item of the actor whose turn ended, before the next turn starts. Variables: <code>item</code> (this script's item), <code>actor</code>, <code>token</code>, <code>hook</code>, <code>args</code>, <code>combat</code>, <code>combatant</code>, <code>round</code>. Runs on the GM's client. Scripts run one at a time, and each is waited for, so <code>await</code> can be used."
+        },
+        "CombatEnd": {
+          "Name": "Combat End",
+          "Info": "Runs on every active feature, buff and equipped item of each combatant's actor when a combat that had begun is deleted. Variables: <code>item</code> (this script's item), <code>actor</code>, <code>token</code>, <code>hook</code>, <code>args</code>, <code>combat</code>, <code>combatant</code>, <code>round</code>. Runs on the GM's client. Scripts run one at a time, and each is waited for, so <code>await</code> can be used."
+        },
+        "Custom": {
+          "Name": "Custom",
+          "Info": "Runs on every active feature, buff and equipped item of the actor the hook is about, whenever the hook named below fires. Variables: <code>item</code> (this script's item), <code>actor</code>, <code>token</code>, <code>usedItem</code> (the item being used, if any), <code>hook</code>, <code>args</code>. Return <code>false</code> to cancel hooks that can be cancelled; that only works without <code>await</code>."
+        }
+      },
+      "Hook": {
+        "Label": "Hook"
+      },
+      "RunOn": {
+        "Label": "Run On",
+        "user": "Triggering user",
+        "gm": "GM",
+        "everyone": "Every client"
+      },
+      "Failed": "Script \"{script}\" on \"{item}\" failed. See the console for details."
+    },
+    "ActorOptions": {
+      "Title": "Options",
+      "Menu": {
+        "Title": "Actor Option Tabs",
+        "Label": "Arrange Tabs",
+        "Hint": "Choose which tabs show in the gear tab of actor sheets in edit mode, and their order. This is your own setting; each player chooses for themselves.",
+        "Intro": "Drag rows to change the order. Checked tabs show in the gear tab.",
+        "Reset": "Reset"
+      }
+    },
+    "ItemEditor": {
+      "Label": "Item Editor",
+      "Id": "ID"
+    },
+    "Summary": {
+      "Label": "Summary",
+      "Level": "Character level {level}",
+      "Monster": "Benchmark CR {cr}: HP {hp}, AC {ac}, low attack +{attack}, primary DC {dc}, poor save +{save}",
+      "Value": "Value",
+      "Target": "Target",
+      "ArmorClass": "Armor Class",
+      "Wealth": "Wealth",
+      "Tier": {
+        "blue": "Blue",
+        "green": "Green",
+        "orange": "Orange",
+        "red": "Red"
+      },
+      "Section": {
+        "Defense": "Defense",
+        "Attack": "Attack Bonus",
+        "Damage": "Expected Damage per Round",
+        "SpellDC": "Spell DC",
+        "Skills": "Skills",
+        "Wealth": "Wealth by Level",
+        "Distribution": "Wealth Distribution",
+        "Slots": "Empty Magic Item Slots"
+      },
+      "Rule": {
+        "PrimaryOffense": "One offense at Green or better",
+        "SecondaryOffense": "A second offense at Orange or better",
+        "Defense": "No defense below Orange"
+      },
+      "NoEmptySlots": "None",
+      "Distribution": {
+        "weapons": "Weapons",
+        "armor": "Armor",
+        "ability": "Ability Enhancement",
+        "utility": "Utility"
+      }
+    },
+    "CharacterSetup": {
+      "Label": "Character Setup",
+      "NoManeuvers": "No Combat Maneuvers"
+    },
+    "TokenEditor": {
+      "Label": "Prototype Token Setup",
+      "FullConfig": "Full Token Configuration"
+    },
+    "Archetypes": {
+      "Many": "Archetypes",
+      "Class": "Class",
+      "ClassHint": "Drop a class here.",
+      "ClassTag": "Class identifier",
+      "ClearClass": "Clear class",
+      "ClassLocked": "The class cannot be changed while the archetype is on an actor.",
+      "NoClass": "{archetype} has no class set and cannot be added to an actor.",
+      "ClassMissing": "{archetype} needs the {class} class, which {actor} does not have.",
+      "Conflict": "{archetype} cannot be combined with {other}: both replace {feature}.",
+      "NotClassFeatures": "These replaced features are not features of {class}: {features}",
+      "NoSource": "{item} is not from a compendium or the Items directory.",
+      "Failed": "Applying archetypes to {actor} failed. See the console.",
+      "None": "No archetypes.",
+      "Picker": {
+        "Choose": "Choose an archetype",
+        "Add": "Add",
+        "None": "No other archetypes for this class.",
+        "World": "World items",
+        "From": "{name} ({location})",
+        "Conflict": "{name}: conflicts with {other}, both replace {feature}"
+      },
+      "Features": {
+        "Label": "Features",
+        "Level": "Level",
+        "Lost": "Replaced Feature",
+        "Gained": "Archetype Feature",
+        "Add": "Add row",
+        "Delete": "Delete row",
+        "Clear": "Clear",
+        "AtLevel": "{name} (level {level})",
+        "DropHint": "Drop a feature here",
+        "NoRows": "No feature changes. Add a row or drop a feature here.",
+        "NotListed": "Not a feature of the class"
+      },
+      "Statistics": {
+        "Label": "Class Changes",
+        "Unchanged": "Unchanged",
+        "SpellsPerDay": "Spells per Day, Each Level",
+        "Added": "Added",
+        "Removed": "Removed"
+      },
+      "Casting": {
+        "Mode": "Change",
+        "replace": "Replace",
+        "remove": "Remove"
+      }
+    },
+    "Picks": {
+      "Pick": "Pick",
+      "Add": "Add pick",
+      "Empty": "({name})",
+      "EmptyLevel": "({name}, level {level})",
+      "OfFeature": "{feature}: {name}",
+      "OfFeatureLevel": "{feature}: {name}, level {level}",
+      "Optional": "{label}, optional",
+      "UpTo": "Options up to level",
+      "UpToHint": "Highest level an option of another class may need. Blank uses the level of the pick.",
+      "Without": "Leaves out {name}",
+      "Swap": "Uses {to} instead of {from}",
+      "Toggles": {
+        "optional": "Optional",
+        "free": "Ignores what options need",
+        "once": "Only for the first copy"
+      },
+      "Repeat": {
+        "Label": "Can be taken",
+        "never": "Once",
+        "always": "Any number of times",
+        "levels": "From these levels"
+      },
+      "Needs": {
+        "Label": "Needs to be picked",
+        "requires": "All of",
+        "any": "One of",
+        "not": "None of"
+      }
+    }
+  }
+}

@@ -1,0 +1,298 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL archetype sheet",
+  ".type": "module",
+  ".description": "Sheet of the archetype Item.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Archetypes/sheet.mjs",
+  ".sourceHash": "ce79292e53bfcc6e30a41dbd29d5f06eaf5494e58400c00aad3830bcd62fb587",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "CASTING_MODES",
+          "imported": "CASTING_MODES"
+        },
+        {
+          "local": "REMOVABLE_LISTS",
+          "imported": "REMOVABLE_LISTS"
+        },
+        {
+          "local": "SAVES",
+          "imported": "SAVES"
+        },
+        {
+          "local": "classByTag",
+          "imported": "classByTag"
+        },
+        {
+          "local": "classFeatureLinks",
+          "imported": "classFeatureLinks"
+        },
+        {
+          "local": "sameFeature",
+          "imported": "sameFeature"
+        },
+        {
+          "local": "sourceUuid",
+          "imported": "sourceUuid"
+        },
+        {
+          "local": "uniformUuid",
+          "imported": "uniformUuid"
+        }
+      ]
+    },
+    {
+      ".from": "../Picks/data.mjs",
+      ".names": [
+        {
+          "local": "picksOf",
+          "imported": "picksOf"
+        }
+      ]
+    },
+    {
+      ".from": "./registry.mjs",
+      ".names": [
+        {
+          "local": "archetypeTab",
+          "imported": "archetypeTab"
+        },
+        {
+          "local": "archetypeTabs",
+          "imported": "archetypeTabs"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "templates/archetype/sheet.hbs",
+    "templates/archetype/header.hbs",
+    "templates/archetype/sidebar.hbs",
+    "templates/archetype/features.hbs",
+    "templates/archetype/details.hbs",
+    "templates/archetype/extra-tab.hbs",
+    "styles/merritt-qol.css",
+    "lang/en.json"
+  ],
+  "PF1_ITEMS": {
+    ".name": "PF1_ITEMS",
+    ".type": "constant",
+    ".description": "pf1's item template folder.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "TEMPLATES": {
+    ".name": "TEMPLATES",
+    ".type": "constant",
+    ".description": "Archetype template folder.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "SIDES": {
+    ".name": "SIDES",
+    ".type": "constant",
+    ".description": "Sides of a feature row: lost and gained.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module",
+    ".valueType": "string[]"
+  },
+  "LIST_LABELS": {
+    ".name": "LIST_LABELS",
+    ".type": "constant",
+    ".description": "Lang key of each removable list.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "module",
+    ".valueType": "object"
+  },
+  "LIST_OPTIONS": {
+    ".name": "LIST_OPTIONS",
+    ".type": "constant",
+    ".description": "Option set pf1's trait selector uses for each list.",
+    ".descriptionSource": "reviewed",
+    ".line": 10,
+    ".access": "module",
+    ".valueType": "object"
+  },
+  "documentName": {
+    ".name": "documentName",
+    ".type": "function",
+    ".description": "Name of a document already in memory or in a compendium index.",
+    ".descriptionSource": "reviewed",
+    ".line": 12,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "uuid",
+        ".type": "string",
+        ".description": "UUID."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Name, or blank."
+    },
+    ".calls": [
+      "fromUuidSync"
+    ]
+  },
+  "featureKey": {
+    ".name": "featureKey",
+    ".type": "function",
+    ".description": "Choice key of a class feature: UUID and level.",
+    ".descriptionSource": "reviewed",
+    ".line": 17,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "feature",
+        ".type": "object",
+        ".description": "{uuid, level}."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Key."
+    }
+  },
+  "skillName": {
+    ".name": "skillName",
+    ".type": "function",
+    ".description": "Name of a skill from the actor or pf1's skill packs, or its ID.",
+    ".descriptionSource": "reviewed",
+    ".line": 41,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "id",
+        ".type": "string",
+        ".description": "Skill ID."
+      },
+      {
+        ".name": "actor",
+        ".type": "Actor|null",
+        ".description": "Owning actor."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Name."
+    }
+  },
+  "listEntries": {
+    ".name": "listEntries",
+    ".type": "function",
+    ".description": "Labels and sorts the entries of a class skill or proficiency list.",
+    ".descriptionSource": "reviewed",
+    ".line": 45,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "key",
+        ".type": "string",
+        ".description": "List key."
+      },
+      {
+        ".name": "ids",
+        ".type": "Iterable<string>",
+        ".description": "Entry IDs."
+      },
+      {
+        ".name": "actor",
+        ".type": "Actor|null",
+        ".description": "Owning actor."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "{id, label}."
+    },
+    ".calls": [
+      "skillName"
+    ]
+  },
+  "createArchetypeSheet": {
+    ".name": "createArchetypeSheet",
+    ".type": "function",
+    ".description": "Creates the sheet class, once the extra tabs are registered. Tabs: Description, Features, Details, Changes, the registered extra tabs, Advanced. Dropping a class sets the class; dropping an Item on the Features tab fills the lost or gained side of a row, or adds a row. The class cannot be changed while the archetype is on an actor. Each extra tab's template is rendered with its context's data, and its onRender is called after each render.",
+    ".descriptionSource": "reviewed",
+    ".line": 51,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "class",
+      ".description": "ArchetypeSheet, extending pf1's ItemSheetPF."
+    },
+    ".calls": [
+      "archetypeTabs",
+      "archetypeTab",
+      "classFeatureLinks",
+      "classByTag",
+      "sourceUuid",
+      "foundry.applications.handlebars.renderTemplate",
+      "Item#update"
+    ]
+  },
+  "pickChoices": {
+    ".name": "pickChoices",
+    ".type": "function",
+    ".description": "The picks of a class feature as replaceable features.",
+    ".descriptionSource": "reviewed",
+    ".line": 21,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "feature",
+        ".type": "Item",
+        ".description": "Class feature."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "{uuid, level, pick, name} per pick."
+    }
+  },
+  "replaceableFeatures": {
+    ".name": "replaceableFeatures",
+    ".type": "function",
+    ".description": "The class's features, each followed by its picks.",
+    ".descriptionSource": "reviewed",
+    ".line": 30,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "cls",
+        ".type": "Item|null",
+        ".description": "Class item."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<object[]>",
+      ".description": "{uuid, level, name}, with pick for a pick."
+    },
+    ".calls": [
+      "classFeatureLinks",
+      "pickChoices"
+    ]
+  }
+}

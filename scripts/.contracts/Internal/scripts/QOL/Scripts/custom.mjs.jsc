@@ -1,0 +1,244 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL custom hook scripts",
+  ".type": "module",
+  ".description": "Custom category scripts. Each Custom script call names a hook and a run-on choice, stored per script call ID in the item flag merritt-qol.scriptHooks. A listener is added for each named hook found on world actors and unlinked token actors at ready, and on items as they are created or updated; listeners are never removed, and a listener with no matching scripts does nothing. The actor comes from the hook's arguments.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Scripts/custom.mjs",
+  ".sourceHash": "53b70ac952bf232db878f08ca43cfdd415572b120b7989ca52ef0123b5821d13",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./categories.mjs",
+      ".names": [
+        {
+          "local": "CUSTOM_CATEGORY",
+          "imported": "CUSTOM_CATEGORY"
+        }
+      ]
+    },
+    {
+      ".from": "./runner.mjs",
+      ".names": [
+        {
+          "local": "runScripts",
+          "imported": "runScripts"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [],
+  "SCRIPT_HOOKS_FLAG": {
+    ".name": "SCRIPT_HOOKS_FLAG",
+    ".type": "constant",
+    ".description": "Item flag key under merritt-qol holding { hook, runOn } per script call ID.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string"
+  },
+  "RUN_ON_CHOICES": {
+    ".name": "RUN_ON_CHOICES",
+    ".type": "constant",
+    ".description": "Run-on choices: user (the user the hook's userId argument names; when there is none, the client the hook fired on), gm (the active GM's client), everyone (every client).",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string[]"
+  },
+  "DEFAULT_RUN_ON": {
+    ".name": "DEFAULT_RUN_ON",
+    ".type": "constant",
+    ".description": "Default run-on choice: user.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string"
+  },
+  "watchedHooks": {
+    ".name": "watchedHooks",
+    ".type": "constant",
+    ".description": "Hook names that already have a listener.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "module",
+    ".valueType": "Set<string>"
+  },
+  "scriptHook": {
+    ".name": "scriptHook",
+    ".type": "function",
+    ".description": "A script call's stored hook and run-on choice.",
+    ".descriptionSource": "reviewed",
+    ".line": 11,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item."
+      },
+      {
+        ".name": "scriptId",
+        ".type": "string",
+        ".description": "Script call ID."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "{ hook, runOn }; hook is empty when unset."
+    }
+  },
+  "hookActor": {
+    ".name": "hookActor",
+    ".type": "function",
+    ".description": "The first actor found in the hook's arguments: an Actor, a Combat's current combatant's actor, a chat message's speaker actor, or any argument's actor property (items, tokens, combatants, action uses).",
+    ".descriptionSource": "reviewed",
+    ".line": 16,
+    ".access": "module",
+    ".calls": [
+      "ChatMessage.getSpeakerActor"
+    ],
+    ".parameters": [
+      {
+        ".name": "args",
+        ".type": "any[]",
+        ".description": "Hook arguments."
+      }
+    ],
+    ".return": {
+      ".type": "Actor|null",
+      ".description": "Actor."
+    }
+  },
+  "runsHere": {
+    ".name": "runsHere",
+    ".type": "function",
+    ".description": "Whether a script with this run-on choice runs on this client.",
+    ".descriptionSource": "reviewed",
+    ".line": 26,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "runOn",
+        ".type": "string",
+        ".description": "Run-on choice."
+      },
+      {
+        ".name": "args",
+        ".type": "any[]",
+        ".description": "Hook arguments."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "True to run."
+    }
+  },
+  "dispatch": {
+    ".name": "dispatch",
+    ".type": "function",
+    ".description": "Runs the Custom scripts for this hook that run on this client.",
+    ".descriptionSource": "reviewed",
+    ".line": 33,
+    ".access": "module",
+    ".calls": [
+      "runScripts",
+      "scriptHook",
+      "runsHere",
+      "hookActor"
+    ],
+    ".parameters": [
+      {
+        ".name": "hook",
+        ".type": "string",
+        ".description": "Hook name."
+      },
+      {
+        ".name": "args",
+        ".type": "any[]",
+        ".description": "Hook arguments."
+      }
+    ],
+    ".return": {
+      ".type": "false|undefined",
+      ".description": "False to cancel the hook."
+    }
+  },
+  "watchItem": {
+    ".name": "watchItem",
+    ".type": "function",
+    ".description": "Adds a listener for each hook the item's Custom scripts name that has none yet.",
+    ".descriptionSource": "reviewed",
+    ".line": 47,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "scriptHook",
+      "Hooks.on"
+    ],
+    ".effects": [
+      "Registers hook listeners."
+    ],
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "watchWorld": {
+    ".name": "watchWorld",
+    ".type": "function",
+    ".description": "Watches the items of world actors and unlinked token actors.",
+    ".descriptionSource": "reviewed",
+    ".line": 57,
+    ".access": "module",
+    ".calls": [
+      "watchItem"
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "registerCustomHooks": {
+    ".name": "registerCustomHooks",
+    ".type": "function",
+    ".description": "Watches the world at ready, and items on createItem and updateItem.",
+    ".descriptionSource": "reviewed",
+    ".line": 66,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "Hooks.once",
+      "Hooks.on"
+    ],
+    ".effects": [
+      "Registers ready, createItem and updateItem hooks."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

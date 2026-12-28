@@ -1,0 +1,40 @@
+{
+  "id": "merritt-qol",
+  "title": "Merritt QOL - General PF1 QOL",
+  "description": "<p>General quality-of-life features for the Pathfinder 1e system.</p>",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf1",
+        "type": "system"
+      }
+    ]
+  },
+  "documentTypes": {
+    "Item": {
+      "archetype": {}
+    }
+  },
+  "esmodules": [
+    "scripts/merritt-qol.js"
+  ],
+  "styles": [
+    {
+      "src": "styles/merritt-qol.css"
+    }
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json",
+      "flags": {}
+    }
+  ],
+  "flags": {}
+}

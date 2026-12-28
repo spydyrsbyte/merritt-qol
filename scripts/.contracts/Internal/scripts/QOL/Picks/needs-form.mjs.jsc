@@ -1,0 +1,203 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL pick requirements form",
+  ".type": "module",
+  ".description": "Requirements of an option on the Supplements tab of the item sheet.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Picks/needs-form.mjs",
+  ".sourceHash": "e705263bc11e9126c61074ea2640eb34a30bb90b7c965bf2dbed44dcf525b7af",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "../Archetypes/data.mjs",
+      ".names": [
+        {
+          "local": "sourceUuid",
+          "imported": "sourceUuid"
+        },
+        {
+          "local": "uniformUuid",
+          "imported": "uniformUuid"
+        }
+      ]
+    },
+    {
+      ".from": "./needs.mjs",
+      ".names": [
+        {
+          "local": "NEEDS_FLAG",
+          "imported": "NEEDS_FLAG"
+        },
+        {
+          "local": "NEED_LISTS",
+          "imported": "NEED_LISTS"
+        },
+        {
+          "local": "needsOf",
+          "imported": "needsOf"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/Picks/needs.mjs",
+    "scripts/QOL/Picks/links.mjs",
+    "templates/picks/link-rows.hbs"
+  ],
+  "repeatMode": {
+    ".name": "repeatMode",
+    ".type": "function",
+    ".description": "Name of a repeat rule.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "repeat",
+        ".type": "boolean|number[]",
+        ".description": "Repeat rule."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "never, always or levels."
+    }
+  },
+  "needsContext": {
+    ".name": "needsContext",
+    ".type": "function",
+    ".description": "Template data of the requirements.",
+    ".descriptionSource": "reviewed",
+    ".line": 10,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      },
+      {
+        ".name": "editable",
+        ".type": "boolean",
+        ".description": "Sheet is editable."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Level, repeat and lists."
+    }
+  },
+  "saveNeeds": {
+    ".name": "saveNeeds",
+    ".type": "function",
+    ".description": "Stores changed requirements.",
+    ".descriptionSource": "reviewed",
+    ".line": 29,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      },
+      {
+        ".name": "change",
+        ".type": "Function",
+        ".description": "Changes a copy."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<Item>",
+      ".description": "Updated item."
+    }
+  },
+  "changeNeeds": {
+    ".name": "changeNeeds",
+    ".type": "function",
+    ".description": "Applies an input to the requirements.",
+    ".descriptionSource": "reviewed",
+    ".line": 35,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "needs",
+        ".type": "object",
+        ".description": "Requirements."
+      },
+      {
+        ".name": "input",
+        ".type": "HTMLElement",
+        ".description": "Input."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "dropNeed": {
+    ".name": "dropNeed",
+    ".type": "function",
+    ".description": "Adds a dropped item to a list.",
+    ".descriptionSource": "reviewed",
+    ".line": 42,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "event",
+        ".type": "DragEvent",
+        ".description": "Drop."
+      },
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      },
+      {
+        ".name": "key",
+        ".type": "string",
+        ".description": "List key."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves once read."
+    }
+  },
+  "activateNeeds": {
+    ".name": "activateNeeds",
+    ".type": "function",
+    ".description": "Binds the controls.",
+    ".descriptionSource": "reviewed",
+    ".line": 52,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "body",
+        ".type": "HTMLElement",
+        ".description": "Table body of the rows."
+      },
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item document."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

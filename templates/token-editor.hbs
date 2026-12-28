@@ -1,0 +1,36 @@
+<div class="merritt-qol-token-editor">
+  {{#each groups}}
+  <fieldset>
+    <legend>{{localize label}}</legend>
+    {{#each entries}}
+    {{#if blank}}
+    {{formGroup field value=value choices=choices blank=(localize "COMMON.None") labelAttr="label" valueAttr="value"}}
+    {{else if choices}}
+    {{formGroup field value=value choices=choices localize=true}}
+    {{else}}
+    {{formGroup field value=value localize=true}}
+    {{/if}}
+    {{/each}}
+    {{#if transform}}
+    <div class="form-group">
+      <label>{{localize "MEASUREMENT.Scale"}} <span class="units">({{localize "MEASUREMENT.Ratio"}})</span></label>
+      <div class="form-fields">
+        <range-picker data-scale value="{{@root.scale}}" min="0.2" max="3" step="0.05"></range-picker>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>{{localize @root.rotationLabel}} <span class="units">({{localize "MEASUREMENT.Degrees"}})</span></label>
+      <div class="form-fields">
+        <range-picker data-path="prototypeToken.rotation" data-dtype="Number" value="{{@root.rotation}}" min="0" max="360" step="1"></range-picker>
+      </div>
+    </div>
+    {{formGroup @root.lockRotation.field value=@root.lockRotation.value localize=true}}
+    {{/if}}
+  </fieldset>
+  {{/each}}
+  <div class="merritt-qol-token-full">
+    <button type="button" data-token-action="fullConfig">
+      <i class="fa-solid fa-user-gear fa-fw" inert></i> {{localize "MERRITT_QOL.TokenEditor.FullConfig"}}
+    </button>
+  </div>
+</div>

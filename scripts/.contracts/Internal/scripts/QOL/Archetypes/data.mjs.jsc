@@ -1,0 +1,361 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL archetype data",
+  ".type": "module",
+  ".description": "Data model of the archetype Item and helpers for reading classes, their features and their archetypes.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Archetypes/data.mjs",
+  ".sourceHash": "8914532ca9eb096287c81a580f3ed2e6cb875270032a4949ad25ce2da0195fdf",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "module.json",
+    "lang/en.json"
+  ],
+  "ARCHETYPE_TYPE": {
+    ".name": "ARCHETYPE_TYPE",
+    ".type": "constant",
+    ".description": "Item subtype: merritt-qol.archetype.",
+    ".descriptionSource": "reviewed",
+    ".line": 3,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string"
+  },
+  "SAVES": {
+    ".name": "SAVES",
+    ".type": "constant",
+    ".description": "Saving throw keys.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string[]"
+  },
+  "REMOVABLE_LISTS": {
+    ".name": "REMOVABLE_LISTS",
+    ".type": "constant",
+    ".description": "Class lists an archetype can remove entries from: class skills, weapon and armor proficiencies.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string[]"
+  },
+  "CASTING_MODES": {
+    ".name": "CASTING_MODES",
+    ".type": "constant",
+    ".description": "Spellcasting changes: replace or remove. Blank leaves it unchanged.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string[]"
+  },
+  "CASTING_KEYS": {
+    ".name": "CASTING_KEYS",
+    ".type": "constant",
+    ".description": "Keys of a pf1 class's casting data that an archetype sets.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string[]"
+  },
+  "uniformUuid": {
+    ".name": "uniformUuid",
+    ".type": "function",
+    ".description": "Rewrites a UUID to Foundry's current form. Relative UUIDs are returned as they are.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "uuid",
+        ".type": "string",
+        ".description": "UUID."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "UUID, or blank."
+    },
+    ".calls": [
+      "foundry.utils.parseUuid"
+    ]
+  },
+  "sourceUuid": {
+    ".name": "sourceUuid",
+    ".type": "function",
+    ".description": "UUID an Item was created from: its compendium source, its duplicate source or pf1's source flag.",
+    ".descriptionSource": "reviewed",
+    ".line": 14,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "UUID, or blank."
+    },
+    ".calls": [
+      "uniformUuid"
+    ]
+  },
+  "classByTag": {
+    ".name": "classByTag",
+    ".type": "function",
+    ".description": "Finds an actor's class by tag.",
+    ".descriptionSource": "reviewed",
+    ".line": 18,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      },
+      {
+        ".name": "tag",
+        ".type": "string",
+        ".description": "Class tag."
+      }
+    ],
+    ".return": {
+      ".type": "Item|null",
+      ".description": "Class Item, or null."
+    }
+  },
+  "archetypesOf": {
+    ".name": "archetypesOf",
+    ".type": "function",
+    ".description": "An actor's archetypes for a class, in sort order.",
+    ".descriptionSource": "reviewed",
+    ".line": 23,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      },
+      {
+        ".name": "tag",
+        ".type": "string",
+        ".description": "Class tag."
+      }
+    ],
+    ".return": {
+      ".type": "Item[]",
+      ".description": "Archetype Items."
+    }
+  },
+  "classLevel": {
+    ".name": "classLevel",
+    ".type": "function",
+    ".description": "Class level pf1 uses for level supplements.",
+    ".descriptionSource": "reviewed",
+    ".line": 28,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "cls",
+        ".type": "Item",
+        ".description": "Class Item on an actor."
+      }
+    ],
+    ".return": {
+      ".type": "number",
+      ".description": "Level."
+    }
+  },
+  "classFeatureLinks": {
+    ".name": "classFeatureLinks",
+    ".type": "function",
+    ".description": "Features a class grants, from its supplement links.",
+    ".descriptionSource": "reviewed",
+    ".line": 32,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "cls",
+        ".type": "Item|null",
+        ".description": "Class Item."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "{uuid, level, name}; level is null when the link has none."
+    },
+    ".calls": [
+      "uniformUuid"
+    ]
+  },
+  "sameFeature": {
+    ".name": "sameFeature",
+    ".type": "function",
+    ".description": "Whether two features have the same UUID and no differing levels. A missing level matches any level. A pick matches the same pick and the whole feature it belongs to.",
+    ".descriptionSource": "reviewed",
+    ".line": 36,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "a",
+        ".type": "object",
+        ".description": "{uuid, level}."
+      },
+      {
+        ".name": "b",
+        ".type": "object",
+        ".description": "{uuid, level}."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "Same feature."
+    }
+  },
+  "isReplaced": {
+    ".name": "isReplaced",
+    ".type": "function",
+    ".description": "Whether a class feature is in a list of replaced features. The level is compared only when the class grants the feature more than once. Entries that name a pick are ignored.",
+    ".descriptionSource": "reviewed",
+    ".line": 42,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "link",
+        ".type": "object",
+        ".description": "{uuid, level}."
+      },
+      {
+        ".name": "replacedEntries",
+        ".type": "object[]",
+        ".description": "Replaced features."
+      },
+      {
+        ".name": "links",
+        ".type": "object[]",
+        ".description": "The class's feature links."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "Replaced."
+    },
+    ".calls": [
+      "sameFeature"
+    ]
+  },
+  "filled": {
+    ".name": "filled",
+    ".type": "function",
+    ".description": "Whether an override has been entered.",
+    ".descriptionSource": "reviewed",
+    ".line": 61,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "value",
+        ".type": "any",
+        ".description": "Stored entry."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "Not undefined, null or blank."
+    }
+  },
+  "createArchetypeData": {
+    ".name": "createArchetypeData",
+    ".type": "function",
+    ".description": "Creates the data model class. Called during init, once pf1's BaseItemModel exists. The model stores the class tag and source, the feature rows ({id, level, lost, gained}) and the statistics: hit die, base attack, skill ranks per level, saves, removed list entries and spellcasting. Added class skills and proficiencies use pf1's own fields. prepareBaseData sets links.supplements to the gained features so pf1 grants them by class level; its getters are gainedFeatures, replacedFeatures, statisticOverrides (class data paths to replacements) and castingOverride (casting data, {} to remove it, null for no change); _onLevelChange adds or removes gained features when the class level changes.",
+    ".descriptionSource": "reviewed",
+    ".line": 65,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "class",
+      ".description": "ArchetypeData, extending pf1's BaseItemModel."
+    },
+    ".calls": [
+      "pf1.models.item.utils.level.addItems",
+      "pf1.models.item.utils.level.removeItems",
+      "uniformUuid"
+    ]
+  },
+  "replacedFeaturesOf": {
+    ".name": "replacedFeaturesOf",
+    ".type": "function",
+    ".description": "Replaced features of archetype feature rows.",
+    ".descriptionSource": "reviewed",
+    ".line": 48,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "rows",
+        ".type": "object[]",
+        ".description": "Feature rows, from a model or a compendium index."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "{uuid, name, level, pick} per row that replaces a feature or one of its picks."
+    },
+    ".calls": [
+      "uniformUuid"
+    ]
+  },
+  "conflictWith": {
+    ".name": "conflictWith",
+    ".type": "function",
+    ".description": "First archetype that replaces a feature the given ones also include.",
+    ".descriptionSource": "reviewed",
+    ".line": 52,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "replaced",
+        ".type": "object[]",
+        ".description": "Replaced features."
+      },
+      {
+        ".name": "others",
+        ".type": "Item[]",
+        ".description": "Archetypes already on the class."
+      }
+    ],
+    ".return": {
+      ".type": "object|null",
+      ".description": "{other, feature}, or null."
+    },
+    ".calls": [
+      "sameFeature"
+    ]
+  }
+}

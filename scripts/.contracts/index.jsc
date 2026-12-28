@@ -1,0 +1,12 @@
+{
+  ".name": "Merritt QOL contracts",
+  ".description": "Catalog of contract projects in this module.",
+  ".type": "catalog",
+  "merritt-qol": {
+    ".name": "merritt-qol",
+    ".description": "Contracts for the Merritt QOL module.",
+    ".type": "project",
+    ".contract": "scripts/.contracts/merritt-qol.jsc",
+    ".sourceCount": 42
+  }
+}

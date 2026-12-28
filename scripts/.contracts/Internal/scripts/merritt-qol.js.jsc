@@ -1,0 +1,137 @@
+{
+  ".schemaVersion": 1,
+  ".name": "merritt-qol",
+  ".type": "module",
+  ".description": "Registers the settings, the Logging menu, the health log hooks, the coin editor, the feature script engine, the archetype Item type, the Character Setup, Summary, Item Editor and Token Editor sub-tabs (in that order, which is the default tab order) and the actor options tab during Foundry's init hook. The sub-tabs register before the actor options tab calls its registration hook.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/merritt-qol.js",
+  ".sourceHash": "4f4060e504861ea831a0433b1ee2cc71e24fc5173798bc4ce082ddbd7087e429",
+  ".imports": [
+    {
+      ".from": "./QOL/settings.mjs",
+      ".names": [
+        {
+          "local": "registerSettings",
+          "imported": "registerSettings"
+        }
+      ]
+    },
+    {
+      ".from": "./QOL/Logging/config.mjs",
+      ".names": [
+        {
+          "local": "registerLoggingMenu",
+          "imported": "registerLoggingMenu"
+        }
+      ]
+    },
+    {
+      ".from": "./QOL/DamageParts/main.mjs",
+      ".names": [
+        {
+          "local": "registerDamageParts",
+          "imported": "registerDamageParts"
+        }
+      ]
+    },
+    {
+      ".from": "./QOL/HealthLog/main.mjs",
+      ".names": [
+        {
+          "local": "registerHealthLog",
+          "imported": "registerHealthLog"
+        }
+      ]
+    },
+    {
+      ".from": "./QOL/Coins/main.mjs",
+      ".names": [
+        {
+          "local": "registerCoins",
+          "imported": "registerCoins"
+        }
+      ]
+    },
+    {
+      ".from": "./QOL/Scripts/main.mjs",
+      ".names": [
+        {
+          "local": "registerScripts",
+          "imported": "registerScripts"
+        }
+      ]
+    },
+    {
+      ".from": "./QOL/Archetypes/main.mjs",
+      ".names": [
+        {
+          "local": "registerArchetypes",
+          "imported": "registerArchetypes"
+        }
+      ]
+    },
+    {
+      ".from": "./QOL/Picks/main.mjs",
+      ".names": [
+        {
+          "local": "registerPicks",
+          "imported": "registerPicks"
+        }
+      ]
+    },
+    {
+      ".from": "./QOL/CharacterSetup/main.mjs",
+      ".names": [
+        {
+          "local": "registerCharacterSetup",
+          "imported": "registerCharacterSetup"
+        }
+      ]
+    },
+    {
+      ".from": "./QOL/Summary/main.mjs",
+      ".names": [
+        {
+          "local": "registerSummary",
+          "imported": "registerSummary"
+        }
+      ]
+    },
+    {
+      ".from": "./QOL/ItemEditor/main.mjs",
+      ".names": [
+        {
+          "local": "registerItemEditor",
+          "imported": "registerItemEditor"
+        }
+      ]
+    },
+    {
+      ".from": "./QOL/TokenEditor/main.mjs",
+      ".names": [
+        {
+          "local": "registerTokenEditor",
+          "imported": "registerTokenEditor"
+        }
+      ]
+    },
+    {
+      ".from": "./QOL/ActorOptions/main.mjs",
+      ".names": [
+        {
+          "local": "registerActorOptions",
+          "imported": "registerActorOptions"
+        }
+      ]
+    }
+  ],
+  ".effects": [
+    "Registers the settings, the Logging menu, the damage part migration guard, the health log hooks, the coin editor, the feature script engine, the archetype Item type, the Character Setup, Summary, Item Editor and Token Editor sub-tabs (in that order, which is the default tab order) and the actor options tab during Foundry's init hook. The sub-tabs register before the actor options tab calls its registration hook."
+  ],
+  ".relatedSources": [
+    "module.json",
+    "lang/en.json",
+    "styles/merritt-qol.css"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL archetypes",
+  ".type": "module",
+  ".description": "Registers the archetype Item type.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Archetypes/main.mjs",
+  ".sourceHash": "f9493ba841343737b96efc10db640efda54caee5c03623662517f4ee287ec81b",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "ARCHETYPE_TYPE",
+          "imported": "ARCHETYPE_TYPE"
+        },
+        {
+          "local": "createArchetypeData",
+          "imported": "createArchetypeData"
+        }
+      ]
+    },
+    {
+      ".from": "./apply.mjs",
+      ".names": [
+        {
+          "local": "registerArchetypeEffects",
+          "imported": "registerArchetypeEffects"
+        }
+      ]
+    },
+    {
+      ".from": "./listing.mjs",
+      ".names": [
+        {
+          "local": "registerArchetypeListing",
+          "imported": "registerArchetypeListing"
+        }
+      ]
+    },
+    {
+      ".from": "./registry.mjs",
+      ".names": [
+        {
+          "local": "collectArchetypeTabs",
+          "imported": "collectArchetypeTabs"
+        }
+      ]
+    },
+    {
+      ".from": "./sheet.mjs",
+      ".names": [
+        {
+          "local": "createArchetypeSheet",
+          "imported": "createArchetypeSheet"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "module.json",
+    "lang/en.json"
+  ],
+  "registerArchetypes": {
+    ".name": "registerArchetypes",
+    ".type": "function",
+    ".description": "Registers the data model, calls the extra tab hook, then registers the sheet, the effects and the listing.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".calls": [
+      "createArchetypeData",
+      "collectArchetypeTabs",
+      "createArchetypeSheet",
+      "registerArchetypeEffects",
+      "registerArchetypeListing",
+      "foundry.applications.apps.DocumentSheetConfig.registerSheet"
+    ],
+    ".effects": [
+      "Sets CONFIG.Item.dataModels[\"merritt-qol.archetype\"].",
+      "Registers an Item sheet."
+    ]
+  }
+}

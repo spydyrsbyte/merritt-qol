@@ -1,0 +1,265 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL turn scripts",
+  ".type": "module",
+  ".description": "Runs the Combat Start, Turn Start, Turn End and Combat End script categories on the active GM's client. Scripts run one at a time and each is waited for. Moving the turn backwards runs nothing, and each combatant's turn scripts run once per round.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Scripts/turns.mjs",
+  ".sourceHash": "d0b3c9a232dfa5e58c2450e3b4730c1ddba3453b51f02284235019a06e398fe3",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./categories.mjs",
+      ".names": [
+        {
+          "local": "TURN_CATEGORIES",
+          "imported": "TURN_CATEGORIES"
+        },
+        {
+          "local": "TURN_VARIABLES",
+          "imported": "TURN_VARIABLES"
+        }
+      ]
+    },
+    {
+      ".from": "./runner.mjs",
+      ".names": [
+        {
+          "local": "runScriptsInOrder",
+          "imported": "runScriptsInOrder"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "lang/en.json"
+  ],
+  "BEGUN_FLAG": {
+    ".name": "BEGUN_FLAG",
+    ".type": "constant",
+    ".description": "Combat flag set once its Combat Start scripts have run.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "LAST_ROUND_FLAG": {
+    ".name": "LAST_ROUND_FLAG",
+    ".type": "constant",
+    ".description": "Combatant flag with the last round its Turn Start and Turn End scripts ran in.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "runTurnScripts": {
+    ".name": "runTurnScripts",
+    ".type": "function",
+    ".description": "Runs one category on a combatant's actor with combat, combatant and round as variables.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "key",
+        ".type": "string",
+        ".description": "TURN_CATEGORIES key."
+      },
+      {
+        ".name": "hook",
+        ".type": "string",
+        ".description": "Hook name given to the scripts."
+      },
+      {
+        ".name": "combat",
+        ".type": "Combat",
+        ".description": "Combat."
+      },
+      {
+        ".name": "combatant",
+        ".type": "Combatant",
+        ".description": "Combatant."
+      },
+      {
+        ".name": "round",
+        ".type": "number",
+        ".description": "Round."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when the scripts have finished."
+    },
+    ".calls": [
+      "runScriptsInOrder"
+    ]
+  },
+  "runForEachActor": {
+    ".name": "runForEachActor",
+    ".type": "function",
+    ".description": "Runs one category once for each actor in the combat.",
+    ".descriptionSource": "reviewed",
+    ".line": 19,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "key",
+        ".type": "string",
+        ".description": "TURN_CATEGORIES key."
+      },
+      {
+        ".name": "hook",
+        ".type": "string",
+        ".description": "Hook name given to the scripts."
+      },
+      {
+        ".name": "combat",
+        ".type": "Combat",
+        ".description": "Combat."
+      },
+      {
+        ".name": "round",
+        ".type": "number",
+        ".description": "Round."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when the scripts have finished."
+    },
+    ".calls": [
+      "runTurnScripts"
+    ]
+  },
+  "runOncePerRound": {
+    ".name": "runOncePerRound",
+    ".type": "function",
+    ".description": "Runs a turn category for a combatant unless it already ran in this round.",
+    ".descriptionSource": "reviewed",
+    ".line": 28,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "key",
+        ".type": "string",
+        ".description": "TURN_CATEGORIES key."
+      },
+      {
+        ".name": "combat",
+        ".type": "Combat",
+        ".description": "Combat."
+      },
+      {
+        ".name": "combatant",
+        ".type": "Combatant",
+        ".description": "Combatant."
+      },
+      {
+        ".name": "round",
+        ".type": "number",
+        ".description": "Round."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when the scripts have finished."
+    },
+    ".calls": [
+      "runTurnScripts"
+    ],
+    ".effects": [
+      "Writes the combatant flag."
+    ]
+  },
+  "onTurnChange": {
+    ".name": "onTurnChange",
+    ".type": "function",
+    ".description": "Runs Combat Start when the combat begins, or Turn End for the combatant whose turn ended, then Turn Start for the current combatant.",
+    ".descriptionSource": "reviewed",
+    ".line": 36,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "combat",
+        ".type": "Combat",
+        ".description": "Combat."
+      },
+      {
+        ".name": "previous",
+        ".type": "object",
+        ".description": "Previous turn state."
+      },
+      {
+        ".name": "current",
+        ".type": "object",
+        ".description": "Current turn state."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when the scripts have finished."
+    },
+    ".calls": [
+      "runForEachActor",
+      "runOncePerRound"
+    ],
+    ".effects": [
+      "Writes the combat flag."
+    ]
+  },
+  "onDeleteCombat": {
+    ".name": "onDeleteCombat",
+    ".type": "function",
+    ".description": "Runs Combat End when a combat that had begun is deleted.",
+    ".descriptionSource": "reviewed",
+    ".line": 52,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "combat",
+        ".type": "Combat",
+        ".description": "Combat."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when the scripts have finished."
+    },
+    ".calls": [
+      "runForEachActor"
+    ]
+  },
+  "registerTurnScripts": {
+    ".name": "registerTurnScripts",
+    ".type": "function",
+    ".description": "Registers the combat hooks.",
+    ".descriptionSource": "reviewed",
+    ".line": 57,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".calls": [
+      "Hooks.on"
+    ],
+    ".effects": [
+      "Registers combatTurnChange and deleteCombat hooks."
+    ]
+  }
+}

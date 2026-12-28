@@ -1,0 +1,12 @@
+<section class="tab merritt-qol-options" data-group="{{group}}" data-tab="{{tabId}}" data-application-part="{{tabId}}">
+  <nav class="merritt-qol-sub-tabs">
+    {{#each subTabs}}
+    <a class="item {{#if active}}active{{/if}}" data-merritt-qol-sub-tab="{{id}}"><i class="{{icon}} fa-fw" inert></i> {{label}}</a>
+    {{/each}}
+  </nav>
+  {{#each subTabs}}
+  <div class="merritt-qol-sub-tab-content {{#if active}}active{{/if}}" data-merritt-qol-sub-tab="{{id}}">
+    <div class="merritt-qol-sub-tab-body">{{{html}}}</div>
+  </div>
+  {{/each}}
+</section>

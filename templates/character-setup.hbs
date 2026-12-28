@@ -1,0 +1,71 @@
+<div class="merritt-qol-character-setup">
+  <div class="merritt-qol-setup-column">
+    <fieldset>
+      <legend>{{localize "PF1.Options"}}</legend>
+      <label class="checkbox">
+        <input type="checkbox" data-path="system.config.noManeuvers" {{checked noManeuvers}} {{disabled (not editable)}}>
+        {{localize "MERRITT_QOL.CharacterSetup.NoManeuvers"}}
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend>{{localize "PF1.AbilityScore.Links"}}</legend>
+      {{#each groups}}
+      <h3>{{localize label}}</h3>
+      {{#each links}}
+      <div class="form-group">
+        <label>{{label}}</label>
+        <select data-path="{{path}}" {{disabled (not ../../editable)}}>
+          <option value="" {{#unless value}}selected{{/unless}}>{{localize "PF1.None"}}</option>
+          {{#each ../../abilities}}
+          <option value="{{key}}" {{#if (eq key ../value)}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </div>
+      {{/each}}
+      {{/each}}
+    </fieldset>
+  </div>
+  <div class="merritt-qol-setup-column">
+    <fieldset>
+      <legend>{{localize "PF1.Application.SpellcastingManager.Title"}}</legend>
+      <ul class="spellcasting-profile-list">
+        {{#each profiles}}
+        <li data-item-id="{{itemId}}" data-profile-id="{{profileId}}" class="profile" draggable="true">
+          <span class="drag-handle"><i class="fa-solid fa-grip-vertical" inert></i></span>
+          <div class="profile-header">
+            <h4 class="label">
+              <span class="name">{{label}}</span>
+              <span class="caster-level">{{localize "PF1.CasterLevel.Abbr"}} {{cl}}</span>
+            </h4>
+          </div>
+          <div class="profile-details">
+            <code class="identifier">{{profileId}}</code>
+            <span class="spell-count">{{localize "PF1.Application.SpellcastingManager.SpellCount" count=spells}}</span>
+          </div>
+          <div class="controls">
+            <a data-setup-action="editProfile" data-item-id="{{itemId}}" data-tooltip="PF1.Edit.Verb"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+            <a data-setup-action="renameProfile" data-item-id="{{itemId}}" data-tooltip="PF1.Application.SpellcastingManager.RenameID.Button"><i class="fa-regular fa-id-card" inert></i></a>
+            <a data-setup-action="deleteProfile" data-item-id="{{itemId}}" data-tooltip="PF1.Delete.Verb"><i class="fa-solid fa-trash fa-fw" inert></i></a>
+          </div>
+        </li>
+        {{else}}
+        <p class="hint">{{localize "PF1.Application.SpellcastingManager.NoProfiles"}}</p>
+        {{/each}}
+      </ul>
+      <button type="button" data-setup-action="createProfile" {{disabled (not editable)}}>
+        <i class="fa-solid fa-plus fa-fw" inert></i> {{localize "PF1.Create.spellcasting.Verb"}}
+      </button>
+    </fieldset>
+    <fieldset>
+      <legend>{{localize "PF1.UtilityFunctions"}}</legend>
+      <div class="merritt-qol-setup-buttons">
+        <button type="button" data-setup-action="pointBuy" {{disabled (not editable)}}>
+          <i class="fa-solid fa-calculator fa-fw" inert></i> {{localize "PF1.Application.PointBuy.Title"}}
+        </button>
+        <button type="button" data-setup-action="initSkills" {{disabled (not editable)}}>
+          <i class="fa-solid fa-hands-asl-interpreting fa-fw" inert></i> {{localize "PF1.Skill.Defaults.Init"}}
+        </button>
+      </div>
+    </fieldset>
+  </div>
+</div>

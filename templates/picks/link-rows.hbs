@@ -1,0 +1,72 @@
+<tbody class="merritt-qol-pick-rows">
+  {{#each rows}}
+  <tr class="links-item" data-pick-row="{{id}}">
+    <td class="item-name">
+      <i class="fa-solid fa-search" inert></i>
+      {{#if @root.editable}}
+      <input type="text" class="pick-label" data-pick-name value="{{name}}" placeholder="{{localize "MERRITT_QOL.Picks.Pick"}}">
+      {{else}}
+      <span class="pick-label">{{#if name}}{{name}}{{else}}{{localize "MERRITT_QOL.Picks.Pick"}}{{/if}}</span>
+      {{/if}}
+      {{#each filters}}
+      <div class="pick-filter">
+        <label>{{localize label}}</label>
+        {{#if @root.editable}}
+        <multi-select data-pick-filter="{{key}}">
+          {{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </multi-select>
+        {{else}}
+        <span>{{chosen}}</span>
+        {{/if}}
+      </div>
+      {{/each}}
+      <div class="pick-options">
+        <label data-tooltip="MERRITT_QOL.Picks.UpToHint">{{localize "MERRITT_QOL.Picks.UpTo"}} <input type="number" data-pick-number="upTo" step="1" min="0" value="{{upTo}}" {{#unless @root.editable}}disabled{{/unless}}></label>
+        {{#each toggles}}
+        <label class="checkbox"><input type="checkbox" data-pick-toggle="{{key}}" {{#if checked}}checked{{/if}} {{#unless @root.editable}}disabled{{/unless}}> {{localize label}}</label>
+        {{/each}}
+        {{#each notes}}<span>{{this}}</span>{{/each}}
+      </div>
+    </td>
+    <td class="extra-field"><input type="number" data-pick-number="level" step="1" min="0" value="{{level}}" data-tooltip="PF1.Links.supplements.LevelHint" {{#unless @root.editable}}disabled{{/unless}}></td>
+    <td class="controls">
+      {{#if @root.editable}}<a class="link-control" data-pick-delete="{{id}}" data-tooltip="PF1.Delete.Item.Verb"><i class="fa-solid fa-trash" inert></i></a>{{/if}}
+    </td>
+  </tr>
+  {{/each}}
+  {{#if editable}}
+  <tr>
+    <td colspan="3"><a data-pick-add><i class="fa-solid fa-plus" inert></i> {{localize "MERRITT_QOL.Picks.Add"}}</a></td>
+  </tr>
+  {{/if}}
+  {{#if needs.shown}}
+  <tr>
+    <td colspan="3">
+      <details class="pick-needs" data-needs {{#if needs.filled}}open{{/if}}>
+        <summary>{{localize "MERRITT_QOL.Picks.Needs.Label"}}</summary>
+        <div class="pick-options">
+          <label>{{localize "PF1.Level"}} <input type="number" data-need="level" step="1" min="0" value="{{needs.level}}" {{#unless editable}}disabled{{/unless}}></label>
+          <label>{{localize "MERRITT_QOL.Picks.Repeat.Label"}}
+            <select data-need="repeat" {{#unless editable}}disabled{{/unless}}>{{selectOptions needs.modes selected=needs.mode localize=true}}</select>
+          </label>
+          {{#each needs.levels}}
+          <input type="number" data-need-repeat="{{@index}}" step="1" min="1" value="{{this}}" {{#unless @root.editable}}disabled{{/unless}}>
+          {{/each}}
+          {{#if editable}}{{#if needs.levels.length}}
+          <a data-need-add><i class="fa-solid fa-plus" inert></i></a>
+          <a data-need-remove><i class="fa-solid fa-minus" inert></i></a>
+          {{/if}}{{/if}}
+        </div>
+        {{#each needs.lists}}
+        <div class="pick-need-list" data-need-list="{{key}}">
+          <label>{{localize label}}</label>
+          <ul class="traits-list tag-list">
+            {{#each entries}}<li class="tag">{{name}}{{#if @root.editable}} <a data-need-drop="{{uuid}}"><i class="fa-solid fa-xmark" inert></i></a>{{/if}}</li>{{/each}}
+          </ul>
+        </div>
+        {{/each}}
+      </details>
+    </td>
+  </tr>
+  {{/if}}
+</tbody>

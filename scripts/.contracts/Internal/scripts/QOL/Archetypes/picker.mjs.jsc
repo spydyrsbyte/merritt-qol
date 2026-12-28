@@ -1,0 +1,227 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL archetype picker",
+  ".type": "module",
+  ".description": "Offers a class's archetypes on its sheet and adds the chosen one to the actor.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Archetypes/picker.mjs",
+  ".sourceHash": "f814c901e3bb4405739e3fc10ffba7345cc8a36fd96f05d7e86f18e5e82b1d20",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "ARCHETYPE_TYPE",
+          "imported": "ARCHETYPE_TYPE"
+        },
+        {
+          "local": "archetypesOf",
+          "imported": "archetypesOf"
+        },
+        {
+          "local": "classFeatureLinks",
+          "imported": "classFeatureLinks"
+        },
+        {
+          "local": "conflictWith",
+          "imported": "conflictWith"
+        },
+        {
+          "local": "replacedFeaturesOf",
+          "imported": "replacedFeaturesOf"
+        },
+        {
+          "local": "sourceUuid",
+          "imported": "sourceUuid"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "templates/archetype/class-tab.hbs",
+    "lang/en.json"
+  ],
+  "INDEX_FIELDS": {
+    ".name": "INDEX_FIELDS",
+    ".type": "constant",
+    ".description": "Compendium index fields the picker reads.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "module",
+    ".valueType": "string[]"
+  },
+  "packArchetypes": {
+    ".name": "packArchetypes",
+    ".type": "function",
+    ".description": "Archetypes in a compendium.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "pack",
+        ".type": "CompendiumCollection",
+        ".description": "Item compendium."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<object[]>",
+      ".description": "{uuid, name, tag, replaced, location} per archetype."
+    },
+    ".calls": [
+      "replacedFeaturesOf"
+    ],
+    ".effects": [
+      "Loads the index fields the first time."
+    ]
+  },
+  "knownArchetypes": {
+    ".name": "knownArchetypes",
+    ".type": "function",
+    ".description": "Archetypes of a class in visible compendiums and the world's items.",
+    ".descriptionSource": "reviewed",
+    ".line": 17,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "tag",
+        ".type": "string",
+        ".description": "Class tag."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<object[]>",
+      ".description": "Known archetypes."
+    },
+    ".calls": [
+      "packArchetypes"
+    ]
+  },
+  "optionLabel": {
+    ".name": "optionLabel",
+    ".type": "function",
+    ".description": "Text of a choice.",
+    ".descriptionSource": "reviewed",
+    ".line": 30,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "entry",
+        ".type": "object",
+        ".description": "Known archetype."
+      },
+      {
+        ".name": "repeated",
+        ".type": "boolean",
+        ".description": "Whether another choice has the same name."
+      },
+      {
+        ".name": "conflict",
+        ".type": "object|null",
+        ".description": "Result of conflictWith."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Label, with the location when repeated and the reason when it conflicts."
+    }
+  },
+  "archetypeChoices": {
+    ".name": "archetypeChoices",
+    ".type": "function",
+    ".description": "Choices for a class, without archetypes already on it. Of archetypes with the same name, those that replace none of the class's features are left out when another one does.",
+    ".descriptionSource": "reviewed",
+    ".line": 36,
+    ".access": "internal",
+    ".exported": true,
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "cls",
+        ".type": "Item",
+        ".description": "Class Item on an actor."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<object[]>",
+      ".description": "{uuid, label, disabled}, sorted by label."
+    },
+    ".calls": [
+      "knownArchetypes",
+      "conflictWith",
+      "optionLabel"
+    ]
+  },
+  "addArchetype": {
+    ".name": "addArchetype",
+    ".type": "function",
+    ".description": "Creates an archetype on an actor from its UUID, keeping its source.",
+    ".descriptionSource": "reviewed",
+    ".line": 52,
+    ".access": "internal",
+    ".exported": true,
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      },
+      {
+        ".name": "uuid",
+        ".type": "string",
+        ".description": "Archetype UUID."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<Item|null>",
+      ".description": "Created Item, or null."
+    },
+    ".effects": [
+      "Creates an Item; the archetype hooks apply it."
+    ]
+  },
+  "activatePicker": {
+    ".name": "activatePicker",
+    ".type": "function",
+    ".description": "Connects the select and Add button of the class tab.",
+    ".descriptionSource": "reviewed",
+    ".line": 62,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "section",
+        ".type": "HTMLElement",
+        ".description": "Tab element."
+      },
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".calls": [
+      "addArchetype"
+    ],
+    ".effects": [
+      "Adds DOM listeners. Reports a failed creation."
+    ]
+  }
+}

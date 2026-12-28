@@ -1,0 +1,503 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL summary statistics",
+  ".type": "module",
+  ".description": "Reads an actor's numbers for the Summary tab from pf1 12.1 data: character level (HD total, at least 1), normal AC, save totals, the highest attack of each attack action on active attack and weapon items (pf1 getAttacks with full attack, conditionals and bonuses), average damage per hit, expected damage per round, highest save DC per spellbook, skills with ranks, class starting wealth and current wealth. Average damage per hit mirrors pf1's rollDamage without rolling: normal and non-crit damage parts averaged from their maximized and minimized totals, highest damage changes, enhancement, broken −2 and ability damage with pf1's held multipliers. Expected damage per round is the Bench-Pressing formula summed over the full attack: K×(hit−crit) + K×0.4×crit + K×mult×0.6×crit, hit clamped to 5–95%, crit the threat range capped by hit. Current wealth is coins in both pools plus the market value of every physical item and the coins inside containers, in the standard coin. Wealth distribution splits the item value (coins excluded) into weapons (weapons and ammunition), armor (armor and shields), ability enhancement (items with an enhancement change to an ability-category buff target) and utility (every other physical item). Empty slots are the body slots (ring twice) with no equipped wondrous item.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Summary/stats.mjs",
+  ".sourceHash": "60b06f2d8b76f1b6ad806ec3a4d5c98508642e38d11e2b7f5f8c42ecd86f779f",
+  ".imports": [],
+  ".relatedSources": [
+    "templates/summary.hbs",
+    "lang/en.json",
+    "styles/merritt-qol.css"
+  ],
+  "ATTACK_ITEM_TYPES": {
+    ".name": "ATTACK_ITEM_TYPES",
+    ".type": "constant",
+    ".description": "Item types whose actions are rated: attack, weapon.",
+    ".descriptionSource": "reviewed",
+    ".line": 1,
+    ".access": "module",
+    ".valueType": "Set<string>"
+  },
+  "CONFIRM_SHARE": {
+    ".name": "CONFIRM_SHARE",
+    ".type": "constant",
+    ".description": "Share of threats that confirm, 0.6, from the Bench-Pressing formula.",
+    ".descriptionSource": "reviewed",
+    ".line": 2,
+    ".access": "module",
+    ".valueType": "number"
+  },
+  "characterLevel": {
+    ".name": "characterLevel",
+    ".type": "function",
+    ".description": "HD total, at least 1.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "number",
+      ".description": "Level."
+    }
+  },
+  "averageRoll": {
+    ".name": "averageRoll",
+    ".type": "function",
+    ".description": "Average of a formula's maximized and minimized totals.",
+    ".descriptionSource": "reviewed",
+    ".line": 10,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "formula",
+        ".type": "string",
+        ".description": "Formula."
+      },
+      {
+        ".name": "rollData",
+        ".type": "object",
+        ".description": "Roll data."
+      }
+    ],
+    ".return": {
+      ".type": "number",
+      ".description": "Average."
+    }
+  },
+  "changeTotal": {
+    ".name": "changeTotal",
+    ".type": "function",
+    ".description": "Damage change bonus as pf1 adds it: highest non-set damage changes, positive enhancement, broken −2; 0 for healing.",
+    ".descriptionSource": "reviewed",
+    ".line": 17,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "action",
+        ".type": "ItemAction",
+        ".description": "pf1 item action."
+      }
+    ],
+    ".return": {
+      ".type": "number",
+      ".description": "Bonus."
+    }
+  },
+  "abilityDamage": {
+    ".name": "abilityDamage",
+    ".type": "function",
+    ".description": "Ability damage as pf1 computes it, with the held multiplier and the ability cap.",
+    ".descriptionSource": "reviewed",
+    ".line": 30,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "action",
+        ".type": "ItemAction",
+        ".description": "pf1 item action."
+      },
+      {
+        ".name": "rollData",
+        ".type": "object",
+        ".description": "Action roll data."
+      }
+    ],
+    ".return": {
+      ".type": "number",
+      ".description": "Bonus."
+    }
+  },
+  "averageHitDamage": {
+    ".name": "averageHitDamage",
+    ".type": "function",
+    ".description": "Average damage of one non-critical hit; 0 without damage.",
+    ".descriptionSource": "reviewed",
+    ".line": 42,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "averageRoll",
+      "changeTotal",
+      "abilityDamage"
+    ],
+    ".parameters": [
+      {
+        ".name": "action",
+        ".type": "ItemAction",
+        ".description": "pf1 item action."
+      }
+    ],
+    ".return": {
+      ".type": "number",
+      ".description": "Damage."
+    }
+  },
+  "hitChance": {
+    ".name": "hitChance",
+    ".type": "function",
+    ".description": "Chance to hit an AC, clamped to 5–95%.",
+    ".descriptionSource": "reviewed",
+    ".line": 51,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "bonus",
+        ".type": "number",
+        ".description": "Attack bonus."
+      },
+      {
+        ".name": "armorClass",
+        ".type": "number",
+        ".description": "Target AC."
+      }
+    ],
+    ".return": {
+      ".type": "number",
+      ".description": "Chance."
+    }
+  },
+  "expectedDamage": {
+    ".name": "expectedDamage",
+    ".type": "function",
+    ".description": "Bench-Pressing expected damage per round summed over the attacks.",
+    ".descriptionSource": "reviewed",
+    ".line": 55,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "hitChance"
+    ],
+    ".parameters": [
+      {
+        ".name": "attack",
+        ".type": "object",
+        ".description": "{ bonuses, damage, critRange, critMult }."
+      },
+      {
+        ".name": "armorClass",
+        ".type": "number",
+        ".description": "Monster AC."
+      }
+    ],
+    ".return": {
+      ".type": "number",
+      ".description": "Damage."
+    }
+  },
+  "attackActions": {
+    ".name": "attackActions",
+    ".type": "function",
+    ".description": "One entry per attack action of active attack and weapon items: label (item name, plus the action name when the item has several), attack bonuses, average hit damage, crit range and multiplier.",
+    ".descriptionSource": "reviewed",
+    ".line": 64,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "averageHitDamage"
+    ],
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Entries."
+    }
+  },
+  "armorClass": {
+    ".name": "armorClass",
+    ".type": "function",
+    ".description": "Normal AC total.",
+    ".descriptionSource": "reviewed",
+    ".line": 86,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "number",
+      ".description": "AC."
+    }
+  },
+  "savingThrows": {
+    ".name": "savingThrows",
+    ".type": "function",
+    ".description": "Save id, label localized from pf1.config.savingThrows[id].label, and total.",
+    ".descriptionSource": "reviewed",
+    ".line": 90,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Saves."
+    }
+  },
+  "spellbookDCs": {
+    ".name": "spellbookDCs",
+    ".type": "function",
+    ".description": "Highest DC per spellbook among spell actions with a save, with the spell's name and the book's label.",
+    ".descriptionSource": "reviewed",
+    ".line": 98,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "{ key, dc, spell, label }."
+    }
+  },
+  "rankedSkills": {
+    ".name": "rankedSkills",
+    ".type": "function",
+    ".description": "Skills with ranks: id, full name and modifier, sorted by name.",
+    ".descriptionSource": "reviewed",
+    ".line": 113,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Skills."
+    }
+  },
+  "startingWealth": {
+    ".name": "startingWealth",
+    ".type": "function",
+    ".description": "Average of the first base or NPC class's starting wealth formula, as pf1's class sheet computes it; null without one.",
+    ".descriptionSource": "reviewed",
+    ".line": 122,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "number|null",
+      ".description": "Wealth."
+    }
+  },
+  "currentWealth": {
+    ".name": "currentWealth",
+    ".type": "function",
+    ".description": "Coins in both pools, plus the market value of each physical item counted once and coins in containers, in the standard coin.",
+    ".descriptionSource": "reviewed",
+    ".line": 149,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "number",
+      ".description": "Wealth."
+    },
+    ".calls": [
+      "physicalItems",
+      "itemValue",
+      "standardRate"
+    ]
+  },
+  "BODY_SLOTS": {
+    ".name": "BODY_SLOTS",
+    ".type": "constant",
+    ".description": "Body slots and how many items each holds: ring 2, the rest 1.",
+    ".descriptionSource": "reviewed",
+    ".line": 3,
+    ".access": "module",
+    ".valueType": "object"
+  },
+  "WEALTH_GROUPS": {
+    ".name": "WEALTH_GROUPS",
+    ".type": "constant",
+    ".description": "Wealth distribution groups: weapons, armor, ability, utility.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string[]"
+  },
+  "standardRate": {
+    ".name": "standardRate",
+    ".type": "function",
+    ".description": "Lowest-denomination units per standard coin.",
+    ".descriptionSource": "reviewed",
+    ".line": 134,
+    ".access": "module",
+    ".parameters": [],
+    ".return": {
+      ".type": "number",
+      ".description": "Rate."
+    }
+  },
+  "itemValue": {
+    ".name": "itemValue",
+    ".type": "function",
+    ".description": "Market value of one item, not its contents, plus a container's own coins, in the lowest denomination.",
+    ".descriptionSource": "reviewed",
+    ".line": 139,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item."
+      }
+    ],
+    ".return": {
+      ".type": "number",
+      ".description": "Value."
+    }
+  },
+  "physicalItems": {
+    ".name": "physicalItems",
+    ".type": "function",
+    ".description": "Actor items whose system data is physical.",
+    ".descriptionSource": "reviewed",
+    ".line": 145,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "Item[]",
+      ".description": "Items."
+    }
+  },
+  "enhancesAbility": {
+    ".name": "enhancesAbility",
+    ".type": "function",
+    ".description": "Whether the item has an enhancement change to a buff target in pf1's ability category.",
+    ".descriptionSource": "reviewed",
+    ".line": 155,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "Result."
+    }
+  },
+  "wealthGroup": {
+    ".name": "wealthGroup",
+    ".type": "function",
+    ".description": "Distribution group of an item.",
+    ".descriptionSource": "reviewed",
+    ".line": 162,
+    ".access": "module",
+    ".calls": [
+      "enhancesAbility"
+    ],
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Item."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Group."
+    }
+  },
+  "wealthDistribution": {
+    ".name": "wealthDistribution",
+    ".type": "function",
+    ".description": "Item value per group in the standard coin.",
+    ".descriptionSource": "reviewed",
+    ".line": 169,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "physicalItems",
+      "wealthGroup",
+      "itemValue",
+      "standardRate"
+    ],
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Totals by group."
+    }
+  },
+  "emptySlots": {
+    ".name": "emptySlots",
+    ".type": "function",
+    ".description": "Slot keys left open by equipped wondrous items, one entry per open ring.",
+    ".descriptionSource": "reviewed",
+    ".line": 175,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "string[]",
+      ".description": "Slot keys."
+    }
+  }
+}

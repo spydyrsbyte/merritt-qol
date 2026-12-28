@@ -1,0 +1,47 @@
+<section class="merritt-qol-coins">
+  <p class="hint">{{localize "MERRITT_QOL.Coins.Intro"}}</p>
+  <table class="merritt-qol-coin-table">
+    <thead>
+      <tr>
+        <th>{{localize "MERRITT_QOL.Coins.Columns.Key"}}</th>
+        <th>{{localize "MERRITT_QOL.Coins.Columns.Name"}}</th>
+        <th>{{localize "MERRITT_QOL.Coins.Columns.Abbreviation"}}</th>
+        <th>{{localize "MERRITT_QOL.Coins.Columns.Worth"}}</th>
+        <th data-tooltip="MERRITT_QOL.Coins.PriceCoinHint">{{localize "MERRITT_QOL.Coins.Columns.PriceCoin"}}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each coins}}
+      <tr data-index="{{index}}">
+        <td>
+          {{#if isNew}}
+          <input type="text" name="coins.{{index}}.key" value="{{key}}" pattern="[a-z]{2,}" required>
+          {{else}}
+          <code>{{key}}</code>
+          {{/if}}
+        </td>
+        <td><input type="text" name="coins.{{index}}.name" value="{{name}}" required></td>
+        <td><input type="text" name="coins.{{index}}.abbreviation" value="{{abbreviation}}" required></td>
+        <td class="worth">
+          {{#if smallest}}
+          <span class="hint">{{localize "MERRITT_QOL.Coins.Smallest"}}</span>
+          {{else}}
+          = <input type="number" name="coins.{{index}}.nextCoinCount" value="{{nextCoinCount}}" min="2" step="1" required> {{next}}
+          {{/if}}
+        </td>
+        <td class="price"><input type="radio" name="priceCoin" value="{{index}}" {{checked price}}></td>
+        <td class="controls">
+          <a data-action="moveCoin" data-direction="-1" data-tooltip="MERRITT_QOL.Coins.MoveUp" {{#if first}}class="disabled"{{/if}}><i class="fa-solid fa-arrow-up fa-fw" inert></i></a>
+          <a data-action="moveCoin" data-direction="1" data-tooltip="MERRITT_QOL.Coins.MoveDown" {{#if smallest}}class="disabled"{{/if}}><i class="fa-solid fa-arrow-down fa-fw" inert></i></a>
+          {{#unless required}}
+          <a data-action="deleteCoin" data-tooltip="MERRITT_QOL.Coins.Delete"><i class="fa-solid fa-trash fa-fw" inert></i></a>
+          {{/unless}}
+        </td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  <button type="button" data-action="addCoin"><i class="fa-solid fa-plus" inert></i> {{localize "MERRITT_QOL.Coins.Add"}}</button>
+  <p class="hint">{{localize "MERRITT_QOL.Coins.PriceCoinHint"}}</p>
+</section>

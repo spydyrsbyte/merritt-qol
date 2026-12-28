@@ -1,0 +1,385 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL summary",
+  ".type": "module",
+  ".description": "Summary sub-tab of the actor gear tab, registered through the merritt-qol.registerActorTabs hook. Rates the actor against Bench-Pressing (RPG Willikers, 2015): defense (AC, saves), attack bonus, expected damage per round, spell DC and skills, each with its value coloured by tier and the Blue/Green/Orange thresholds, plus wealth against wealth by level (class starting wealth at level 1) with its share of the target. The head shows the character level and the benchmark monster, and the article's rule: one offense at Green or better, a second at Orange or better, no defense below Orange. Sections without rows are left out. It also shows the wealth distribution (value and share of item value per group) and the empty magic item slots, labelled from pf1.config.equipmentSlots.wondrous.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Summary/main.mjs",
+  ".sourceHash": "d86989e3bb398710d78284f9c42a0de1684a60771e6550648f6caa4486fc03d2",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "../ActorOptions/registry.mjs",
+      ".names": [
+        {
+          "local": "ACTOR_TAB_HOOK",
+          "imported": "ACTOR_TAB_HOOK"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "TIERS",
+          "imported": "TIERS"
+        },
+        {
+          "local": "WEALTH_BY_LEVEL",
+          "imported": "WEALTH_BY_LEVEL"
+        },
+        {
+          "local": "benchmarkLevel",
+          "imported": "benchmarkLevel"
+        },
+        {
+          "local": "benchmarks",
+          "imported": "benchmarks"
+        },
+        {
+          "local": "tierOf",
+          "imported": "tierOf"
+        },
+        {
+          "local": "wealthThresholds",
+          "imported": "wealthThresholds"
+        }
+      ]
+    },
+    {
+      ".from": "./stats.mjs",
+      ".names": [
+        {
+          "local": "WEALTH_GROUPS",
+          "imported": "WEALTH_GROUPS"
+        },
+        {
+          "local": "armorClass",
+          "imported": "armorClass"
+        },
+        {
+          "local": "attackActions",
+          "imported": "attackActions"
+        },
+        {
+          "local": "characterLevel",
+          "imported": "characterLevel"
+        },
+        {
+          "local": "currentWealth",
+          "imported": "currentWealth"
+        },
+        {
+          "local": "emptySlots",
+          "imported": "emptySlots"
+        },
+        {
+          "local": "expectedDamage",
+          "imported": "expectedDamage"
+        },
+        {
+          "local": "rankedSkills",
+          "imported": "rankedSkills"
+        },
+        {
+          "local": "savingThrows",
+          "imported": "savingThrows"
+        },
+        {
+          "local": "spellbookDCs",
+          "imported": "spellbookDCs"
+        },
+        {
+          "local": "startingWealth",
+          "imported": "startingWealth"
+        },
+        {
+          "local": "wealthDistribution",
+          "imported": "wealthDistribution"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "templates/summary.hbs",
+    "lang/en.json",
+    "styles/merritt-qol.css"
+  ],
+  "TAB_ID": {
+    ".name": "TAB_ID",
+    ".type": "constant",
+    ".description": "Sub-tab ID: summary.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "TEMPLATE": {
+    ".name": "TEMPLATE",
+    ".type": "constant",
+    ".description": "Template path.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "LANG": {
+    ".name": "LANG",
+    ".type": "constant",
+    ".description": "Language key prefix.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "signed": {
+    ".name": "signed",
+    ".type": "function",
+    ".description": "Number with its sign.",
+    ".descriptionSource": "reviewed",
+    ".line": 10,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "number",
+        ".type": "number",
+        ".description": "Number."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Text."
+    }
+  },
+  "decimal": {
+    ".name": "decimal",
+    ".type": "function",
+    ".description": "Integer as is, otherwise one decimal.",
+    ".descriptionSource": "reviewed",
+    ".line": 14,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "number",
+        ".type": "number",
+        ".description": "Number."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Text."
+    }
+  },
+  "wealthText": {
+    ".name": "wealthText",
+    ".type": "function",
+    ".description": "Rounded amount in pf1's inline label for the standard coin.",
+    ".descriptionSource": "reviewed",
+    ".line": 18,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "number",
+        ".type": "number",
+        ".description": "Amount."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Text."
+    }
+  },
+  "row": {
+    ".name": "row",
+    ".type": "function",
+    ".description": "Row data: label, formatted value, tier and tier label, and the formatted thresholds.",
+    ".descriptionSource": "reviewed",
+    ".line": 23,
+    ".access": "module",
+    ".calls": [
+      "tierOf"
+    ],
+    ".parameters": [
+      {
+        ".name": "label",
+        ".type": "string",
+        ".description": "Label."
+      },
+      {
+        ".name": "number",
+        ".type": "number",
+        ".description": "Value."
+      },
+      {
+        ".name": "thresholds",
+        ".type": "object|null",
+        ".description": "Thresholds."
+      },
+      {
+        ".name": "format",
+        ".type": "function",
+        ".description": "Formatter."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Row."
+    }
+  },
+  "rank": {
+    ".name": "rank",
+    ".type": "function",
+    ".description": "Tier order, best 0; no tier sorts last.",
+    ".descriptionSource": "reviewed",
+    ".line": 37,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "tier",
+        ".type": "string|null",
+        ".description": "Tier."
+      }
+    ],
+    ".return": {
+      ".type": "number",
+      ".description": "Rank."
+    }
+  },
+  "verdict": {
+    ".name": "verdict",
+    ".type": "function",
+    ".description": "The article's three checks over offense and defense rows.",
+    ".descriptionSource": "reviewed",
+    ".line": 41,
+    ".access": "module",
+    ".calls": [
+      "rank"
+    ],
+    ".parameters": [
+      {
+        ".name": "offense",
+        ".type": "object[]",
+        ".description": "Attack, damage and spell DC rows."
+      },
+      {
+        ".name": "defense",
+        ".type": "object[]",
+        ".description": "AC and save rows."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "{ label, met }."
+    }
+  },
+  "summaryContext": {
+    ".name": "summaryContext",
+    ".type": "function",
+    ".description": "Template data: level, monster, rules, sections and wealth row.",
+    ".descriptionSource": "reviewed",
+    ".line": 65,
+    ".access": "module",
+    ".calls": [
+      "characterLevel",
+      "benchmarks",
+      "attackActions",
+      "armorClass",
+      "savingThrows",
+      "expectedDamage",
+      "spellbookDCs",
+      "rankedSkills",
+      "startingWealth",
+      "currentWealth",
+      "wealthThresholds",
+      "row",
+      "verdict",
+      "distributionRows",
+      "slotLabels"
+    ],
+    ".parameters": [
+      {
+        ".name": "tab",
+        ".type": "object",
+        ".description": "{ actor, sheet, editable }."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Context: level, monster, rules, sections, wealth, distribution, emptySlots."
+    }
+  },
+  "registerSummary": {
+    ".name": "registerSummary",
+    ".type": "function",
+    ".description": "Registers the Summary sub-tab when merritt-qol calls its actor tab hook; must run before registerActorOptions.",
+    ".descriptionSource": "reviewed",
+    ".line": 100,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "Hooks.once"
+    ],
+    ".effects": [
+      "Registers a one-time merritt-qol.registerActorTabs hook."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "distributionRows": {
+    ".name": "distributionRows",
+    ".type": "function",
+    ".description": "Distribution rows: group label, value and share of item value.",
+    ".descriptionSource": "reviewed",
+    ".line": 51,
+    ".access": "module",
+    ".calls": [
+      "wealthDistribution",
+      "wealthText"
+    ],
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Rows."
+    }
+  },
+  "slotLabels": {
+    ".name": "slotLabels",
+    ".type": "function",
+    ".description": "Localized labels of the empty slots.",
+    ".descriptionSource": "reviewed",
+    ".line": 61,
+    ".access": "module",
+    ".calls": [
+      "emptySlots"
+    ],
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "string[]",
+      ".description": "Labels."
+    }
+  }
+}

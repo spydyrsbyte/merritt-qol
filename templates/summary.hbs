@@ -1,0 +1,69 @@
+<div class="merritt-qol-summary">
+  <div class="merritt-qol-summary-head">
+    <span>{{localize "MERRITT_QOL.Summary.Level" level=level}}</span>
+    <span>{{localize "MERRITT_QOL.Summary.Monster" cr=monster.cr hp=monster.hp ac=monster.ac attack=monster.lowAttack dc=monster.primaryDC save=monster.poorSave}}</span>
+  </div>
+  <ul class="merritt-qol-summary-rules">
+    {{#each rules}}
+    <li class="{{#if met}}met{{else}}unmet{{/if}}"><i class="fa-solid {{#if met}}fa-check{{else}}fa-xmark{{/if}}"></i> {{label}}</li>
+    {{/each}}
+  </ul>
+  <ol class="item-groups-list">
+    {{#each sections}}
+    <ol class="item-list">
+      <li class="item-list-header">
+        <div class="item-name"><h3>{{localize label}}</h3></div>
+        <div class="item-detail merritt-qol-summary-value">{{localize "MERRITT_QOL.Summary.Value"}}</div>
+        <div class="item-detail merritt-qol-summary-mark tier-blue">{{localize "MERRITT_QOL.Summary.Tier.blue"}}</div>
+        <div class="item-detail merritt-qol-summary-mark tier-green">{{localize "MERRITT_QOL.Summary.Tier.green"}}</div>
+        <div class="item-detail merritt-qol-summary-mark tier-orange">{{localize "MERRITT_QOL.Summary.Tier.orange"}}</div>
+      </li>
+      {{#each rows}}
+      <li class="item flexrow">
+        <div class="item-name">{{label}}{{#if detail}} <span class="merritt-qol-summary-detail">{{detail}}</span>{{/if}}</div>
+        <div class="item-detail merritt-qol-summary-value tier-{{tier}}" data-tooltip="{{tierLabel}}">{{value}}</div>
+        {{#each thresholds}}
+        <div class="item-detail merritt-qol-summary-mark">{{value}}</div>
+        {{/each}}
+      </li>
+      {{/each}}
+    </ol>
+    {{/each}}
+    <ol class="item-list">
+      <li class="item-list-header">
+        <div class="item-name"><h3>{{localize "MERRITT_QOL.Summary.Section.Wealth"}}</h3></div>
+        <div class="item-detail merritt-qol-summary-value">{{localize "MERRITT_QOL.Summary.Value"}}</div>
+        <div class="item-detail merritt-qol-summary-wealth">{{localize "MERRITT_QOL.Summary.Target"}}</div>
+        <div class="item-detail merritt-qol-summary-mark">%</div>
+      </li>
+      <li class="item flexrow">
+        <div class="item-name">{{wealth.label}}</div>
+        <div class="item-detail merritt-qol-summary-value tier-{{wealth.tier}}" data-tooltip="{{wealth.tierLabel}}">{{wealth.value}}</div>
+        <div class="item-detail merritt-qol-summary-wealth">{{wealth.target}}</div>
+        <div class="item-detail merritt-qol-summary-mark tier-{{wealth.tier}}">{{wealth.share}}</div>
+      </li>
+    </ol>
+    <ol class="item-list">
+      <li class="item-list-header">
+        <div class="item-name"><h3>{{localize "MERRITT_QOL.Summary.Section.Distribution"}}</h3></div>
+        <div class="item-detail merritt-qol-summary-wealth">{{localize "MERRITT_QOL.Summary.Value"}}</div>
+        <div class="item-detail merritt-qol-summary-mark">%</div>
+      </li>
+      {{#each distribution}}
+      <li class="item flexrow">
+        <div class="item-name">{{label}}</div>
+        <div class="item-detail merritt-qol-summary-wealth">{{value}}</div>
+        <div class="item-detail merritt-qol-summary-mark">{{share}}</div>
+      </li>
+      {{/each}}
+    </ol>
+    <ol class="item-list">
+      <li class="item-list-header">
+        <div class="item-name"><h3>{{localize "MERRITT_QOL.Summary.Section.Slots"}} ({{emptySlots.length}})</h3></div>
+      </li>
+      <li class="item flexrow">
+        <div class="item-name merritt-qol-summary-slots">{{#if emptySlots.length}}{{#each emptySlots}}<span class="tier-red">{{this}}</span>{{/each}}{{else}}{{localize "MERRITT_QOL.Summary.NoEmptySlots"}}{{/if}}</div>
+      </li>
+    </ol>
+  </ol>
+</div>

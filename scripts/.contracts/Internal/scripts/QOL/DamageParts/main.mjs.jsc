@@ -1,0 +1,31 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL damage parts",
+  ".type": "module",
+  ".description": "Lets pf1 migrate damage parts that have no damage types.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/DamageParts/main.mjs",
+  ".sourceHash": "6bfa97a32bf25519c0932a68211a37393ce2b8c63172259995601b5d4c28a0b0",
+  ".imports": [],
+  ".relatedSources": [
+    "scripts/merritt-qol.js"
+  ],
+  "registerDamageParts": {
+    ".name": "registerDamageParts",
+    ".type": "function",
+    ".description": "Wraps pf1's DamagePartModel.migrateData so a part with neither types nor the older type field migrates.",
+    ".descriptionSource": "reviewed",
+    ".line": 1,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".effects": [
+      "Replaces pf1.models.action.DamagePartModel.migrateData. An empty types list is present during pf1's migration and removed afterwards."
+    ]
+  }
+}

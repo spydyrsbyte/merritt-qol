@@ -1,0 +1,171 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL archetype tabs",
+  ".type": "module",
+  ".description": "Registry of extra tabs on the archetype sheet and the hook other modules add them through.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Archetypes/registry.mjs",
+  ".sourceHash": "8347080e019b2f58486691d8f80ea52ef316954ba737debd82eecea972ef9667",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/Archetypes/sheet.mjs"
+  ],
+  "ARCHETYPE_TAB_HOOK": {
+    ".name": "ARCHETYPE_TAB_HOOK",
+    ".type": "constant",
+    ".description": "Name of the hook called once during init with { register }: merritt-qol.registerArchetypeTabs.",
+    ".descriptionSource": "reviewed",
+    ".line": 3,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string"
+  },
+  "ARCHETYPE_SHEET_TABS": {
+    ".name": "ARCHETYPE_SHEET_TABS",
+    ".type": "constant",
+    ".description": "IDs of the sheet's own tabs.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string[]"
+  },
+  "RESERVED_IDS": {
+    ".name": "RESERVED_IDS",
+    ".type": "constant",
+    ".description": "IDs an extra tab cannot use: the sheet's own tabs and its other parts.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module",
+    ".valueType": "Set<string>"
+  },
+  "TAB_ID": {
+    ".name": "TAB_ID",
+    ".type": "constant",
+    ".description": "Pattern a tab ID must match.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module",
+    ".valueType": "RegExp"
+  },
+  "tabs": {
+    ".name": "tabs",
+    ".type": "constant",
+    ".description": "Registered tabs by ID, in registration order.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module",
+    ".valueType": "Map<string, object>"
+  },
+  "registerArchetypeTab": {
+    ".name": "registerArchetypeTab",
+    ".type": "function",
+    ".description": "Registers a tab on the archetype sheet. Passed to hook listeners as register.",
+    ".descriptionSource": "reviewed",
+    ".line": 10,
+    ".access": "public",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "id",
+        ".type": "string",
+        ".description": "Tab ID: a lowercase letter, then letters, digits or hyphens."
+      },
+      {
+        ".name": "label",
+        ".type": "string",
+        ".description": "Label or lang key; the ID when left out."
+      },
+      {
+        ".name": "template",
+        ".type": "string",
+        ".description": "Handlebars template path."
+      },
+      {
+        ".name": "context",
+        ".type": "function|undefined",
+        ".description": "Called with {item, sheet, editable} on each render; returns the template data, or a promise of it."
+      },
+      {
+        ".name": "onRender",
+        ".type": "function|undefined",
+        ".description": "Called with the tab element and {item, sheet, editable} after each render."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".effects": [
+      "Adds the tab to the registry."
+    ],
+    ".errors": [
+      "Throws when the ID is invalid, reserved or taken, or when there is no template."
+    ]
+  },
+  "archetypeTabs": {
+    ".name": "archetypeTabs",
+    ".type": "function",
+    ".description": "Registered tabs in order.",
+    ".descriptionSource": "reviewed",
+    ".line": 17,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Tabs."
+    }
+  },
+  "archetypeTab": {
+    ".name": "archetypeTab",
+    ".type": "function",
+    ".description": "Finds a registered tab.",
+    ".descriptionSource": "reviewed",
+    ".line": 21,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "id",
+        ".type": "string",
+        ".description": "Tab ID."
+      }
+    ],
+    ".return": {
+      ".type": "object|null",
+      ".description": "Tab, or null."
+    }
+  },
+  "collectArchetypeTabs": {
+    ".name": "collectArchetypeTabs",
+    ".type": "function",
+    ".description": "Calls the hook so other modules register their tabs.",
+    ".descriptionSource": "reviewed",
+    ".line": 25,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".calls": [
+      "Hooks.callAll"
+    ],
+    ".effects": [
+      "Calls merritt-qol.registerArchetypeTabs."
+    ]
+  }
+}

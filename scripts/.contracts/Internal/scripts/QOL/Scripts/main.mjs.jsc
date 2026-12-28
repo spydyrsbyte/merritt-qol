@@ -1,0 +1,103 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL feature scripts",
+  ".type": "module",
+  ".description": "Feature script engine: registers the script call categories, listens to each roll category's pf1 hook and runs that category's scripts, and sets up Custom hooks and the editor fields. Feature behaviour lives in script calls on the items, not in this module.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Scripts/main.mjs",
+  ".sourceHash": "d2111d921995faed764ffd9cd05fa3b341f78dced8c8dc2cce1d9e586019be7f",
+  ".imports": [
+    {
+      ".from": "./categories.mjs",
+      ".names": [
+        {
+          "local": "ROLL_CATEGORIES",
+          "imported": "ROLL_CATEGORIES"
+        },
+        {
+          "local": "registerScriptCategories",
+          "imported": "registerScriptCategories"
+        }
+      ]
+    },
+    {
+      ".from": "./custom.mjs",
+      ".names": [
+        {
+          "local": "registerCustomHooks",
+          "imported": "registerCustomHooks"
+        }
+      ]
+    },
+    {
+      ".from": "./editor.mjs",
+      ".names": [
+        {
+          "local": "registerScriptEditor",
+          "imported": "registerScriptEditor"
+        }
+      ]
+    },
+    {
+      ".from": "./runner.mjs",
+      ".names": [
+        {
+          "local": "runScripts",
+          "imported": "runScripts"
+        }
+      ]
+    },
+    {
+      ".from": "./turns.mjs",
+      ".names": [
+        {
+          "local": "registerTurnScripts",
+          "imported": "registerTurnScripts"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [],
+  "registerRollHooks": {
+    ".name": "registerRollHooks",
+    ".type": "function",
+    ".description": "Adds a listener on each roll category's hook that reads the hook's arguments and runs the category's scripts; for cancelable categories, returns false when a script returned false.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module",
+    ".calls": [
+      "runScripts",
+      "Hooks.on"
+    ],
+    ".effects": [
+      "Registers six pf1 hook listeners."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "registerScripts": {
+    ".name": "registerScripts",
+    ".type": "function",
+    ".description": "Registers the categories, roll hooks, Custom hooks and editor fields. Also registers the turn and combat scripts.",
+    ".descriptionSource": "reviewed",
+    ".line": 17,
+    ".access": "internal",
+    ".exported": true,
+    ".calls": [
+      "registerScriptCategories",
+      "registerRollHooks",
+      "registerCustomHooks",
+      "registerScriptEditor",
+      "registerTurnScripts"
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

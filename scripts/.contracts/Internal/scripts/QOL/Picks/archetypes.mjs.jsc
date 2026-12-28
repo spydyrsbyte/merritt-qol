@@ -1,0 +1,153 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL replaced picks",
+  ".type": "module",
+  ".description": "Removal and restoration of the items that fill picks an archetype replaces.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Picks/archetypes.mjs",
+  ".sourceHash": "61ab8c44b65a587c0fed5e0ee7ff6eb22be4b3c78b2d3b30c6286c7170bd0a8a",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "PICK_FLAG",
+          "imported": "PICK_FLAG"
+        },
+        {
+          "local": "isReplacedPick",
+          "imported": "isReplacedPick"
+        },
+        {
+          "local": "pickedItem",
+          "imported": "pickedItem"
+        },
+        {
+          "local": "picksOf",
+          "imported": "picksOf"
+        },
+        {
+          "local": "rowById",
+          "imported": "rowById"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/Archetypes/apply.mjs",
+    "scripts/QOL/Picks/data.mjs"
+  ],
+  "storedPick": {
+    ".name": "storedPick",
+    ".type": "function",
+    ".description": "The pick flag in stored item data.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "data",
+        ".type": "object",
+        ".description": "Item data."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Parent id and row id."
+    }
+  },
+  "pickData": {
+    ".name": "pickData",
+    ".type": "function",
+    ".description": "Item data to keep, without links to children.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Picked item."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Item data."
+    }
+  },
+  "withNestedPicks": {
+    ".name": "withNestedPicks",
+    ".type": "function",
+    ".description": "An item followed by the items that fill its own picks, at every depth.",
+    ".descriptionSource": "reviewed",
+    ".line": 14,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "item",
+        ".type": "Item",
+        ".description": "Picked item."
+      }
+    ],
+    ".return": {
+      ".type": "Item[]",
+      ".description": "Parents before children."
+    }
+  },
+  "replacedPicks": {
+    ".name": "replacedPicks",
+    ".type": "function",
+    ".description": "Items on the actor that fill replaced picks of a class.",
+    ".descriptionSource": "reviewed",
+    ".line": 19,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "cls",
+        ".type": "Item",
+        ".description": "Class item."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Item ids and their data."
+    }
+  },
+  "restorePicks": {
+    ".name": "restorePicks",
+    ".type": "function",
+    ".description": "Creates stored items whose pick is open again, with their ids.",
+    ".descriptionSource": "reviewed",
+    ".line": 27,
+    ".access": "internal",
+    ".exported": true,
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Owner."
+      },
+      {
+        ".name": "stored",
+        ".type": "object[]",
+        ".description": "Stored item data."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<object[]>",
+      ".description": "Data that still belongs to a replaced pick."
+    }
+  }
+}

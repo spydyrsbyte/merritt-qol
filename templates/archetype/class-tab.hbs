@@ -1,0 +1,40 @@
+<section class="tab merritt-qol-class-archetypes" data-group="{{group}}" data-tab="{{tabId}}">
+  {{#if editable}}
+  <div class="merritt-qol-archetype-picker flexrow">
+    {{#if choices.length}}
+    <select data-archetype-choice>
+      <option value="">{{localize "MERRITT_QOL.Archetypes.Picker.Choose"}}</option>
+      {{#each choices}}<option value="{{uuid}}" {{#if disabled}}disabled{{/if}}>{{label}}</option>{{/each}}
+    </select>
+    <button type="button" data-archetype-add disabled>{{localize "MERRITT_QOL.Archetypes.Picker.Add"}}</button>
+    {{else}}
+    <p class="placeholder">{{localize "MERRITT_QOL.Archetypes.Picker.None"}}</p>
+    {{/if}}
+  </div>
+  {{/if}}
+  {{#each archetypes}}
+  <div class="merritt-qol-class-archetype">
+    <header class="flexrow">
+      <img src="{{img}}" width="24" height="24">
+      <a data-action="openDocument" data-uuid="{{uuid}}">{{name}}</a>
+      {{#if @root.editable}}<a class="controls" data-archetype-delete="{{id}}" data-tooltip="PF1.Delete.Item.Verb"><i class="fa-solid fa-trash" inert></i></a>{{/if}}
+    </header>
+    {{#if features.length}}
+    <table class="merritt-qol-archetype-features">
+      <thead>
+        <tr>
+          <th class="level">{{localize "MERRITT_QOL.Archetypes.Features.Level"}}</th>
+          <th>{{localize "MERRITT_QOL.Archetypes.Features.Lost"}}</th>
+          <th>{{localize "MERRITT_QOL.Archetypes.Features.Gained"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each features}}<tr><td class="level">{{level}}</td><td>{{lost}}</td><td>{{gained}}</td></tr>{{/each}}
+      </tbody>
+    </table>
+    {{/if}}
+  </div>
+  {{else}}
+  <p class="placeholder">{{localize "MERRITT_QOL.Archetypes.None"}}</p>
+  {{/each}}
+</section>
