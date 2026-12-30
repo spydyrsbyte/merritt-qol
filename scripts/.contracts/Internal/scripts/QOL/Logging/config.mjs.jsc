@@ -6,7 +6,7 @@
   ".descriptionSource": "reviewed",
   ".language": "JavaScript",
   ".source": "scripts/QOL/Logging/config.mjs",
-  ".sourceHash": "75cdc90873825247cf97f266a0d6fc5ca4ba99b6c45fc7a4d15e2cbfa58c19d4",
+  ".sourceHash": "5e925c7e8c7f4b3ad92f864ba601ec6b052d0072ca68c7c4302db44653199426",
   ".imports": [
     {
       ".from": "../settings.mjs",

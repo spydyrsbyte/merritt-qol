@@ -21,7 +21,7 @@ export class LoggingConfig extends HandlebarsApplicationMixin(ApplicationV2) {
     const context = await super._prepareContext(options);
     const groups = LOGGING_SETTINGS.map((key) => {
       const config = game.settings.settings.get(`${MODULE_ID}.${key}`);
-      return config.type.toFormGroup({ label: config.name, hint: config.hint, localize: true }, { value: setting(key), name: key }).outerHTML;
+      return config.type.toFormGroup({ label: config.name, hint: config.hint, localize: true }, { value: setting(key), name: key, localize: true }).outerHTML;
     });
     return Object.assign(context, {
       healthLog: groups,
