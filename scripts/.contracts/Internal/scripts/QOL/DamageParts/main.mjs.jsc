@@ -6,7 +6,7 @@
   ".descriptionSource": "reviewed",
   ".language": "JavaScript",
   ".source": "scripts/QOL/DamageParts/main.mjs",
-  ".sourceHash": "6bfa97a32bf25519c0932a68211a37393ce2b8c63172259995601b5d4c28a0b0",
+  ".sourceHash": "491626f78567c679aca7860b8d4cf6096c637b345cd05069045a1fa9e3126347",
   ".imports": [],
   ".relatedSources": [
     "scripts/merritt-qol.js"
@@ -25,7 +25,7 @@
       ".description": "No return value."
     },
     ".effects": [
-      "Replaces pf1.models.action.DamagePartModel.migrateData. An empty types list is present during pf1's migration and removed afterwards."
+      "Replaces pf1.models.action.DamagePartModel.migrateData. An empty types list is present during pf1's migration, and the original types value is restored afterwards."
     ]
   }
 }
