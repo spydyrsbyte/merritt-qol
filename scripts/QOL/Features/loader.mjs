@@ -4,7 +4,7 @@ import { DISABLED_FEATURES, enabledFeatures } from "./list.mjs";
 let loaded = [];
 
 function storedDisabled(settings) {
-  const stored = settings.storage.get("world").getSetting(`${MODULE_ID}.${DISABLED_FEATURES}`)?._source.value;
+  const stored = settings.find(({ key, user }) => key === `${MODULE_ID}.${DISABLED_FEATURES}` && !user)?.value;
   if (!stored) return [];
   try {
     const disabled = JSON.parse(stored);
@@ -26,11 +26,12 @@ async function loadFeature({ id, register }) {
 }
 
 export function loadFeaturesBeforeInit() {
-  const { prototype } = foundry.Game;
-  const { initialize } = prototype;
-  prototype.initialize = async function (...args) {
-    loaded = (await Promise.all(enabledFeatures(storedDisabled(this.settings)).map(loadFeature))).filter(Boolean);
-    return initialize.apply(this, args);
+  const { Game } = foundry;
+  const { getData } = Game;
+  Game.getData = async function (...args) {
+    const data = await getData.apply(this, args);
+    loaded = (await Promise.all(enabledFeatures(storedDisabled(data.settings ?? [])).map(loadFeature))).filter(Boolean);
+    return data;
   };
 }
 
