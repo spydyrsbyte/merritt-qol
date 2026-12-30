@@ -1,0 +1,250 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL features window",
+  ".type": "module",
+  ".description": "World setting and GM window that turn features on or off.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Features/config.mjs",
+  ".sourceHash": "64a43486cfd9e00fa366ea905a60df233665104f2d7e5c97dbcaf6efa7796b27",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./list.mjs",
+      ".names": [
+        {
+          "local": "DISABLED_FEATURES",
+          "imported": "DISABLED_FEATURES"
+        },
+        {
+          "local": "FEATURES",
+          "imported": "FEATURES"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "templates/features-config.hbs",
+    "lang/en.json"
+  ],
+  "LANG": {
+    ".name": "LANG",
+    ".type": "constant",
+    ".description": "Language key prefix.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module"
+  },
+  "MENU": {
+    ".name": "MENU",
+    ".type": "constant",
+    ".description": "Settings menu key.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module"
+  },
+  "featureName": {
+    ".name": "featureName",
+    ".type": "function",
+    ".description": "A feature's display name.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "internal",
+    ".parameters": [
+      {
+        ".name": "id",
+        ".type": "string",
+        ".description": "Feature ID."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Name."
+    },
+    ".exported": true
+  },
+  "orderedFeatures": {
+    ".name": "orderedFeatures",
+    ".type": "function",
+    ".description": "Features in window order, each followed by those that need it.",
+    ".descriptionSource": "reviewed",
+    ".line": 12,
+    ".access": "module",
+    ".parameters": [],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Feature entries."
+    }
+  },
+  "FeaturesConfig": {
+    ".name": "FeaturesConfig",
+    ".type": "class",
+    ".description": "Window with a checkbox for each feature.",
+    ".descriptionSource": "reviewed",
+    ".line": 17,
+    ".access": "internal",
+    ".exported": true,
+    ".extends": "HandlebarsApplicationMixin(ApplicationV2)",
+    "DEFAULT_OPTIONS": {
+      ".name": "DEFAULT_OPTIONS",
+      ".type": "property",
+      ".description": "Form window options.",
+      ".descriptionSource": "reviewed",
+      ".line": 18,
+      ".access": "public",
+      ".static": true
+    },
+    "PARTS": {
+      ".name": "PARTS",
+      ".type": "property",
+      ".description": "The features template and the generic form footer.",
+      ".descriptionSource": "reviewed",
+      ".line": 27,
+      ".access": "public",
+      ".static": true
+    },
+    "_prepareContext": {
+      ".name": "_prepareContext",
+      ".type": "function",
+      ".description": "Adds the feature rows and the Save button.",
+      ".descriptionSource": "reviewed",
+      ".line": 32,
+      ".access": "protected",
+      ".parameters": [
+        {
+          ".name": "options",
+          ".type": "object",
+          ".description": "Render options."
+        }
+      ],
+      ".return": {
+        ".type": "Promise<object>",
+        ".description": "Render context."
+      },
+      ".async": true
+    },
+    "#input": {
+      ".name": "#input",
+      ".type": "function",
+      ".description": "A feature's checkbox.",
+      ".descriptionSource": "reviewed",
+      ".line": 47,
+      ".access": "private",
+      ".parameters": [
+        {
+          ".name": "id",
+          ".type": "string",
+          ".description": "Feature ID."
+        }
+      ],
+      ".return": {
+        ".type": "HTMLInputElement",
+        ".description": "Checkbox."
+      }
+    },
+    "#lockDependents": {
+      ".name": "#lockDependents",
+      ".type": "function",
+      ".description": "Disables the checkbox of each feature whose needed feature is unchecked.",
+      ".descriptionSource": "reviewed",
+      ".line": 51,
+      ".access": "private",
+      ".parameters": [],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "_onRender": {
+      ".name": "_onRender",
+      ".type": "function",
+      ".description": "Locks dependents.",
+      ".descriptionSource": "reviewed",
+      ".line": 55,
+      ".access": "protected",
+      ".parameters": [
+        {
+          ".name": "context",
+          ".type": "object",
+          ".description": "Render context."
+        },
+        {
+          ".name": "options",
+          ".type": "object",
+          ".description": "Render options."
+        }
+      ],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "_onChangeForm": {
+      ".name": "_onChangeForm",
+      ".type": "function",
+      ".description": "Locks dependents after a change.",
+      ".descriptionSource": "reviewed",
+      ".line": 60,
+      ".access": "protected",
+      ".parameters": [
+        {
+          ".name": "formConfig",
+          ".type": "object",
+          ".description": "Form options."
+        },
+        {
+          ".name": "event",
+          ".type": "Event",
+          ".description": "Change event."
+        }
+      ],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "onSubmit": {
+      ".name": "onSubmit",
+      ".type": "function",
+      ".description": "Saves the turned-off features when they changed and asks to reload the world.",
+      ".descriptionSource": "reviewed",
+      ".line": 65,
+      ".access": "public",
+      ".parameters": [],
+      ".return": {
+        ".type": "Promise<void>",
+        ".description": "Resolves when saved."
+      },
+      ".static": true,
+      ".async": true,
+      ".effects": [
+        "Writes a world setting."
+      ]
+    }
+  },
+  "registerFeaturesMenu": {
+    ".name": "registerFeaturesMenu",
+    ".type": "function",
+    ".description": "Registers the setting and its GM menu. Must run during init.",
+    ".descriptionSource": "reviewed",
+    ".line": 74,
+    ".access": "internal",
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".exported": true,
+    ".effects": [
+      "Registers a setting and a menu."
+    ]
+  }
+}

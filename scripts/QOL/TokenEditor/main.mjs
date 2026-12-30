@@ -1,10 +1,14 @@
 import { MODULE_ID } from "../settings.mjs";
 import { ACTOR_TAB_HOOK } from "../ActorOptions/registry.mjs";
+import { PROTOTYPE, registerLinkedTokens } from "./linked.mjs";
+import { registerLookScale } from "./looks.mjs";
+import { activateLooks, looksContext } from "./looks-form.mjs";
+import { registerSwitching } from "./switching.mjs";
 
 const TAB_ID = "token-editor";
 const TEMPLATE = `modules/${MODULE_ID}/templates/token-editor.hbs`;
+const LOOKS_TEMPLATE = `modules/${MODULE_ID}/templates/token-looks.hbs`;
 const LANG = "MERRITT_QOL.TokenEditor";
-const PROTOTYPE = "prototypeToken";
 
 const GROUPS = Object.freeze([
   { label: "TOKEN.TABS.identity", paths: ["name", "displayName", "disposition", "actorLink"] },
@@ -42,10 +46,11 @@ function fieldEntry(actor, path, choices) {
   };
 }
 
-function editorContext({ actor, editable }) {
+async function editorContext({ actor, editable }) {
   const choices = fieldChoices(actor);
   return {
     editable,
+    looksHtml: await foundry.applications.handlebars.renderTemplate(LOOKS_TEMPLATE, { looks: looksContext(actor) }),
     scale: Math.abs(actor.prototypeToken._source.texture?.scaleX ?? 1),
     rotation: actor.prototypeToken._source.rotation ?? 0,
     rotationLabel: actor.prototypeToken.schema.getField("rotation").label,
@@ -81,7 +86,8 @@ function openFullConfig(actor) {
   new SheetClass({ prototype: actor.prototypeToken }).render({ force: true });
 }
 
-function activateEditor(element, { actor, editable }) {
+function activateEditor(element, { actor, sheet, editable }) {
+  activateLooks(element, { actor, sheet, editable });
   for (const named of element.querySelectorAll("[name]")) {
     named.dataset.path = prototypePath(named.getAttribute("name"));
     named.removeAttribute("name");
@@ -110,6 +116,9 @@ function activateEditor(element, { actor, editable }) {
 }
 
 export function registerTokenEditor() {
+  registerLinkedTokens();
+  registerLookScale();
+  registerSwitching();
   Hooks.once(ACTOR_TAB_HOOK, ({ register }) => register({
     id: TAB_ID,
     label: `${LANG}.Label`,

@@ -6,7 +6,7 @@
   ".descriptionSource": "reviewed",
   ".language": "JavaScript",
   ".source": "scripts/QOL/HealthLog/main.mjs",
-  ".sourceHash": "407ec7797f9804b0b146819074685bbc564d265e050b6edf45be82a9fa4ad489",
+  ".sourceHash": "2e1505b7b6a082b4fefe388e271b7c0e3bd1302e675ad2c2f13caaf36e1f7af7",
   ".imports": [
     {
       ".from": "../settings.mjs",
@@ -56,8 +56,21 @@
           "imported": "MODULE_ID"
         },
         {
+          "local": "registerSettings",
+          "imported": "registerSettings"
+        },
+        {
           "local": "setting",
           "imported": "setting"
+        }
+      ]
+    },
+    {
+      ".from": "../Logging/config.mjs",
+      ".names": [
+        {
+          "local": "registerLoggingMenu",
+          "imported": "registerLoggingMenu"
         }
       ]
     }
@@ -71,7 +84,7 @@
     ".description": "Update options key holding each actor's health before the update, by actor UUID.",
     ".valueType": "string",
     ".initialExpression": "\"merrittQolHealthBefore\"",
-    ".line": 6,
+    ".line": 7,
     ".access": "module"
   },
   "HARM_FLAG": {
@@ -80,7 +93,7 @@
     ".description": "Chat message flag holding the harm by pool.",
     ".valueType": "string",
     ".initialExpression": "\"healthLog\"",
-    ".line": 7,
+    ".line": 8,
     ".access": "module"
   },
   "MESSAGE_CLASS": {
@@ -89,7 +102,7 @@
     ".description": "Class added to a rendered health log message.",
     ".valueType": "string",
     ".initialExpression": "\"merritt-qol-health-log-message\"",
-    ".line": 8,
+    ".line": 9,
     ".access": "module"
   },
   "POOLS": {
@@ -98,7 +111,7 @@
     ".description": "Health pools compared: hp, temp and nonlethal.",
     ".valueType": "string[]",
     ".initialExpression": "[\"hp\", \"temp\", \"nonlethal\"]",
-    ".line": 9,
+    ".line": 10,
     ".access": "module"
   },
   "HIT_POINT_POOLS": {
@@ -107,7 +120,7 @@
     ".description": "Pools counted as Hit Points in the message text, in breakdown order.",
     ".valueType": "string[]",
     ".initialExpression": "[\"temp\", \"hp\"]",
-    ".line": 10,
+    ".line": 11,
     ".access": "module"
   },
   "HARM_SIGN": {
@@ -115,7 +128,7 @@
     ".type": "constant",
     ".description": "Sign that turns a pool's change into harm: losing hp or temp is harm, gaining nonlethal is harm.",
     ".valueType": "object",
-    ".line": 11,
+    ".line": 12,
     ".access": "module"
   },
   "ACTOR_TYPES": {
@@ -123,15 +136,15 @@
     ".type": "constant",
     ".description": "Actor type for each actors setting other than all.",
     ".valueType": "object",
-    ".line": 12,
+    ".line": 13,
     ".access": "module"
   },
   "registerHealthLog": {
     ".name": "registerHealthLog",
     ".type": "function",
-    ".description": "Registers the hooks that record health before actor and actor delta updates, post the health log after actor updates and style health log messages when rendered.",
+    ".description": "Registers the health log settings and their menu, and the hooks that record health before actor and actor delta updates, post the health log after actor updates and style health log messages when rendered.",
     ".descriptionSource": "reviewed",
-    ".line": 14,
+    ".line": 15,
     ".access": "internal",
     ".parameters": [],
     ".return": {
@@ -139,6 +152,8 @@
       ".description": "No return value."
     },
     ".calls": [
+      "registerSettings",
+      "registerLoggingMenu",
       "Hooks.on"
     ],
     ".effects": [
@@ -150,7 +165,7 @@
     ".type": "function",
     ".description": "Reads an actor's hit points, temporary hit points and nonlethal damage.",
     ".descriptionSource": "reviewed",
-    ".line": 21,
+    ".line": 24,
     ".access": "module",
     ".parameters": [
       {
@@ -169,7 +184,7 @@
     ".type": "function",
     ".description": "Whether the actors setting includes the actor.",
     ".descriptionSource": "reviewed",
-    ".line": 27,
+    ".line": 30,
     ".access": "module",
     ".parameters": [
       {
@@ -191,7 +206,7 @@
     ".type": "function",
     ".description": "Stores the actor's health in the update options when health logging is on and the actor is logged.",
     ".descriptionSource": "reviewed",
-    ".line": 32,
+    ".line": 35,
     ".access": "module",
     ".parameters": [
       {
@@ -223,7 +238,7 @@
     ".type": "function",
     ".description": "On the client that made the update, compares health before and after and posts a health log when any pool changed.",
     ".descriptionSource": "reviewed",
-    ".line": 40,
+    ".line": 43,
     ".access": "module",
     ".parameters": [
       {
@@ -261,7 +276,7 @@
     ".type": "function",
     ".description": "Sums the harm over all pools.",
     ".descriptionSource": "reviewed",
-    ".line": 50,
+    ".line": 53,
     ".access": "module",
     ".parameters": [
       {
@@ -280,7 +295,7 @@
     ".type": "function",
     ".description": "Lists the changed Hit Point pools with their amounts; amounts are unsigned when all go the same way, otherwise signed with minus for loss.",
     ".descriptionSource": "reviewed",
-    ".line": 54,
+    ".line": 57,
     ".access": "module",
     ".parameters": [
       {
@@ -302,7 +317,7 @@
     ".type": "function",
     ".description": "Builds the loses or gains Hit Points clause from hp and temp, with the pool breakdown when detailed.",
     ".descriptionSource": "reviewed",
-    ".line": 63,
+    ".line": 66,
     ".access": "module",
     ".parameters": [
       {
@@ -330,7 +345,7 @@
     ".type": "function",
     ".description": "Builds the takes or heals nonlethal damage clause.",
     ".descriptionSource": "reviewed",
-    ".line": 72,
+    ".line": 75,
     ".access": "module",
     ".parameters": [
       {
@@ -352,7 +367,7 @@
     ".type": "function",
     ".description": "Builds the message HTML: the token or actor name followed by the clauses joined with and. When no clause applies, uses the Hit Points clause with its breakdown.",
     ".descriptionSource": "reviewed",
-    ".line": 78,
+    ".line": 81,
     ".access": "module",
     ".parameters": [
       {
@@ -378,12 +393,34 @@
       "game.i18n.localize"
     ]
   },
+  "knownToPlayers": {
+    ".name": "knownToPlayers",
+    ".type": "function",
+    ".description": "Whether any user who is not a GM has Limited or better permission on the actor.",
+    ".descriptionSource": "reviewed",
+    ".line": 90,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "True when a player has permission."
+    },
+    ".calls": [
+      "Actor#testUserPermission"
+    ]
+  },
   "recipients": {
     ".name": "recipients",
     ".type": "function",
-    ".description": "Whisper recipients for the audience setting: none for everyone, GMs and owners for owners, GMs for GM only.",
+    ".description": "Whisper recipients for the audience setting: none for everyone, none for hiddenNpcs when a player has Limited or better permission, GMs and owners for owners, otherwise GMs.",
     ".descriptionSource": "reviewed",
-    ".line": 87,
+    ".line": 94,
     ".access": "module",
     ".parameters": [
       {
@@ -398,6 +435,7 @@
     },
     ".calls": [
       "setting",
+      "knownToPlayers",
       "Actor#testUserPermission"
     ]
   },
@@ -406,7 +444,7 @@
     ".type": "function",
     ".description": "Creates the health log chat message, flagged with the harm by pool.",
     ".descriptionSource": "reviewed",
-    ".line": 95,
+    ".line": 102,
     ".access": "module",
     ".parameters": [
       {
@@ -439,7 +477,7 @@
     ".type": "function",
     ".description": "For a flagged health log message, adds the banner class and sets the background, text colour, font, size, weight and style from the current settings; positive total harm uses the damage colour, otherwise the healing colour.",
     ".descriptionSource": "reviewed",
-    ".line": 104,
+    ".line": 111,
     ".access": "module",
     ".parameters": [
       {

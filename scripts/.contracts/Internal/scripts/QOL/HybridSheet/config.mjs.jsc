@@ -1,0 +1,112 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL hybrid sheet settings",
+  ".type": "module",
+  ".description": "Hybrid Sheets settings window, open to every user.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/HybridSheet/config.mjs",
+  ".sourceHash": "55c0037ddadd2d7d22a3faf5be07576ec10d15864c7cca50a27e98d405e184ad",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "templates/hybrid-sheet-config.hbs"
+  ],
+  "HYBRID_SETTING": {
+    ".name": "HYBRID_SETTING",
+    ".type": "constant",
+    ".description": "Key of the user setting: off, always or selectable.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "internal",
+    ".exported": true
+  },
+  "HybridSheetConfig": {
+    ".name": "HybridSheetConfig",
+    ".type": "class",
+    ".description": "Window with the Hybrid choice.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "internal",
+    ".exported": true,
+    ".extends": "HandlebarsApplicationMixin(ApplicationV2)",
+    "DEFAULT_OPTIONS": {
+      ".name": "DEFAULT_OPTIONS",
+      ".type": "property",
+      ".description": "Form window options.",
+      ".descriptionSource": "reviewed",
+      ".line": 8,
+      ".access": "public",
+      ".static": true
+    },
+    "PARTS": {
+      ".name": "PARTS",
+      ".type": "property",
+      ".description": "The template and the generic form footer.",
+      ".descriptionSource": "reviewed",
+      ".line": 17,
+      ".access": "public",
+      ".static": true
+    },
+    "_prepareContext": {
+      ".name": "_prepareContext",
+      ".type": "function",
+      ".description": "Adds the choice and the Save button.",
+      ".descriptionSource": "reviewed",
+      ".line": 22,
+      ".access": "protected",
+      ".parameters": [
+        {
+          ".name": "options",
+          ".type": "object",
+          ".description": "Render options."
+        }
+      ],
+      ".return": {
+        ".type": "Promise<object>",
+        ".description": "Render context."
+      },
+      ".async": true
+    },
+    "onSubmit": {
+      ".name": "onSubmit",
+      ".type": "function",
+      ".description": "Saves the choice.",
+      ".descriptionSource": "reviewed",
+      ".line": 31,
+      ".access": "public",
+      ".parameters": [
+        {
+          ".name": "event",
+          ".type": "SubmitEvent",
+          ".description": "Submit event."
+        },
+        {
+          ".name": "form",
+          ".type": "HTMLFormElement",
+          ".description": "Form."
+        },
+        {
+          ".name": "formData",
+          ".type": "FormDataExtended",
+          ".description": "Form data."
+        }
+      ],
+      ".return": {
+        ".type": "Promise<void>",
+        ".description": "Resolves when saved."
+      },
+      ".static": true,
+      ".async": true
+    }
+  }
+}

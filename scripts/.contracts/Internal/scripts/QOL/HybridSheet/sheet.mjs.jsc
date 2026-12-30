@@ -1,0 +1,411 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL hybrid sheet mode",
+  ".type": "module",
+  ".description": "Makes pf1 actor sheets Play and Edit at once. pf1's templates test play and edit separately, so both are truthy in Hybrid. Loading the module patches the sheet class and adds the hooks.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/HybridSheet/sheet.mjs",
+  ".sourceHash": "1a959332001971c3d9bd6e3aae4d68af4f4ec70f08cfbf8942efec8d6e6734a5",
+  ".imports": [],
+  ".relatedSources": [
+    "scripts/QOL/HybridSheet/main.mjs",
+    "styles/merritt-qol.css"
+  ],
+  "LANG": {
+    ".name": "LANG",
+    ".type": "constant",
+    ".description": "Language key prefix.",
+    ".descriptionSource": "reviewed",
+    ".line": 1,
+    ".access": "module"
+  },
+  "HYBRID": {
+    ".name": "HYBRID",
+    ".type": "constant",
+    ".description": "Value of isPlay in Hybrid. It is a string because pf1's vehicle, trap and haunt templates pass play as a field's disabled option, which Foundry applies when it is exactly true.",
+    ".descriptionSource": "reviewed",
+    ".line": 2,
+    ".access": "module"
+  },
+  "SHEET_CLASS": {
+    ".name": "SHEET_CLASS",
+    ".type": "constant",
+    ".description": "Class of a sheet in Hybrid.",
+    ".descriptionSource": "reviewed",
+    ".line": 3,
+    ".access": "module"
+  },
+  "ALWAYS_CLASS": {
+    ".name": "ALWAYS_CLASS",
+    ".type": "constant",
+    ".description": "Class that hides the mode button when the choice is always.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "module"
+  },
+  "LABEL_CLASS": {
+    ".name": "LABEL_CLASS",
+    ".type": "constant",
+    ".description": "Class of the Hybrid label in the mode button.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module"
+  },
+  "USE_ACTIONS": {
+    ".name": "USE_ACTIONS",
+    ".type": "constant",
+    ".description": "Sheet actions whose pf1 handlers do nothing while isEdit is true.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module"
+  },
+  "USE_CONTROLS": {
+    ".name": "USE_CONTROLS",
+    ".type": "constant",
+    ".description": "Selector of controls pf1 draws disabled in Edit.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module"
+  },
+  "ROLL_GROUP": {
+    ".name": "ROLL_GROUP",
+    ".type": "constant",
+    ".description": "Selector of the block that holds a number and its roll.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module"
+  },
+  "EDIT_ONLY": {
+    ".name": "EDIT_ONLY",
+    ".type": "constant",
+    ".description": "Paths of the numbers pf1 makes editable in Edit and not in Play.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "module"
+  },
+  "chosen": {
+    ".name": "chosen",
+    ".type": "constant",
+    ".description": "Sheets switched to Hybrid with the mode button.",
+    ".descriptionSource": "reviewed",
+    ".line": 12,
+    ".access": "module"
+  },
+  "prepared": {
+    ".name": "prepared",
+    ".type": "constant",
+    ".description": "Sheets whose actions were wrapped.",
+    ".descriptionSource": "reviewed",
+    ".line": 13,
+    ".access": "module"
+  },
+  "listening": {
+    ".name": "listening",
+    ".type": "constant",
+    ".description": "Elements with number listeners.",
+    ".descriptionSource": "reviewed",
+    ".line": 14,
+    ".access": "module"
+  },
+  "choice": {
+    ".name": "choice",
+    ".type": "variable",
+    ".description": "Current choice.",
+    ".descriptionSource": "reviewed",
+    ".line": 16,
+    ".access": "module"
+  },
+  "using": {
+    ".name": "using",
+    ".type": "variable",
+    ".description": "True while a use handler runs, so that isEdit reads false.",
+    ".descriptionSource": "reviewed",
+    ".line": 17,
+    ".access": "module"
+  },
+  "isHybrid": {
+    ".name": "isHybrid",
+    ".type": "function",
+    ".description": "Whether the sheet is in Hybrid.",
+    ".descriptionSource": "reviewed",
+    ".line": 19,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "sheet",
+        ".type": "ActorSheetPF",
+        ".description": "Actor sheet."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "True when in Hybrid."
+    }
+  },
+  "allowUse": {
+    ".name": "allowUse",
+    ".type": "function",
+    ".description": "Wraps a use handler so that it does not see Edit.",
+    ".descriptionSource": "reviewed",
+    ".line": 24,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "handler",
+        ".type": "Function",
+        ".description": "Action handler."
+      }
+    ],
+    ".return": {
+      ".type": "Function",
+      ".description": "Wrapped handler."
+    }
+  },
+  "nextMode": {
+    ".name": "nextMode",
+    ".type": "function",
+    ".description": "Wraps the mode switch: Play, Edit, Hybrid, then Play again when the choice is selectable.",
+    ".descriptionSource": "reviewed",
+    ".line": 35,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "toggle",
+        ".type": "Function",
+        ".description": "pf1's handler."
+      }
+    ],
+    ".return": {
+      ".type": "Function",
+      ".description": "Wrapped handler."
+    }
+  },
+  "patchModes": {
+    ".name": "patchModes",
+    ".type": "function",
+    ".description": "Replaces the isEdit and isPlay getters and the handler that quick actions call.",
+    ".descriptionSource": "reviewed",
+    ".line": 50,
+    ".access": "module",
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".effects": [
+      "Changes ActorSheetPF."
+    ]
+  },
+  "prepareActions": {
+    ".name": "prepareActions",
+    ".type": "function",
+    ".description": "Wraps a sheet's use and mode actions once.",
+    ".descriptionSource": "reviewed",
+    ".line": 61,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "sheet",
+        ".type": "ActorSheetPF",
+        ".description": "Actor sheet."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "rollBeside": {
+    ".name": "rollBeside",
+    ".type": "function",
+    ".description": "Clicks the roll in the same block as a number, keeping the modifier keys.",
+    ".descriptionSource": "reviewed",
+    ".line": 69,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "number",
+        ".type": "HTMLElement",
+        ".description": "Number."
+      },
+      {
+        ".name": "event",
+        ".type": "PointerEvent",
+        ".description": "Original click."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "onNumberClick": {
+    ".name": "onNumberClick",
+    ".type": "function",
+    ".description": "In Hybrid, a click on an edit-only number rolls and a right-click edits it.",
+    ".descriptionSource": "reviewed",
+    ".line": 74,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "sheet",
+        ".type": "ActorSheetPF",
+        ".description": "Actor sheet."
+      },
+      {
+        ".name": "event",
+        ".type": "PointerEvent",
+        ".description": "Click or contextmenu event."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "listenToNumbers": {
+    ".name": "listenToNumbers",
+    ".type": "function",
+    ".description": "Adds the number listeners to an element once.",
+    ".descriptionSource": "reviewed",
+    ".line": 83,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "sheet",
+        ".type": "ActorSheetPF",
+        ".description": "Actor sheet."
+      },
+      {
+        ".name": "element",
+        ".type": "HTMLElement",
+        ".description": "Sheet element."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "modeLabel": {
+    ".name": "modeLabel",
+    ".type": "function",
+    ".description": "Finds or adds the Hybrid label in the mode button.",
+    ".descriptionSource": "reviewed",
+    ".line": 89,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "button",
+        ".type": "HTMLElement",
+        ".description": "Mode button."
+      }
+    ],
+    ".return": {
+      ".type": "HTMLElement",
+      ".description": "Label."
+    }
+  },
+  "showMode": {
+    ".name": "showMode",
+    ".type": "function",
+    ".description": "Updates the mode button for the choice.",
+    ".descriptionSource": "reviewed",
+    ".line": 102,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "element",
+        ".type": "HTMLElement",
+        ".description": "Sheet element."
+      },
+      {
+        ".name": "hybrid",
+        ".type": "boolean",
+        ".description": "Whether the sheet is in Hybrid."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "unlockControls": {
+    ".name": "unlockControls",
+    ".type": "function",
+    ".description": "Enables the use controls and trap fields that the templates disable when both modes are on, and lets item controls take their Edit width.",
+    ".descriptionSource": "reviewed",
+    ".line": 111,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "element",
+        ".type": "HTMLElement",
+        ".description": "Sheet element."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "onRenderSheet": {
+    ".name": "onRenderSheet",
+    ".type": "function",
+    ".description": "Applies the mode to a rendered sheet.",
+    ".descriptionSource": "reviewed",
+    ".line": 123,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "sheet",
+        ".type": "ActorSheetPF",
+        ".description": "Actor sheet."
+      },
+      {
+        ".name": "element",
+        ".type": "HTMLElement",
+        ".description": "Sheet element."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "useChoice": {
+    ".name": "useChoice",
+    ".type": "function",
+    ".description": "Sets the choice.",
+    ".descriptionSource": "reviewed",
+    ".line": 133,
+    ".access": "internal",
+    ".parameters": [
+      {
+        ".name": "value",
+        ".type": "string",
+        ".description": "off, always or selectable."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".exported": true
+  },
+  "renderOpenSheets": {
+    ".name": "renderOpenSheets",
+    ".type": "function",
+    ".description": "Renders open actor sheets again.",
+    ".descriptionSource": "reviewed",
+    ".line": 137,
+    ".access": "internal",
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".exported": true
+  }
+}

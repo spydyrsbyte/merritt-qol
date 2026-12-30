@@ -1,0 +1,40 @@
+<fieldset class="merritt-qol-looks" data-looks>
+  <legend>{{localize "MERRITT_QOL.TokenEditor.Looks.Label"}}</legend>
+  {{#if looks.rows.length}}
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th></th>
+        <th>{{localize "MERRITT_QOL.TokenEditor.Looks.Name"}}</th>
+        <th data-tooltip="MERRITT_QOL.TokenEditor.Looks.RenameHint">{{localize "MERRITT_QOL.TokenEditor.Looks.Rename"}}</th>
+        <th>{{localize "MERRITT_QOL.TokenEditor.Looks.Image"}}</th>
+        <th>{{localize "MERRITT_QOL.TokenEditor.Looks.Width"}}</th>
+        <th>{{localize "MERRITT_QOL.TokenEditor.Looks.Height"}}</th>
+        <th>{{localize "MEASUREMENT.Scale"}}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each looks.rows}}
+      <tr data-look="{{id}}" class="{{#if active}}active{{/if}}">
+        <td><i class="fa-solid fa-grip-vertical merritt-qol-drag-handle" data-look-handle draggable="true"></i></td>
+        <td>
+          <a data-look-action="switch" data-tooltip="MERRITT_QOL.TokenEditor.Looks.Switch">
+            {{#if video}}<video class="merritt-qol-look" src="{{src}}" muted loop autoplay></video>{{else}}<img class="merritt-qol-look" src="{{src}}" alt="{{name}}">{{/if}}
+          </a>
+        </td>
+        <td><input type="text" data-look-field="name" value="{{name}}"></td>
+        <td class="rename"><input type="checkbox" data-look-field="rename" {{checked rename}}></td>
+        <td><file-picker type="imagevideo" data-look-field="src" value="{{src}}"></file-picker></td>
+        <td class="number" {{#if @root.looks.autoSize}}data-tooltip="MERRITT_QOL.TokenEditor.Looks.AutoSize"{{/if}}><input type="number" data-look-field="width" min="0.25" step="0.25" value="{{width}}" {{disabled @root.looks.autoSize}}></td>
+        <td class="number" {{#if @root.looks.autoSize}}data-tooltip="MERRITT_QOL.TokenEditor.Looks.AutoSize"{{/if}}><input type="number" data-look-field="height" min="0.25" step="0.25" value="{{height}}" {{disabled @root.looks.autoSize}}></td>
+        <td class="number"><input type="number" data-look-field="scale" min="0.05" step="0.05" value="{{scale}}"></td>
+        <td><a data-look-action="delete" data-tooltip="PF1.Delete.Item.Verb"><i class="fa-solid fa-trash" inert></i></a></td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{/if}}
+  <button type="button" data-look-action="add" data-tooltip="MERRITT_QOL.TokenEditor.Looks.AddHint"><i class="fa-solid fa-plus" inert></i> {{localize "MERRITT_QOL.TokenEditor.Looks.Add"}}</button>
+</fieldset>

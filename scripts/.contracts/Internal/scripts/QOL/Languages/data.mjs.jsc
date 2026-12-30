@@ -1,0 +1,281 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL language data",
+  ".type": "module",
+  ".description": "The setting stores the default list (base: {name, languages}, or null for pf1's) and the differences from it: renamed ({key: name}), added ({key, name}) and removed ({key, name, outcome, replacement}).",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Languages/data.mjs",
+  ".sourceHash": "a926c325ac4718dfc33a61c1ebfae64352bc3e702feab65c0876e0f183efaf4e",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    }
+  ],
+  "LANGUAGES_SETTING": {
+    ".name": "LANGUAGES_SETTING",
+    ".type": "constant",
+    ".description": "World setting key.",
+    ".descriptionSource": "reviewed",
+    ".line": 3,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string",
+    ".initialExpression": "\"languages\""
+  },
+  "LANGUAGES_MENU": {
+    ".name": "LANGUAGES_MENU",
+    ".type": "constant",
+    ".description": "Settings menu key.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string",
+    ".initialExpression": "\"languagesMenu\""
+  },
+  "OUTCOMES": {
+    ".name": "OUTCOMES",
+    ".type": "constant",
+    ".description": "What a removed language becomes where it is known: keep (its name as custom text), forget (dropped) or replace (another language).",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "object"
+  },
+  "pf1Languages": {
+    ".name": "pf1Languages",
+    ".type": "constant",
+    ".description": "pf1.config.languages as it was before applyLanguages, keyed by language with unlocalized labels.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module",
+    ".valueType": "object",
+    ".initialExpression": "{}"
+  },
+  "storedLanguages": {
+    ".name": "storedLanguages",
+    ".type": "function",
+    ".description": "Reads the setting, with empty parts for anything missing.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "object",
+      ".description": "{base, renamed, added, removed}."
+    }
+  },
+  "applyLanguages": {
+    ".name": "applyLanguages",
+    ".type": "function",
+    ".description": "Replaces pf1.config.languages with the default list, renamed labels and added languages included and removed ones left out, and keeps pf1's list in pf1Languages.",
+    ".descriptionSource": "reviewed",
+    ".line": 22,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "stored",
+        ".type": "object",
+        ".description": "{base, renamed, added, removed}."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".effects": [
+      "Replaces pf1.config.languages."
+    ]
+  },
+  "defaultLanguages": {
+    ".name": "defaultLanguages",
+    ".type": "function",
+    ".description": "Lists the default languages and any that other code put in pf1.config.languages after applyLanguages, with localized names.",
+    ".descriptionSource": "reviewed",
+    ".line": 39,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "stored",
+        ".type": "object",
+        ".description": "{base, renamed, added, removed}."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "{key, name} entries."
+    }
+  },
+  "languageKey": {
+    ".name": "languageKey",
+    ".type": "function",
+    ".description": "Makes a key from a name: lower-case letters and digits, or \"language\" when none are left, with a number added until it is unused.",
+    ".descriptionSource": "reviewed",
+    ".line": 57,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "name",
+        ".type": "string",
+        ".description": "Language name."
+      },
+      {
+        ".name": "taken",
+        ".type": "Set<string>",
+        ".description": "Keys in use."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Unused key."
+    }
+  },
+  "languageProblems": {
+    ".name": "languageProblems",
+    ".type": "function",
+    ".description": "Finds empty names and names listed twice, ignoring case.",
+    ".descriptionSource": "reviewed",
+    ".line": 64,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "languages",
+        ".type": "object[]",
+        ".description": "Entries with a name."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "{key, data} notification entries."
+    }
+  },
+  "labelsOf": {
+    ".name": "labelsOf",
+    ".type": "function",
+    ".description": "Turns {key, name} entries into {key: name}.",
+    ".descriptionSource": "reviewed",
+    ".line": 14,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "languages",
+        ".type": "object[]",
+        ".description": "Languages."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Names by key."
+    }
+  },
+  "baseLabels": {
+    ".name": "baseLabels",
+    ".type": "function",
+    ".description": "Names by key of the given default list, or pf1's list for null.",
+    ".descriptionSource": "reviewed",
+    ".line": 18,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "base",
+        ".type": "object|null",
+        ".description": "Default pack."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Labels by key."
+    }
+  },
+  "localized": {
+    ".name": "localized",
+    ".type": "function",
+    ".description": "Turns labels by key into {key, name} entries with localized names.",
+    ".descriptionSource": "reviewed",
+    ".line": 31,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "labels",
+        ".type": "object",
+        ".description": "Labels by key."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Languages."
+    }
+  },
+  "pf1DefaultLanguages": {
+    ".name": "pf1DefaultLanguages",
+    ".type": "function",
+    ".description": "pf1's own languages with localized names.",
+    ".descriptionSource": "reviewed",
+    ".line": 35,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Languages."
+    }
+  },
+  "removedLanguages": {
+    ".name": "removedLanguages",
+    ".type": "function",
+    ".description": "The stored removed languages. When a pack is the default, pf1 languages that are neither in it, added nor removed are included with the keep outcome.",
+    ".descriptionSource": "reviewed",
+    ".line": 46,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "stored",
+        ".type": "object",
+        ".description": "{base, renamed, added, removed}."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Removed languages."
+    }
+  },
+  "sameName": {
+    ".name": "sameName",
+    ".type": "function",
+    ".description": "Compares two names ignoring case and outer spaces.",
+    ".descriptionSource": "reviewed",
+    ".line": 53,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "a",
+        ".type": "string",
+        ".description": "Name."
+      },
+      {
+        ".name": "b",
+        ".type": "string",
+        ".description": "Name."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "True when equal."
+    }
+  }
+}

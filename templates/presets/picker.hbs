@@ -1,0 +1,32 @@
+<section class="merritt-qol-setting-picker scrollable">
+  {{#if naming}}
+  <div class="form-group">
+    <label for="{{rootId}}-name">{{localize "MERRITT_QOL.Presets.Name"}}</label>
+    <div class="form-fields">
+      <input type="text" id="{{rootId}}-name" name="presetName" list="{{rootId}}-names" required autocomplete="off">
+      <datalist id="{{rootId}}-names">{{#each names}}<option value="{{this}}"></option>{{/each}}</datalist>
+    </div>
+  </div>
+  {{/if}}
+  {{#each summary}}<p class="hint">{{this}}</p>{{/each}}
+  {{#each groups}}
+  <details open data-group="{{namespace}}">
+    <summary><input type="checkbox" data-group-all> {{title}} ({{rows.length}})</summary>
+    <table>
+      <thead><tr><th></th><th>{{localize "MERRITT_QOL.Presets.Setting"}}</th><th>{{localize @root.before}}</th><th>{{localize @root.after}}</th></tr></thead>
+      <tbody>
+        {{#each rows}}
+        <tr>
+          <td><input type="checkbox" data-setting="{{id}}" aria-label="{{label}}" {{checked checked}}></td>
+          <td data-tooltip-text="{{id}}">{{label}}{{#if note}}<span class="hint">{{localize note}}</span>{{/if}}</td>
+          <td class="value" data-tooltip-text="{{beforeFull}}">{{before}}</td>
+          <td class="value" data-tooltip-text="{{afterFull}}">{{after}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </details>
+  {{else}}
+  <p>{{localize "MERRITT_QOL.Presets.Nothing"}}</p>
+  {{/each}}
+</section>

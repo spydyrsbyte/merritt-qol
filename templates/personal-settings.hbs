@@ -1,0 +1,18 @@
+<section class="merritt-qol-personal">
+  <p>{{localize "MERRITT_QOL.Personal.FileText"}}</p>
+  <div class="form-footer">
+    <button type="button" data-action="saveFile"><i class="fa-solid fa-file-export" inert></i> {{localize "MERRITT_QOL.Personal.SaveFile"}}</button>
+    <button type="button" data-action="loadFile"><i class="fa-solid fa-file-import" inert></i> {{localize "MERRITT_QOL.Personal.LoadFile"}}</button>
+  </div>
+  {{#if isGM}}
+  <fieldset>
+    <legend>{{localize "MERRITT_QOL.Personal.WorldTitle"}}</legend>
+    <p class="hint">{{localize "MERRITT_QOL.Personal.WorldText"}}</p>
+    <p>{{worldState}}</p>
+    <div class="form-footer">
+      <button type="button" data-action="setWorld"><i class="fa-solid fa-users-gear" inert></i> {{localize "MERRITT_QOL.Personal.SetWorld"}}</button>
+      {{#if count}}<button type="button" data-action="clearWorld"><i class="fa-solid fa-trash" inert></i> {{localize "MERRITT_QOL.Personal.ClearWorld"}}</button>{{/if}}
+    </div>
+  </fieldset>
+  {{/if}}
+</section>

@@ -2,10 +2,10 @@
   "id": "merritt-qol",
   "title": "Merritt QOL - General PF1 QOL",
   "description": "<p>General quality-of-life features for the Pathfinder 1e system.</p>",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "url": "https://github.com/spydyrsbyte/merritt-qol",
   "manifest": "https://github.com/spydyrsbyte/merritt-qol/releases/latest/download/module.json",
-  "download": "https://github.com/spydyrsbyte/merritt-qol/releases/download/v0.1.0/merritt-qol.zip",
+  "download": "https://github.com/spydyrsbyte/merritt-qol/releases/download/v0.1.1/merritt-qol.zip",
   "compatibility": {
     "minimum": "14",
     "verified": "14"

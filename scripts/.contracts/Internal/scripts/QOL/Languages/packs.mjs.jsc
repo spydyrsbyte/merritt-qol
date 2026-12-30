@@ -1,0 +1,300 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL language packs",
+  ".type": "module",
+  ".description": "Reads and writes Data/QOLFiles/languages.json ({packs: [{name, languages: [{key, name}]}]}), which every world on the server shares. Reads read-only packs in the same format from each active module whose manifest has flags[\"merritt-qol\"].languagePacks, a path inside that module.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Languages/packs.mjs",
+  ".sourceHash": "4eb237c76e0ba75af93fd7afd4450b831aecde744b29ee519258ac833bcce2aa",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "sameName",
+          "imported": "sameName"
+        }
+      ]
+    }
+  ],
+  "SOURCE": {
+    ".name": "SOURCE",
+    ".type": "constant",
+    ".description": "Foundry file storage.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "FOLDER": {
+    ".name": "FOLDER",
+    ".type": "constant",
+    ".description": "Folder in the Data directory.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "FILE": {
+    ".name": "FILE",
+    ".type": "constant",
+    ".description": "Pack file name.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "LANGUAGE_KEY": {
+    ".name": "LANGUAGE_KEY",
+    ".type": "constant",
+    ".description": "Allowed language keys.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module",
+    ".valueType": "RegExp"
+  },
+  "isPack": {
+    ".name": "isPack",
+    ".type": "function",
+    ".description": "Whether a pack has a name and at least one language, every language has a valid key and a name, and no key or name repeats.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "pack",
+        ".type": "object",
+        ".description": "{name, languages}."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "True when valid."
+    }
+  },
+  "packsIn": {
+    ".name": "packsIn",
+    ".type": "function",
+    ".description": "Returns the packs of parsed data with trimmed names and only known fields. Throws when any pack is invalid.",
+    ".descriptionSource": "reviewed",
+    ".line": 15,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "data",
+        ".type": "unknown",
+        ".description": "Parsed JSON."
+      },
+      {
+        ".name": "file",
+        ".type": "string",
+        ".description": "Name for the error."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Packs."
+    }
+  },
+  "parsePacks": {
+    ".name": "parsePacks",
+    ".type": "function",
+    ".description": "Parses JSON text into packs. Throws when it is not JSON or holds an invalid pack.",
+    ".descriptionSource": "reviewed",
+    ".line": 23,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "text",
+        ".type": "string",
+        ".description": "File text."
+      },
+      {
+        ".name": "file",
+        ".type": "string",
+        ".description": "Name for the error."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Packs."
+    }
+  },
+  "fetchPacks": {
+    ".name": "fetchPacks",
+    ".type": "function",
+    ".description": "Fetches a pack file from the server without the browser cache.",
+    ".descriptionSource": "reviewed",
+    ".line": 33,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "path",
+        ".type": "string",
+        ".description": "Path from the server root."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<object[]>",
+      ".description": "Packs."
+    }
+  },
+  "hasPackFile": {
+    ".name": "hasPackFile",
+    ".type": "function",
+    ".description": "Whether the folder and pack file exist.",
+    ".descriptionSource": "reviewed",
+    ".line": 39,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "Promise<boolean>",
+      ".description": "True when they do."
+    }
+  },
+  "loadPacks": {
+    ".name": "loadPacks",
+    ".type": "function",
+    ".description": "Loads the server's packs, or an empty list when there is no file. Throws when the file cannot be read, so an unreadable file is never overwritten by savePacks or deletePack.",
+    ".descriptionSource": "reviewed",
+    ".line": 47,
+    ".access": "internal",
+    ".exported": true,
+    ".async": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "Promise<object[]>",
+      ".description": "Packs."
+    }
+  },
+  "loadModulePacks": {
+    ".name": "loadModulePacks",
+    ".type": "function",
+    ".description": "Loads the packs of active modules. A module whose file fails is logged and skipped.",
+    ".descriptionSource": "reviewed",
+    ".line": 51,
+    ".access": "internal",
+    ".exported": true,
+    ".async": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "Promise<object[]>",
+      ".description": "Packs with the module title as module."
+    }
+  },
+  "writePacks": {
+    ".name": "writePacks",
+    ".type": "function",
+    ".description": "Writes the whole pack file, creating the folder when needed. Throws when the upload is refused.",
+    ".descriptionSource": "reviewed",
+    ".line": 64,
+    ".access": "module",
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "packs",
+        ".type": "object[]",
+        ".description": "Packs."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "No return value."
+    }
+  },
+  "savePacks": {
+    ".name": "savePacks",
+    ".type": "function",
+    ".description": "Adds packs to the file, replacing packs of the same name.",
+    ".descriptionSource": "reviewed",
+    ".line": 73,
+    ".access": "internal",
+    ".exported": true,
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "saved",
+        ".type": "object[]",
+        ".description": "Packs."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "No return value."
+    }
+  },
+  "deletePack": {
+    ".name": "deletePack",
+    ".type": "function",
+    ".description": "Removes a pack from the file.",
+    ".descriptionSource": "reviewed",
+    ".line": 79,
+    ".access": "internal",
+    ".exported": true,
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "name",
+        ".type": "string",
+        ".description": "Pack name."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "No return value."
+    }
+  },
+  "downloadPack": {
+    ".name": "downloadPack",
+    ".type": "function",
+    ".description": "Downloads one pack as a file in the server's format.",
+    ".descriptionSource": "reviewed",
+    ".line": 84,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "pack",
+        ".type": "object",
+        ".description": "{name, languages}."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "readPackFile": {
+    ".name": "readPackFile",
+    ".type": "function",
+    ".description": "Reads packs from a file chosen on the user's computer.",
+    ".descriptionSource": "reviewed",
+    ".line": 89,
+    ".access": "internal",
+    ".exported": true,
+    ".async": true,
+    ".parameters": [
+      {
+        ".name": "file",
+        ".type": "File",
+        ".description": "Chosen file."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<object[]>",
+      ".description": "Packs."
+    }
+  }
+}

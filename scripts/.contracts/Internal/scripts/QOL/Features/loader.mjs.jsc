@@ -1,0 +1,118 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL feature loader",
+  ".type": "module",
+  ".description": "Imports only the features that are on, after the world data arrives and before init, and registers them during init.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Features/loader.mjs",
+  ".sourceHash": "5c99302024e79d5bc4410fd5ddd6398884a73ced4c44e119ed3d0e976b9bef85",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./list.mjs",
+      ".names": [
+        {
+          "local": "DISABLED_FEATURES",
+          "imported": "DISABLED_FEATURES"
+        },
+        {
+          "local": "enabledFeatures",
+          "imported": "enabledFeatures"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/merritt-qol.js",
+    "scripts/QOL/Features/list.mjs"
+  ],
+  "loaded": {
+    ".name": "loaded",
+    ".type": "variable",
+    ".description": "Loaded features: ID and register function.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "module"
+  },
+  "storedDisabled": {
+    ".name": "storedDisabled",
+    ".type": "function",
+    ".description": "Reads the turned-off features from the stored setting, which is not registered yet at that point.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "settings",
+        ".type": "ClientSettings",
+        ".description": "Game settings."
+      }
+    ],
+    ".return": {
+      ".type": "string[]",
+      ".description": "Feature IDs."
+    }
+  },
+  "loadFeature": {
+    ".name": "loadFeature",
+    ".type": "function",
+    ".description": "Imports a feature's main.mjs. A failure is logged and does not stop the others.",
+    ".descriptionSource": "reviewed",
+    ".line": 18,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "feature",
+        ".type": "object",
+        ".description": "Feature entry."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<object|null>",
+      ".description": "ID and register function, or null."
+    }
+  },
+  "loadFeaturesBeforeInit": {
+    ".name": "loadFeaturesBeforeInit",
+    ".type": "function",
+    ".description": "Wraps Game#initialize, which Foundry awaits, so that the features are imported before the init hook. Must run while the entry script is evaluated.",
+    ".descriptionSource": "reviewed",
+    ".line": 28,
+    ".access": "internal",
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".exported": true,
+    ".effects": [
+      "Replaces foundry.Game.prototype.initialize."
+    ]
+  },
+  "registerLoadedFeatures": {
+    ".name": "registerLoadedFeatures",
+    ".type": "function",
+    ".description": "Calls each loaded feature's register function. Must run during init.",
+    ".descriptionSource": "reviewed",
+    ".line": 37,
+    ".access": "internal",
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".exported": true,
+    ".effects": [
+      "Registers the features."
+    ]
+  }
+}

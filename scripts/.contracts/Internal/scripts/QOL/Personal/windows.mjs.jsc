@@ -1,0 +1,154 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL personal settings windows",
+  ".type": "module",
+  ".description": "Personal Settings window: save to and load from a file for everyone, and the new players' settings for GMs.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Personal/windows.mjs",
+  ".sourceHash": "6e8cee8fec8e73d2a9afd4c59b7e5b9456a8cccc1fda3150f69c8043443bb063",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "../Presets/apply.mjs",
+      ".names": [
+        {
+          "local": "settingChanges",
+          "imported": "settingChanges"
+        },
+        {
+          "local": "storeSettings",
+          "imported": "storeSettings"
+        }
+      ]
+    },
+    {
+      ".from": "../Presets/data.mjs",
+      ".names": [
+        {
+          "local": "PERSONAL_SCOPES",
+          "imported": "PERSONAL_SCOPES"
+        }
+      ]
+    },
+    {
+      ".from": "../Presets/picker.mjs",
+      ".names": [
+        {
+          "local": "SettingPicker",
+          "imported": "SettingPicker"
+        },
+        {
+          "local": "changeSummary",
+          "imported": "changeSummary"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "personalRows",
+          "imported": "personalRows"
+        },
+        {
+          "local": "playerDefaults",
+          "imported": "playerDefaults"
+        },
+        {
+          "local": "playerRows",
+          "imported": "playerRows"
+        },
+        {
+          "local": "readPersonalFile",
+          "imported": "readPersonalFile"
+        },
+        {
+          "local": "savePersonalFile",
+          "imported": "savePersonalFile"
+        },
+        {
+          "local": "savePlayerDefaults",
+          "imported": "savePlayerDefaults"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "templates/personal-settings.hbs",
+    "templates/presets/picker.hbs",
+    "lang/en.json"
+  ],
+  "LANG": {
+    ".name": "LANG",
+    ".type": "constant",
+    ".description": "Language key prefix.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module"
+  },
+  "PRESETS": {
+    ".name": "PRESETS",
+    ".type": "constant",
+    ".description": "Language key prefix of the presets.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "module"
+  },
+  "PersonalSave": {
+    ".name": "PersonalSave",
+    ".type": "class",
+    ".description": "Chooses the settings to save to a file.",
+    ".descriptionSource": "reviewed",
+    ".line": 11,
+    ".access": "module",
+    ".members": [
+      "onSubmit"
+    ]
+  },
+  "PlayerDefaultsPicker": {
+    ".name": "PlayerDefaultsPicker",
+    ".type": "class",
+    ".description": "GM's choice of new players' settings, taken from the GM's own.",
+    ".descriptionSource": "reviewed",
+    ".line": 37,
+    ".access": "module",
+    ".members": [
+      "onSubmit"
+    ]
+  },
+  "PersonalReview": {
+    ".name": "PersonalReview",
+    ".type": "class",
+    ".description": "Shows how a file differs from the current settings, applies the ticked rows and reloads this client.",
+    ".descriptionSource": "reviewed",
+    ".line": 70,
+    ".access": "module",
+    ".members": [
+      "onSubmit"
+    ]
+  },
+  "PersonalSettings": {
+    ".name": "PersonalSettings",
+    ".type": "class",
+    ".description": "Main window.",
+    ".descriptionSource": "reviewed",
+    ".line": 104,
+    ".access": "internal",
+    ".exported": true,
+    ".members": [
+      "onSaveFile",
+      "onLoadFile",
+      "onSetWorld",
+      "onClearWorld"
+    ]
+  }
+}

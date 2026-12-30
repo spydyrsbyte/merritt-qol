@@ -1,0 +1,454 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL preset data",
+  ".type": "module",
+  ".description": "Reads the world and user settings, compares them with their defaults and builds presets: { id, name, created, world, system, modules, settings, folders }. Client settings are left out because the browser already shares them between worlds. Users are never included. Rows with a note start unticked: possible passwords, a module's own record keeping, and values naming a document of the world.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Presets/data.mjs",
+  ".sourceHash": "95db13fe7f042df2ace22ecdc83aad9b021c190b0deca59d2fe3d6c4b3f39116",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/Presets/apply.mjs",
+    "lang/en.json"
+  ],
+  "PENDING_SETTING": {
+    ".name": "PENDING_SETTING",
+    ".type": "constant",
+    ".description": "Setting that remembers the preset to continue after the module reload.",
+    ".descriptionSource": "reviewed",
+    ".line": 3,
+    ".access": "internal",
+    ".exported": true
+  },
+  "COMPENDIUMS": {
+    ".name": "COMPENDIUMS",
+    ".type": "constant",
+    ".description": "ID of the compendium configuration setting.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "internal",
+    ".exported": true
+  },
+  "MODULES": {
+    ".name": "MODULES",
+    ".type": "constant",
+    ".description": "ID of the module list setting.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "internal",
+    ".exported": true
+  },
+  "NEVER": {
+    ".name": "NEVER",
+    ".type": "constant",
+    ".description": "Settings a preset never stores.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "module"
+  },
+  "INTERNAL": {
+    ".name": "INTERNAL",
+    ".type": "constant",
+    ".description": "Pattern of record keeping keys.",
+    ".descriptionSource": "reviewed",
+    ".line": 10,
+    ".access": "module"
+  },
+  "SECRET": {
+    ".name": "SECRET",
+    ".type": "constant",
+    ".description": "Pattern of settings that may hold a password.",
+    ".descriptionSource": "reviewed",
+    ".line": 11,
+    ".access": "module"
+  },
+  "DOCUMENT_ID": {
+    ".name": "DOCUMENT_ID",
+    ".type": "constant",
+    ".description": "Pattern of a document ID.",
+    ".descriptionSource": "reviewed",
+    ".line": 12,
+    ".access": "module"
+  },
+  "canStore": {
+    ".name": "canStore",
+    ".type": "function",
+    ".description": "Whether presets store the setting.",
+    ".descriptionSource": "reviewed",
+    ".line": 14,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "setting",
+        ".type": "SettingConfig",
+        ".description": "Registered setting."
+      },
+      {
+        ".name": "scopes",
+        ".type": "string[]",
+        ".description": "Setting scopes; setup presets' by default."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "True when stored."
+    }
+  },
+  "settingUser": {
+    ".name": "settingUser",
+    ".type": "function",
+    ".description": "User ID for a user setting.",
+    ".descriptionSource": "reviewed",
+    ".line": 18,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "setting",
+        ".type": "SettingConfig",
+        ".description": "Registered setting."
+      }
+    ],
+    ".return": {
+      ".type": "string|null",
+      ".description": "User ID or null."
+    }
+  },
+  "settingDocument": {
+    ".name": "settingDocument",
+    ".type": "function",
+    ".description": "Saved Setting document.",
+    ".descriptionSource": "reviewed",
+    ".line": 22,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "setting",
+        ".type": "SettingConfig",
+        ".description": "Registered setting."
+      }
+    ],
+    ".return": {
+      ".type": "Setting|null",
+      ".description": "Document or null when never saved."
+    }
+  },
+  "toStored": {
+    ".name": "toStored",
+    ".type": "function",
+    ".description": "JSON of a value cleaned and validated by the setting's type, as Foundry stores it. Throws for a value the type rejects.",
+    ".descriptionSource": "reviewed",
+    ".line": 36,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "setting",
+        ".type": "SettingConfig",
+        ".description": "Registered setting."
+      },
+      {
+        ".name": "value",
+        ".type": "any",
+        ".description": "Value."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "JSON."
+    }
+  },
+  "comparable": {
+    ".name": "comparable",
+    ".type": "function",
+    ".description": "Plain cleaned value, or the plain value when the type rejects it.",
+    ".descriptionSource": "reviewed",
+    ".line": 48,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "setting",
+        ".type": "SettingConfig",
+        ".description": "Registered setting."
+      },
+      {
+        ".name": "value",
+        ".type": "any",
+        ".description": "Value."
+      }
+    ],
+    ".return": {
+      ".type": "any",
+      ".description": "Value."
+    }
+  },
+  "defaultValue": {
+    ".name": "defaultValue",
+    ".type": "function",
+    ".description": "Default as a plain value.",
+    ".descriptionSource": "reviewed",
+    ".line": 56,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "setting",
+        ".type": "SettingConfig",
+        ".description": "Registered setting."
+      }
+    ],
+    ".return": {
+      ".type": "any",
+      ".description": "Value."
+    }
+  },
+  "currentValue": {
+    ".name": "currentValue",
+    ".type": "function",
+    ".description": "Saved value, or the default.",
+    ".descriptionSource": "reviewed",
+    ".line": 60,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "setting",
+        ".type": "SettingConfig",
+        ".description": "Registered setting."
+      }
+    ],
+    ".return": {
+      ".type": "any",
+      ".description": "Value."
+    }
+  },
+  "sameValue": {
+    ".name": "sameValue",
+    ".type": "function",
+    ".description": "Compares two values after cleaning.",
+    ".descriptionSource": "reviewed",
+    ".line": 65,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "setting",
+        ".type": "SettingConfig",
+        ".description": "Registered setting."
+      },
+      {
+        ".name": "first",
+        ".type": "any",
+        ".description": "Value."
+      },
+      {
+        ".name": "second",
+        ".type": "any",
+        ".description": "Value."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "True when equal."
+    }
+  },
+  "namesDocument": {
+    ".name": "namesDocument",
+    ".type": "function",
+    ".description": "Whether a value contains the ID of a document in the world.",
+    ".descriptionSource": "reviewed",
+    ".line": 69,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "value",
+        ".type": "any",
+        ".description": "Value."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "True when it does."
+    }
+  },
+  "settingNote": {
+    ".name": "settingNote",
+    ".type": "function",
+    ".description": "Reason a row starts unticked.",
+    ".descriptionSource": "reviewed",
+    ".line": 74,
+    ".access": "internal",
+    ".parameters": [
+      {
+        ".name": "setting",
+        ".type": "SettingConfig",
+        ".description": "Registered setting."
+      },
+      {
+        ".name": "value",
+        ".type": "any",
+        ".description": "Value."
+      }
+    ],
+    ".return": {
+      ".type": "string|null",
+      ".description": "secret, internal, document or null."
+    },
+    ".exported": true
+  },
+  "changedSettings": {
+    ".name": "changedSettings",
+    ".type": "function",
+    ".description": "Settings that differ from their default.",
+    ".descriptionSource": "reviewed",
+    ".line": 80,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "scopes",
+        ".type": "string[]",
+        ".description": "Setting scopes; setup presets' by default."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "{ setting, value, initial, note } rows."
+    }
+  },
+  "compendiumFolders": {
+    ".name": "compendiumFolders",
+    ".type": "function",
+    ".description": "Compendium folders of the world.",
+    ".descriptionSource": "reviewed",
+    ".line": 91,
+    ".access": "module",
+    ".parameters": [],
+    ".return": {
+      ".type": "object[]",
+      ".description": "{ id, name, folder, color, sorting, sort } rows."
+    }
+  },
+  "storedValue": {
+    ".name": "storedValue",
+    ".type": "function",
+    ".description": "Value for a preset; the compendium configuration leaves out the world's own packs.",
+    ".descriptionSource": "reviewed",
+    ".line": 97,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "setting",
+        ".type": "SettingConfig",
+        ".description": "Registered setting."
+      },
+      {
+        ".name": "value",
+        ".type": "any",
+        ".description": "Value."
+      }
+    ],
+    ".return": {
+      ".type": "any",
+      ".description": "Value."
+    }
+  },
+  "createPreset": {
+    ".name": "createPreset",
+    ".type": "function",
+    ".description": "Builds a preset from rows and the active modules.",
+    ".descriptionSource": "reviewed",
+    ".line": 102,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "data",
+        ".type": "object",
+        ".description": "{ id, name, entries }."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Preset."
+    }
+  },
+  "backupPreset": {
+    ".name": "backupPreset",
+    ".type": "function",
+    ".description": "Preset of the world before a preset is loaded, including the current value of every setting that preset sets.",
+    ".descriptionSource": "reviewed",
+    ".line": 115,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "preset",
+        ".type": "object",
+        ".description": "Preset."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Preset."
+    }
+  },
+  "JOINED_SETTING": {
+    ".name": "JOINED_SETTING",
+    ".type": "constant",
+    ".description": "User setting that marks a player's first visit; never stored in a preset.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "internal",
+    ".exported": true
+  },
+  "SETUP_SCOPES": {
+    ".name": "SETUP_SCOPES",
+    ".type": "constant",
+    ".description": "Scopes of setup presets.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "internal",
+    ".exported": true
+  },
+  "PERSONAL_SCOPES": {
+    ".name": "PERSONAL_SCOPES",
+    ".type": "constant",
+    ".description": "Scopes of personal settings.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "internal",
+    ".exported": true
+  },
+  "savedValue": {
+    ".name": "savedValue",
+    ".type": "function",
+    ".description": "Saved value from the browser or the world, or undefined when never saved.",
+    ".descriptionSource": "reviewed",
+    ".line": 26,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "setting",
+        ".type": "SettingConfig",
+        ".description": "Registered setting."
+      }
+    ],
+    ".return": {
+      ".type": "any",
+      ".description": "Value."
+    }
+  }
+}

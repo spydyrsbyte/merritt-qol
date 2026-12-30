@@ -1,0 +1,46 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL pointer assist settings",
+  ".type": "module",
+  ".description": "Pointer Assist settings window: the lowest role for pinging and for pulling views.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/PointerAssist/config.mjs",
+  ".sourceHash": "8d3cc088b688ef6092d41908da8f5111910e6befbf51cb1b3adde5e9f9b40e76",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "templates/pointer-assist-config.hbs",
+    "lang/en.json"
+  ],
+  "POINTER_ROLES": {
+    ".name": "POINTER_ROLES",
+    ".type": "constant",
+    ".description": "Setting keys by action.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "internal",
+    ".exported": true
+  },
+  "PointerAssistConfig": {
+    ".name": "PointerAssistConfig",
+    ".type": "class",
+    ".description": "Settings window.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "internal",
+    ".exported": true,
+    ".members": [
+      "onSubmit"
+    ]
+  }
+}

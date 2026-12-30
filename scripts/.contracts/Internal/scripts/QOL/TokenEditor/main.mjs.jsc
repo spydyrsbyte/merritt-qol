@@ -2,11 +2,11 @@
   ".schemaVersion": 1,
   ".name": "QOL token editor",
   ".type": "module",
-  ".description": "Token Editor sub-tab of the actor gear tab, registered through the merritt-qol.registerActorTabs hook. Edits the actor's prototype (default) token: name, display name, disposition and actor link; image, width and height, then scale, rotation and lock rotation; display bars and the bar 1 and bar 2 attributes; sight on and range. Fields are rendered with Foundry's formGroup helper from the PrototypeToken schema, so labels and hints are Foundry's. Choices are passed as Foundry's token config passes them: display name and display bars use the prototype sheet class's localized DISPLAY_MODES, disposition uses its TOKEN_DISPOSITIONS and bar attribute choices are built the same way, with a None option. Rotation is a 0–360 degree slider (range-picker) labelled from the schema field. Scale sets texture scaleX and scaleY together and keeps their mirror signs. A button opens Foundry's full prototype token window (CONFIG.Token.prototypeSheetClass) for everything else. After render the inputs' names are moved to data-path (prefixed prototypeToken.) so the sheet does not submit them; one delegated change listener stops the event and updates the actor.",
+  ".description": "Token Editor sub-tab of the actor gear tab, registered through the merritt-qol.registerActorTabs hook. Edits the actor's prototype (default) token: name, display name, disposition and actor link; image, width and height, then scale, rotation and lock rotation; display bars and the bar 1 and bar 2 attributes; sight on and range. Fields are rendered with Foundry's formGroup helper from the PrototypeToken schema, so labels and hints are Foundry's. Choices are passed as Foundry's token config passes them: display name and display bars use the prototype sheet class's localized DISPLAY_MODES, disposition uses its TOKEN_DISPOSITIONS and bar attribute choices are built the same way, with a None option. Rotation is a 0–360 degree slider (range-picker) labelled from the schema field. Scale sets texture scaleX and scaleY together and keeps their mirror signs. A button opens Foundry's full prototype token window (CONFIG.Token.prototypeSheetClass) for everything else. After render the inputs' names are moved to data-path (prefixed prototypeToken.) so the sheet does not submit them; one delegated change listener stops the event and updates the actor. The token list (looks-form.mjs) is shown above the fields. Changes reach the actor's linked tokens through linked.mjs.",
   ".descriptionSource": "reviewed",
   ".language": "JavaScript",
   ".source": "scripts/QOL/TokenEditor/main.mjs",
-  ".sourceHash": "495e8f9fffc21add1b689807023636fbaf62f46ac17fe2f89e52fccbffbebc3d",
+  ".sourceHash": "b227d8246cc12582ae4549fa98d9270431b10de53b76309332f2c9e721104ee3",
   ".imports": [
     {
       ".from": "../settings.mjs",
@@ -25,10 +25,55 @@
           "imported": "ACTOR_TAB_HOOK"
         }
       ]
+    },
+    {
+      ".from": "./linked.mjs",
+      ".names": [
+        {
+          "local": "PROTOTYPE",
+          "imported": "PROTOTYPE"
+        },
+        {
+          "local": "registerLinkedTokens",
+          "imported": "registerLinkedTokens"
+        }
+      ]
+    },
+    {
+      ".from": "./looks.mjs",
+      ".names": [
+        {
+          "local": "registerLookScale",
+          "imported": "registerLookScale"
+        }
+      ]
+    },
+    {
+      ".from": "./looks-form.mjs",
+      ".names": [
+        {
+          "local": "activateLooks",
+          "imported": "activateLooks"
+        },
+        {
+          "local": "looksContext",
+          "imported": "looksContext"
+        }
+      ]
+    },
+    {
+      ".from": "./switching.mjs",
+      ".names": [
+        {
+          "local": "registerSwitching",
+          "imported": "registerSwitching"
+        }
+      ]
     }
   ],
   ".relatedSources": [
     "templates/token-editor.hbs",
+    "templates/token-looks.hbs",
     "lang/en.json",
     "styles/merritt-qol.css"
   ],
@@ -37,7 +82,7 @@
     ".type": "constant",
     ".description": "Sub-tab ID: token-editor.",
     ".descriptionSource": "reviewed",
-    ".line": 4,
+    ".line": 8,
     ".access": "module",
     ".valueType": "string"
   },
@@ -46,7 +91,7 @@
     ".type": "constant",
     ".description": "Template path.",
     ".descriptionSource": "reviewed",
-    ".line": 5,
+    ".line": 9,
     ".access": "module",
     ".valueType": "string"
   },
@@ -55,16 +100,7 @@
     ".type": "constant",
     ".description": "Language key prefix.",
     ".descriptionSource": "reviewed",
-    ".line": 6,
-    ".access": "module",
-    ".valueType": "string"
-  },
-  "PROTOTYPE": {
-    ".name": "PROTOTYPE",
-    ".type": "constant",
-    ".description": "Actor field of the prototype token: prototypeToken.",
-    ".descriptionSource": "reviewed",
-    ".line": 7,
+    ".line": 11,
     ".access": "module",
     ".valueType": "string"
   },
@@ -73,7 +109,7 @@
     ".type": "constant",
     ".description": "Field groups by Foundry's token config tab labels (identity, appearance, resources, vision) and their schema paths; appearance adds the scale and rotation sliders and the lock rotation field after its paths.",
     ".descriptionSource": "reviewed",
-    ".line": 9,
+    ".line": 13,
     ".access": "module",
     ".valueType": "object[]"
   },
@@ -82,7 +118,7 @@
     ".type": "function",
     ".description": "Bar attribute choices as Foundry's token config builds them: trackable attributes by actor type when CONFIG.Actor.trackableAttributes is set and the system data is a DataModel, otherwise from the system data.",
     ".descriptionSource": "reviewed",
-    ".line": 16,
+    ".line": 20,
     ".access": "module",
     ".parameters": [
       {
@@ -101,7 +137,7 @@
     ".type": "function",
     ".description": "Schema field, stored value, and the path's choices and whether it has a blank option.",
     ".descriptionSource": "reviewed",
-    ".line": 35,
+    ".line": 39,
     ".access": "module",
     ".parameters": [
       {
@@ -130,11 +166,12 @@
     ".type": "function",
     ".description": "Template data.",
     ".descriptionSource": "reviewed",
-    ".line": 45,
+    ".line": 49,
     ".access": "module",
     ".calls": [
       "fieldChoices",
-      "fieldEntry"
+      "fieldEntry",
+      "looksContext"
     ],
     ".parameters": [
       {
@@ -144,8 +181,8 @@
       }
     ],
     ".return": {
-      ".type": "object",
-      ".description": "{ editable, scale, rotation, rotationLabel, lockRotation, groups }."
+      ".type": "Promise<object>",
+      ".description": "{ editable, looksHtml, scale, rotation, rotationLabel, lockRotation, groups }."
     }
   },
   "prototypePath": {
@@ -153,7 +190,7 @@
     ".type": "function",
     ".description": "Actor update path for an input name.",
     ".descriptionSource": "reviewed",
-    ".line": 61,
+    ".line": 66,
     ".access": "module",
     ".parameters": [
       {
@@ -172,7 +209,7 @@
     ".type": "function",
     ".description": "Checkbox state, number (blank is null) or string value of an input.",
     ".descriptionSource": "reviewed",
-    ".line": 65,
+    ".line": 70,
     ".access": "module",
     ".parameters": [
       {
@@ -191,7 +228,7 @@
     ".type": "function",
     ".description": "Update setting texture scaleX and scaleY to the scale with their current signs.",
     ".descriptionSource": "reviewed",
-    ".line": 71,
+    ".line": 76,
     ".access": "module",
     ".parameters": [
       {
@@ -215,7 +252,7 @@
     ".type": "function",
     ".description": "Opens Foundry's prototype token window for the actor.",
     ".descriptionSource": "reviewed",
-    ".line": 79,
+    ".line": 84,
     ".access": "module",
     ".parameters": [
       {
@@ -232,11 +269,12 @@
   "activateEditor": {
     ".name": "activateEditor",
     ".type": "function",
-    ".description": "Moves input names to data-path, wires the full configuration button, disables inputs when the sheet is not editable, and otherwise updates the actor on change.",
+    ".description": "Wires the token list, then moves input names to data-path, wires the full configuration button, disables inputs when the sheet is not editable, and otherwise updates the actor on change.",
     ".descriptionSource": "reviewed",
-    ".line": 84,
+    ".line": 89,
     ".access": "module",
     ".calls": [
+      "activateLooks",
       "prototypePath",
       "openFullConfig",
       "scaleUpdate",
@@ -265,16 +303,20 @@
   "registerTokenEditor": {
     ".name": "registerTokenEditor",
     ".type": "function",
-    ".description": "Registers the Token Editor sub-tab when merritt-qol calls its actor tab hook; must run before registerActorOptions.",
+    ".description": "Registers linked token updates, token switching and the Token Editor sub-tab; must run before registerActorOptions.",
     ".descriptionSource": "reviewed",
-    ".line": 112,
+    ".line": 118,
     ".access": "internal",
     ".exported": true,
     ".calls": [
+      "registerLinkedTokens",
+      "registerLookScale",
+      "registerSwitching",
       "Hooks.once"
     ],
     ".effects": [
-      "Registers a one-time merritt-qol.registerActorTabs hook."
+      "Registers a one-time merritt-qol.registerActorTabs hook.",
+      "Registers the updateActor, preUpdateToken and renderTokenHUD hooks and a keybinding."
     ],
     ".parameters": [],
     ".return": {
@@ -287,7 +329,7 @@
     ".type": "function",
     ".description": "Choices by path: display name and display bars from CONFIG.Token.prototypeSheetClass DISPLAY_MODES, disposition from its TOKEN_DISPOSITIONS; bar attributes from barChoices with a blank option.",
     ".descriptionSource": "reviewed",
-    ".line": 23,
+    ".line": 27,
     ".access": "module",
     ".calls": [
       "barChoices"
@@ -303,5 +345,14 @@
       ".type": "object",
       ".description": "Choices by path."
     }
+  },
+  "LOOKS_TEMPLATE": {
+    ".name": "LOOKS_TEMPLATE",
+    ".type": "constant",
+    ".description": "Token list template path.",
+    ".descriptionSource": "reviewed",
+    ".line": 10,
+    ".access": "module",
+    ".valueType": "string"
   }
 }

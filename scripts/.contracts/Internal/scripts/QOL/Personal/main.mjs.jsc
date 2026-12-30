@@ -1,0 +1,130 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL personal settings",
+  ".type": "module",
+  ".description": "Registers personal settings and gives a player the world's starting settings the first time they join. The user setting joinedWorld is set on that first visit even when the GM chose none, so later changes never reach a player who already joined.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Personal/main.mjs",
+  ".sourceHash": "6106ffdb5e9f2be94fa23ef66acf4a7a9d8ae26cae65b7b5428b4158bccd2f63",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "../Presets/apply.mjs",
+      ".names": [
+        {
+          "local": "settingChanges",
+          "imported": "settingChanges"
+        },
+        {
+          "local": "storeSettings",
+          "imported": "storeSettings"
+        }
+      ]
+    },
+    {
+      ".from": "../Presets/data.mjs",
+      ".names": [
+        {
+          "local": "JOINED_SETTING",
+          "imported": "JOINED_SETTING"
+        },
+        {
+          "local": "PERSONAL_SCOPES",
+          "imported": "PERSONAL_SCOPES"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "DEFAULTS_SETTING",
+          "imported": "DEFAULTS_SETTING"
+        },
+        {
+          "local": "playerDefaults",
+          "imported": "playerDefaults"
+        }
+      ]
+    },
+    {
+      ".from": "./windows.mjs",
+      ".names": [
+        {
+          "local": "PersonalSettings",
+          "imported": "PersonalSettings"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/Personal/windows.mjs",
+    "lang/en.json"
+  ],
+  "LANG": {
+    ".name": "LANG",
+    ".type": "constant",
+    ".description": "Language key prefix.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module"
+  },
+  "MENU": {
+    ".name": "MENU",
+    ".type": "constant",
+    ".description": "Settings menu key.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module"
+  },
+  "APPLIED": {
+    ".name": "APPLIED",
+    ".type": "constant",
+    ".description": "Session storage key that shows a notice after the reload.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "module"
+  },
+  "joinWorld": {
+    ".name": "joinWorld",
+    ".type": "function",
+    ".description": "Applies the starting settings once to a player who is not a GM, then reloads this client.",
+    ".descriptionSource": "reviewed",
+    ".line": 11,
+    ".access": "module",
+    ".effects": [
+      "Changes the player's settings, may reload the page."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when stored."
+    }
+  },
+  "registerPersonal": {
+    ".name": "registerPersonal",
+    ".type": "function",
+    ".description": "Registers the settings, the menu and the ready hook.",
+    ".descriptionSource": "reviewed",
+    ".line": 24,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Registers settings, a menu and a hook."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

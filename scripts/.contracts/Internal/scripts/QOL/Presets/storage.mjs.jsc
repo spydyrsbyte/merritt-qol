@@ -1,0 +1,236 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL preset storage",
+  ".type": "module",
+  ".description": "Reads and writes the preset list. All presets are in one file, merritt-qol/presets.json in Foundry's Data folder, so every world on the server shares them. Exported files have the same format. Importing adds to the list with a new ID and a free name and applies nothing.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Presets/storage.mjs",
+  ".sourceHash": "db473a0da996d1e5d77c9d4083ff4efd5db8529f400e0004b8c31dc6803b7b48",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/Presets/data.mjs",
+    "lang/en.json"
+  ],
+  "SOURCE": {
+    ".name": "SOURCE",
+    ".type": "constant",
+    ".description": "File storage source.",
+    ".descriptionSource": "reviewed",
+    ".line": 3,
+    ".access": "module"
+  },
+  "FILE": {
+    ".name": "FILE",
+    ".type": "constant",
+    ".description": "File name.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "module"
+  },
+  "FORMAT": {
+    ".name": "FORMAT",
+    ".type": "constant",
+    ".description": "Format number of the file.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module"
+  },
+  "presetFile": {
+    ".name": "presetFile",
+    ".type": "function",
+    ".description": "Path of the presets file, or null when it does not exist; creates the folder.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module",
+    ".effects": [
+      "May create the folder."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "Promise<string|null>",
+      ".description": "Path or null."
+    }
+  },
+  "loadPresets": {
+    ".name": "loadPresets",
+    ".type": "function",
+    ".description": "All presets. A failed read throws, so it is never taken for an empty list.",
+    ".descriptionSource": "reviewed",
+    ".line": 18,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "Promise<object[]>",
+      ".description": "Presets."
+    }
+  },
+  "writePresets": {
+    ".name": "writePresets",
+    ".type": "function",
+    ".description": "Replaces the file.",
+    ".descriptionSource": "reviewed",
+    ".line": 26,
+    ".access": "module",
+    ".effects": [
+      "Uploads the presets file."
+    ],
+    ".parameters": [
+      {
+        ".name": "presets",
+        ".type": "object[]",
+        ".description": "Presets."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when saved."
+    }
+  },
+  "addPreset": {
+    ".name": "addPreset",
+    ".type": "function",
+    ".description": "Adds a preset or replaces the one with its ID.",
+    ".descriptionSource": "reviewed",
+    ".line": 33,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Uploads the presets file."
+    ],
+    ".parameters": [
+      {
+        ".name": "preset",
+        ".type": "object",
+        ".description": "Preset."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when saved."
+    }
+  },
+  "deletePreset": {
+    ".name": "deletePreset",
+    ".type": "function",
+    ".description": "Removes a preset.",
+    ".descriptionSource": "reviewed",
+    ".line": 38,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Uploads the presets file."
+    ],
+    ".parameters": [
+      {
+        ".name": "id",
+        ".type": "string",
+        ".description": "Preset ID."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when saved."
+    }
+  },
+  "exportPreset": {
+    ".name": "exportPreset",
+    ".type": "function",
+    ".description": "Downloads a preset as a file.",
+    ".descriptionSource": "reviewed",
+    ".line": 43,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Starts a download."
+    ],
+    ".parameters": [
+      {
+        ".name": "preset",
+        ".type": "object",
+        ".description": "Preset."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "isPreset": {
+    ".name": "isPreset",
+    ".type": "function",
+    ".description": "Whether imported data has the shape of a preset.",
+    ".descriptionSource": "reviewed",
+    ".line": 48,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "preset",
+        ".type": "any",
+        ".description": "Value."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "True for a preset."
+    }
+  },
+  "freeName": {
+    ".name": "freeName",
+    ".type": "function",
+    ".description": "Name with a number added when it is taken.",
+    ".descriptionSource": "reviewed",
+    ".line": 54,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "name",
+        ".type": "string",
+        ".description": "Name."
+      },
+      {
+        ".name": "names",
+        ".type": "Set<string>",
+        ".description": "Taken names."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Name."
+    }
+  },
+  "importPresets": {
+    ".name": "importPresets",
+    ".type": "function",
+    ".description": "Adds the presets of an exported file to the list.",
+    ".descriptionSource": "reviewed",
+    ".line": 61,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Uploads the presets file."
+    ],
+    ".parameters": [
+      {
+        ".name": "file",
+        ".type": "File",
+        ".description": "File."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<object[]>",
+      ".description": "Imported presets."
+    }
+  }
+}

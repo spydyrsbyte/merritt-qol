@@ -1,0 +1,38 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL language speakers",
+  ".type": "module",
+  ".description": "Finds which world characters know each language, from stored data rather than prepared data.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Languages/speakers.mjs",
+  ".sourceHash": "62f3aef36c5aefc20a9c2f869e852cbaec6321a7331d52d94d596bf063ddc859",
+  ".imports": [],
+  "worldActors": {
+    ".name": "worldActors",
+    ".type": "function",
+    ".description": "Every world actor, and the actor of every unlinked token in every scene.",
+    ".descriptionSource": "reviewed",
+    ".line": 1,
+    ".access": "module",
+    ".parameters": [],
+    ".return": {
+      ".type": "Actor[]",
+      ".description": "Actors."
+    }
+  },
+  "languageSpeakers": {
+    ".name": "languageSpeakers",
+    ".type": "function",
+    ".description": "Maps each stored language key to the sorted names of the actors that have it in their languages or in those of an item they own. Compendium actors are not read.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "Map<string, string[]>",
+      ".description": "Names by key."
+    }
+  }
+}

@@ -1,0 +1,212 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL linked tokens",
+  ".type": "module",
+  ".description": "Copies every change of an actor's prototype token to the placed tokens linked to the actor, in all scenes. The user who made the change makes the updates. Prototype-only fields and the actor link are not copied. Tokens without pf1's Static Size keep the creature's width and height, and their scale is the prototype scale times the creature's token scale.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/TokenEditor/linked.mjs",
+  ".sourceHash": "78281923aa316376cd593fead741a4e008d4052701af84d4025712cc6c440ce3",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/TokenEditor/looks.mjs"
+  ],
+  "PROTOTYPE": {
+    ".name": "PROTOTYPE",
+    ".type": "constant",
+    ".description": "Actor field of the prototype token: prototypeToken.",
+    ".descriptionSource": "reviewed",
+    ".line": 3,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string"
+  },
+  "PUSHED": {
+    ".name": "PUSHED",
+    ".type": "constant",
+    ".description": "Update option that marks a change whose tokens are updated by the caller.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "internal",
+    ".exported": true,
+    ".valueType": "string"
+  },
+  "STATIC_SIZE": {
+    ".name": "STATIC_SIZE",
+    ".type": "constant",
+    ".description": "Path of pf1's Static Size flag.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "SCALES": {
+    ".name": "SCALES",
+    ".type": "constant",
+    ".description": "Texture scale paths.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module",
+    ".valueType": "string[]"
+  },
+  "SIZE_PATHS": {
+    ".name": "SIZE_PATHS",
+    ".type": "constant",
+    ".description": "Size and scale paths.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module",
+    ".valueType": "string[]"
+  },
+  "PROTOTYPE_ONLY": {
+    ".name": "PROTOTYPE_ONLY",
+    ".type": "constant",
+    ".description": "Prototype fields that are not copied to tokens.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module",
+    ".valueType": "string[]"
+  },
+  "pf1Size": {
+    ".name": "pf1Size",
+    ".type": "function",
+    ".description": "Token size pf1 gives the creature, or null when the size is fixed or pf1 has none.",
+    ".descriptionSource": "reviewed",
+    ".line": 10,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      },
+      {
+        ".name": "fixed",
+        ".type": "boolean",
+        ".description": "Whether Static Size is on."
+      }
+    ],
+    ".return": {
+      ".type": "object|null",
+      ".description": "{ w, h, scale } or null."
+    }
+  },
+  "fitToToken": {
+    ".name": "fitToToken",
+    ".type": "function",
+    ".description": "Adapts prototype changes to a placed token: pf1 creature size, and all size fields when Static Size changes. Leaves out an unchanged width or height.",
+    ".descriptionSource": "reviewed",
+    ".line": 14,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "token",
+        ".type": "TokenDocument",
+        ".description": "Token."
+      },
+      {
+        ".name": "changes",
+        ".type": "object",
+        ".description": "Changes by path."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Changes by path."
+    }
+  },
+  "pushToLinked": {
+    ".name": "pushToLinked",
+    ".type": "function",
+    ".description": "Updates the linked tokens of the actor, one update per scene; failures are logged per scene.",
+    ".descriptionSource": "reviewed",
+    ".line": 28,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Updates tokens."
+    ],
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      },
+      {
+        ".name": "changes",
+        ".type": "object",
+        ".description": "Changes by path."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when all scenes are done."
+    }
+  },
+  "pushPrototype": {
+    ".name": "pushPrototype",
+    ".type": "function",
+    ".description": "updateActor handler.",
+    ".descriptionSource": "reviewed",
+    ".line": 42,
+    ".access": "module",
+    ".effects": [
+      "Updates tokens."
+    ],
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      },
+      {
+        ".name": "changed",
+        ".type": "object",
+        ".description": "Changes."
+      },
+      {
+        ".name": "options",
+        ".type": "object",
+        ".description": "Update options."
+      },
+      {
+        ".name": "userId",
+        ".type": "string",
+        ".description": "User who made the change."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "registerLinkedTokens": {
+    ".name": "registerLinkedTokens",
+    ".type": "function",
+    ".description": "Registers the updateActor hook.",
+    ".descriptionSource": "reviewed",
+    ".line": 48,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Registers a hook."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

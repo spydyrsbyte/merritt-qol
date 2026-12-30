@@ -38,10 +38,6 @@
   text-align: center;
 }
 
-.merritt-qol.logging-config fieldset {
-  margin: 0;
-}
-
 .merritt-qol.coin-config .merritt-qol-coin-table {
   width: 100%;
   margin: 0.5rem 0;
@@ -64,6 +60,125 @@
 .merritt-qol.coin-config .merritt-qol-coin-table .controls a.disabled {
   opacity: 0.3;
   pointer-events: none;
+}
+
+.merritt-qol.language-config [data-application-part="form"] {
+  flex: 1;
+  min-height: 0;
+}
+
+.merritt-qol-languages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  min-height: 0;
+}
+
+.merritt-qol-languages .toolbar {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.5rem;
+}
+
+.merritt-qol-languages .toolbar button {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.merritt-qol-languages ol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0 0.5rem 0 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.merritt-qol-languages .merritt-qol-language-list {
+  flex: 1;
+  min-height: 0;
+}
+
+.merritt-qol-languages .views {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.5rem;
+}
+
+.merritt-qol-languages .views button[aria-pressed="true"] {
+  border-color: var(--color-warm-2);
+  font-weight: bold;
+}
+
+.merritt-qol-languages > .hint {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.merritt-qol-languages .merritt-qol-language-packs {
+  flex: 1;
+  min-height: 0;
+}
+
+.merritt-qol-languages .merritt-qol-language-packs li {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--color-border-light-tertiary, #999);
+}
+
+.merritt-qol-languages .merritt-qol-language-packs button {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.merritt-qol-languages .merritt-qol-language-packs button.unavailable {
+  visibility: hidden;
+}
+
+.merritt-qol-languages .name .hint {
+  display: block;
+  margin: 0;
+}
+
+.merritt-qol-languages .merritt-qol-removed-languages {
+  max-height: 14rem;
+  overflow-y: auto;
+}
+
+.merritt-qol-languages .merritt-qol-removed-languages ol {
+  overflow-y: visible;
+}
+
+.merritt-qol-languages li {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.merritt-qol-languages li[hidden] {
+  display: none;
+}
+
+.merritt-qol-languages li :is(input, .name) {
+  flex: 1;
+}
+
+.merritt-qol-languages li select {
+  flex: 0 0 13rem;
+}
+
+.merritt-qol-languages .original {
+  flex: 0 1 auto;
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-12);
+}
+
+.merritt-qol-languages fieldset {
+  flex: 0 0 auto;
+  margin: 0 0 0.5rem;
 }
 
 .pf1.script-editor .merritt-qol-script-hook {
@@ -262,6 +377,67 @@
   margin: 0;
 }
 
+.merritt-qol-token-editor .merritt-qol-looks {
+  grid-column: 1 / -1;
+}
+
+.merritt-qol-looks .number {
+  width: 4rem;
+}
+
+.merritt-qol-looks .rename {
+  text-align: center;
+}
+
+.merritt-qol-looks .merritt-qol-drag-handle {
+  cursor: grab;
+}
+
+.merritt-qol-looks .merritt-qol-look {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: contain;
+  border: 2px solid transparent;
+  border-radius: 4px;
+}
+
+.merritt-qol-looks tr.active .merritt-qol-look {
+  border-color: var(--color-border-highlight, #ff6400);
+}
+
+#token-hud .merritt-qol-looks-palette {
+  display: grid;
+  grid-template-columns: repeat(4, 3rem);
+  gap: 3px;
+  width: max-content;
+  max-height: 16rem;
+  padding: 3px;
+  overflow-y: auto;
+}
+
+#token-hud .merritt-qol-looks-palette .merritt-qol-look {
+  width: 3rem;
+  height: 3rem;
+  max-width: none;
+  margin: 0;
+  object-fit: contain;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+#token-hud .merritt-qol-looks-palette .merritt-qol-look:hover {
+  opacity: 1;
+  border-color: var(--control-hover-border-color);
+}
+
+#token-hud .merritt-qol-looks-palette .merritt-qol-look.active {
+  opacity: 1;
+  border-color: var(--control-active-border-color);
+}
+
 .merritt-qol-token-editor .merritt-qol-token-full {
   grid-column: 1 / -1;
 }
@@ -385,4 +561,67 @@
 
 .pf1.item.sheet .merritt-qol-pick-rows .pick-need-list label {
   flex: 0 0 5rem;
+}
+
+.merritt-qol-presets ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.merritt-qol-presets li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--color-border-light-tertiary, #999);
+}
+
+.merritt-qol-presets li button {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.merritt-qol-presets .preset-name {
+  flex: 1;
+}
+
+.merritt-qol-presets .hint,
+.merritt-qol-setting-picker td .hint {
+  display: block;
+}
+
+.merritt-qol-setting-picker {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.merritt-qol-setting-picker summary {
+  font-weight: bold;
+}
+
+.merritt-qol-setting-picker table {
+  table-layout: fixed;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.merritt-qol-setting-picker th:first-child {
+  width: 2rem;
+}
+
+.merritt-qol-setting-picker .value {
+  overflow-wrap: anywhere;
+}
+
+.pf1.sheet.merritt-qol-hybrid .window-header .pf1.toggle-mode .edit-mode {
+  display: none;
+}
+
+.pf1.sheet.merritt-qol-hybrid .window-header .pf1.toggle-mode .merritt-qol-hybrid-mode {
+  display: initial;
+}
+
+.pf1.sheet .window-header .pf1.toggle-mode.merritt-qol-hybrid-always {
+  display: none;
 }

@@ -1,0 +1,235 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL token list form",
+  ".type": "module",
+  ".description": "Token list in the Token Editor sub-tab: add, edit, reorder, delete and switch. Editing the row in use also changes the token.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/TokenEditor/looks-form.mjs",
+  ".sourceHash": "c18b511ec8ec00ac0027f7bbdc51d22fb52da0aedd643b6a95494f0742c60da4",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./linked.mjs",
+      ".names": [
+        {
+          "local": "pf1Size",
+          "imported": "pf1Size"
+        }
+      ]
+    },
+    {
+      ".from": "./looks.mjs",
+      ".names": [
+        {
+          "local": "activeLook",
+          "imported": "activeLook"
+        },
+        {
+          "local": "currentLook",
+          "imported": "currentLook"
+        },
+        {
+          "local": "looksOf",
+          "imported": "looksOf"
+        },
+        {
+          "local": "saveLooks",
+          "imported": "saveLooks"
+        },
+        {
+          "local": "switchActor",
+          "imported": "switchActor"
+        },
+        {
+          "local": "tokenSource",
+          "imported": "tokenSource"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "templates/token-looks.hbs",
+    "lang/en.json",
+    "styles/merritt-qol.css"
+  ],
+  "DRAG_TYPE": {
+    ".name": "DRAG_TYPE",
+    ".type": "constant",
+    ".description": "Drag data type of a row.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "looksContext": {
+    ".name": "looksContext",
+    ".type": "function",
+    ".description": "Template data.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "{ autoSize, rows }."
+    }
+  },
+  "changeLook": {
+    ".name": "changeLook",
+    ".type": "function",
+    ".description": "Applies an input to a row.",
+    ".descriptionSource": "reviewed",
+    ".line": 22,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "look",
+        ".type": "object",
+        ".description": "Row of the token list."
+      },
+      {
+        ".name": "input",
+        ".type": "HTMLElement",
+        ".description": "Input."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "False when the number is not above zero."
+    }
+  },
+  "saveChange": {
+    ".name": "saveChange",
+    ".type": "function",
+    ".description": "Stores a changed row and switches to it again when it is in use.",
+    ".descriptionSource": "reviewed",
+    ".line": 38,
+    ".access": "module",
+    ".effects": [
+      "Updates the actor and tokens."
+    ],
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      },
+      {
+        ".name": "sheet",
+        ".type": "Application",
+        ".description": "Actor sheet."
+      },
+      {
+        ".name": "id",
+        ".type": "string",
+        ".description": "Row ID."
+      },
+      {
+        ".name": "input",
+        ".type": "HTMLElement",
+        ".description": "Input."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when stored."
+    }
+  },
+  "moveLook": {
+    ".name": "moveLook",
+    ".type": "function",
+    ".description": "Moves a row to another row's place.",
+    ".descriptionSource": "reviewed",
+    ".line": 48,
+    ".access": "module",
+    ".effects": [
+      "Updates the actor."
+    ],
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      },
+      {
+        ".name": "id",
+        ".type": "string",
+        ".description": "Row ID."
+      },
+      {
+        ".name": "targetId",
+        ".type": "string",
+        ".description": "Row ID of the place."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "activateDragging": {
+    ".name": "activateDragging",
+    ".type": "function",
+    ".description": "Wires the row handles.",
+    ".descriptionSource": "reviewed",
+    ".line": 57,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "list",
+        ".type": "HTMLElement",
+        ".description": "List."
+      },
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "activateLooks": {
+    ".name": "activateLooks",
+    ".type": "function",
+    ".description": "Wires the list.",
+    ".descriptionSource": "reviewed",
+    ".line": 78,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "element",
+        ".type": "HTMLElement",
+        ".description": "Tab body."
+      },
+      {
+        ".name": "tab",
+        ".type": "object",
+        ".description": "{ actor, sheet, editable }."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

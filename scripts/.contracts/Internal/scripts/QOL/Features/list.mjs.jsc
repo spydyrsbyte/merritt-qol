@@ -1,0 +1,52 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL feature list",
+  ".type": "module",
+  ".description": "The features that can be turned on or off, in registration order. Archetypes is not one of them; it always loads.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Features/list.mjs",
+  ".sourceHash": "968944d898bb469e1b84a73f7d9abb9c7990cbeecff015c18dc1a5fec55c6e25",
+  ".imports": [],
+  ".relatedSources": [
+    "scripts/QOL/Features/loader.mjs"
+  ],
+  "DISABLED_FEATURES": {
+    ".name": "DISABLED_FEATURES",
+    ".type": "constant",
+    ".description": "Key of the world setting that lists the features turned off.",
+    ".descriptionSource": "reviewed",
+    ".line": 1,
+    ".access": "internal",
+    ".exported": true
+  },
+  "FEATURES": {
+    ".name": "FEATURES",
+    ".type": "constant",
+    ".description": "Each feature's ID, which is also its folder, the register function its main.mjs exports, and the features it needs. ActorOptions follows the tabs that need it, because it collects them when it registers.",
+    ".descriptionSource": "reviewed",
+    ".line": 3,
+    ".access": "internal",
+    ".exported": true
+  },
+  "enabledFeatures": {
+    ".name": "enabledFeatures",
+    ".type": "function",
+    ".description": "Features that are on and whose needed features are on.",
+    ".descriptionSource": "reviewed",
+    ".line": 21,
+    ".access": "internal",
+    ".parameters": [
+      {
+        ".name": "disabled",
+        ".type": "string[]",
+        ".description": "IDs turned off."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Feature entries."
+    },
+    ".exported": true
+  }
+}

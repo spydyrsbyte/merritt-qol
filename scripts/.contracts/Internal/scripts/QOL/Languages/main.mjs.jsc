@@ -1,0 +1,85 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL languages",
+  ".type": "module",
+  ".description": "Registers the language setting and menu, then applies the stored changes to pf1.config.languages during init, before pf1 localizes and sorts that list at i18nInit.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Languages/main.mjs",
+  ".sourceHash": "9ed38266174ec521300c654fd6ff5d10c8758c775ad838608bd60965e1ead392",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "LANGUAGES_MENU",
+          "imported": "LANGUAGES_MENU"
+        },
+        {
+          "local": "LANGUAGES_SETTING",
+          "imported": "LANGUAGES_SETTING"
+        },
+        {
+          "local": "applyLanguages",
+          "imported": "applyLanguages"
+        },
+        {
+          "local": "storedLanguages",
+          "imported": "storedLanguages"
+        },
+        {
+          "local": "removedLanguages",
+          "imported": "removedLanguages"
+        }
+      ]
+    },
+    {
+      ".from": "./known.mjs",
+      ".names": [
+        {
+          "local": "resolveRemovedLanguages",
+          "imported": "resolveRemovedLanguages"
+        }
+      ]
+    },
+    {
+      ".from": "./config.mjs",
+      ".names": [
+        {
+          "local": "LanguageConfig",
+          "imported": "LanguageConfig"
+        }
+      ]
+    }
+  ],
+  "registerLanguages": {
+    ".name": "registerLanguages",
+    ".type": "function",
+    ".description": "init hook. Registers the world setting languages (null when nothing is changed) and its gamemaster-only menu, then applies the stored languages.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".calls": [
+      "game.settings.register",
+      "game.settings.registerMenu",
+      "applyLanguages",
+      "resolveRemovedLanguages",
+      "removedLanguages"
+    ]
+  }
+}

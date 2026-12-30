@@ -6,7 +6,7 @@
   ".descriptionSource": "reviewed",
   ".language": "JavaScript",
   ".source": "scripts/QOL/settings.mjs",
-  ".sourceHash": "7f3649276100f02f8871dd2ccb4ce48ede050783d8500571aca06104367ca38b",
+  ".sourceHash": "a1137769d06d5ca0ab7ce9499540a0cf4f4a906ccd188dbafcb14ec7d522ea2b",
   ".imports": [],
   "MODULE_ID": {
     ".name": "MODULE_ID",
@@ -130,7 +130,7 @@
     ".type": "constant",
     ".description": "Health log audience choices.",
     ".valueType": "string[]",
-    ".initialExpression": "[\"everyone\", \"owners\", \"gm\"]",
+    ".initialExpression": "[\"everyone\", \"hiddenNpcs\", \"owners\", \"gm\"]",
     ".line": 14,
     ".access": "internal"
   },

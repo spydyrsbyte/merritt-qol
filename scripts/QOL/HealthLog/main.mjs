@@ -1,7 +1,8 @@
 import {
   HEALTH_LOG_ACTORS, HEALTH_LOG_AUDIENCE, HEALTH_LOG_BOLD, HEALTH_LOG_DAMAGE_COLOR, HEALTH_LOG_DETAIL, HEALTH_LOG_FONT,
-  HEALTH_LOG_FONT_SIZE, HEALTH_LOG_HEALING_COLOR, HEALTH_LOG_ITALIC, HEALTH_LOG_TEXT_COLOR, MODULE_ID, setting
+  HEALTH_LOG_FONT_SIZE, HEALTH_LOG_HEALING_COLOR, HEALTH_LOG_ITALIC, HEALTH_LOG_TEXT_COLOR, MODULE_ID, registerSettings, setting
 } from "../settings.mjs";
+import { registerLoggingMenu } from "../Logging/config.mjs";
 
 const BEFORE_KEY = "merrittQolHealthBefore";
 const HARM_FLAG = "healthLog";
@@ -12,6 +13,8 @@ const HARM_SIGN = { hp: -1, temp: -1, nonlethal: 1 };
 const ACTOR_TYPES = { characters: "character", npcs: "npc" };
 
 export function registerHealthLog() {
+  registerSettings();
+  registerLoggingMenu();
   Hooks.on("preUpdateActor", (actor, changes, options) => recordBefore(actor, options));
   Hooks.on("preUpdateActorDelta", (delta, changes, options) => recordBefore(delta.syntheticActor, options));
   Hooks.on("updateActor", onUpdateActor);
@@ -84,9 +87,13 @@ function messageContent(actor, harm) {
   return `<div class="merritt-qol-health-log">${name} ${text}</div>`;
 }
 
+function knownToPlayers(actor) {
+  return game.users.some((user) => !user.isGM && actor.testUserPermission(user, "LIMITED"));
+}
+
 function recipients(actor) {
   const audience = setting(HEALTH_LOG_AUDIENCE);
-  if (audience === "everyone") return [];
+  if (audience === "everyone" || (audience === "hiddenNpcs" && knownToPlayers(actor))) return [];
   return game.users
     .filter((user) => user.isGM || (audience === "owners" && actor.testUserPermission(user, "OWNER")))
     .map((user) => user.id);

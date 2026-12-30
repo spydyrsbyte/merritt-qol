@@ -1,0 +1,196 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL personal settings data",
+  ".type": "module",
+  ".description": "Personal settings are the client and user settings. A player's own go to a file on their computer and are never stored on the server. The server holds one set per world, the world setting playerDefaults, which the GM chooses for new players.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Personal/data.mjs",
+  ".sourceHash": "f7208cc806d4862e981a70371e1e962afafcdfac78e33c10aae87297d8dc9c40",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "../Presets/data.mjs",
+      ".names": [
+        {
+          "local": "PERSONAL_SCOPES",
+          "imported": "PERSONAL_SCOPES"
+        },
+        {
+          "local": "canStore",
+          "imported": "canStore"
+        },
+        {
+          "local": "changedSettings",
+          "imported": "changedSettings"
+        },
+        {
+          "local": "currentValue",
+          "imported": "currentValue"
+        },
+        {
+          "local": "settingNote",
+          "imported": "settingNote"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/Presets/data.mjs",
+    "lang/en.json"
+  ],
+  "DEFAULTS_SETTING": {
+    ".name": "DEFAULTS_SETTING",
+    ".type": "constant",
+    ".description": "World setting with the new players' settings.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "internal",
+    ".exported": true
+  },
+  "FORMAT": {
+    ".name": "FORMAT",
+    ".type": "constant",
+    ".description": "Format number of the file.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module"
+  },
+  "KIND": {
+    ".name": "KIND",
+    ".type": "constant",
+    ".description": "Kind written in the file.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module"
+  },
+  "OWN": {
+    ".name": "OWN",
+    ".type": "constant",
+    ".description": "Pattern of settings each person usually sets alone.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module"
+  },
+  "playerDefaults": {
+    ".name": "playerDefaults",
+    ".type": "function",
+    ".description": "Settings new players start with.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "object[]",
+      ".description": "{ key, value } rows."
+    }
+  },
+  "savePlayerDefaults": {
+    ".name": "savePlayerDefaults",
+    ".type": "function",
+    ".description": "Stores the settings new players start with; no rows clears them.",
+    ".descriptionSource": "reviewed",
+    ".line": 13,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Changes a setting."
+    ],
+    ".parameters": [
+      {
+        ".name": "rows",
+        ".type": "object[]",
+        ".description": "Rows."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<any>",
+      ".description": "Resolves when saved."
+    }
+  },
+  "personalRows": {
+    ".name": "personalRows",
+    ".type": "function",
+    ".description": "The user's personal settings that differ from their default.",
+    ".descriptionSource": "reviewed",
+    ".line": 18,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Rows."
+    }
+  },
+  "playerRows": {
+    ".name": "playerRows",
+    ".type": "function",
+    ".description": "Personal rows for the GM's choice, ticked as chosen before; without an earlier choice, rows with a note start unticked.",
+    ".descriptionSource": "reviewed",
+    ".line": 22,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Rows."
+    }
+  },
+  "savePersonalFile": {
+    ".name": "savePersonalFile",
+    ".type": "function",
+    ".description": "Downloads the chosen rows and every setting still at its default, so loading the file restores both.",
+    ".descriptionSource": "reviewed",
+    ".line": 30,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Starts a download."
+    ],
+    ".parameters": [
+      {
+        ".name": "rows",
+        ".type": "object[]",
+        ".description": "Rows."
+      },
+      {
+        ".name": "chosen",
+        ".type": "object[]",
+        ".description": "Ticked rows."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "readPersonalFile": {
+    ".name": "readPersonalFile",
+    ".type": "function",
+    ".description": "Reads a personal settings file; throws for any other file.",
+    ".descriptionSource": "reviewed",
+    ".line": 40,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "file",
+        ".type": "File",
+        ".description": "File."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<object>",
+      ".description": "File data."
+    }
+  }
+}

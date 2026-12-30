@@ -1,0 +1,77 @@
+{{#*inline "removedRow"}}
+<li class="removed" data-id="{{id}}">
+  <div class="name">
+    <span>{{name}}</span>
+    {{#if speakers}}<span class="hint">{{speakers}}</span>{{/if}}
+  </div>
+  <select>
+    <option value="keep" {{#if keep}}selected{{/if}}>{{localize "MERRITT_QOL.Languages.Outcome.Keep"}}</option>
+    <option value="forget" {{#if forget}}selected{{/if}}>{{localize "MERRITT_QOL.Languages.Outcome.Forget"}}</option>
+    {{#each replacements}}
+    <option value="replace:{{id}}" {{#if selected}}selected{{/if}}>{{localize "MERRITT_QOL.Languages.Outcome.Replace" name=name}}</option>
+    {{/each}}
+  </select>
+  <a data-action="restoreLanguage" data-tooltip="MERRITT_QOL.Languages.Restore"><i class="fa-solid fa-rotate-left fa-fw" inert></i></a>
+</li>
+{{/inline}}
+<section class="merritt-qol-languages">
+  <nav class="views">
+    {{#each views}}
+    <button type="button" data-action="showView" data-view="{{id}}" {{#if active}}aria-pressed="true"{{/if}}>{{localize label}}</button>
+    {{/each}}
+  </nav>
+  {{#if showPacks}}
+  <div class="toolbar">
+    <input type="text" name="packName" placeholder="{{localize "MERRITT_QOL.Languages.Packs.Name"}}">
+    <button type="button" data-action="savePack"><i class="fa-solid fa-floppy-disk" inert></i> {{localize "MERRITT_QOL.Languages.Packs.Save"}}</button>
+    <button type="button" data-action="uploadPack"><i class="fa-solid fa-upload" inert></i> {{localize "MERRITT_QOL.Languages.Packs.Upload"}}</button>
+    <input type="file" accept=".json" hidden>
+  </div>
+  <ol class="merritt-qol-language-packs">
+    {{#each packs}}
+    <li data-pack="{{index}}">
+      <div class="name">
+        <strong>{{name}}</strong>
+        <span class="hint">{{details}}</span>
+      </div>
+      <button type="button" data-action="useAsDefault" data-tooltip="MERRITT_QOL.Languages.Packs.UseHint">{{localize "MERRITT_QOL.Languages.Packs.Use"}}</button>
+      <button type="button" data-action="addFromPack" data-tooltip="MERRITT_QOL.Languages.Packs.AddHint">{{localize "MERRITT_QOL.Languages.Packs.Add"}}</button>
+      <button type="button" class="icon fa-solid fa-download" data-action="downloadPack" data-tooltip aria-label="{{localize "MERRITT_QOL.Languages.Packs.Download"}}"></button>
+      <button type="button" class="icon fa-solid fa-trash {{#unless own}}unavailable{{/unless}}" data-action="deletePack" data-tooltip aria-label="{{localize "MERRITT_QOL.Languages.Packs.Delete"}}" {{#unless own}}disabled{{/unless}}></button>
+    </li>
+    {{/each}}
+  </ol>
+  {{else}}
+  <div class="toolbar">
+    <input type="search" value="{{search}}" placeholder="{{localize "MERRITT_QOL.Languages.Search"}}">
+    <button type="button" data-action="addLanguage"><i class="fa-solid fa-plus" inert></i> {{localize "MERRITT_QOL.Languages.Add"}}</button>
+  </div>
+  <p class="hint">{{localize "MERRITT_QOL.Languages.Default" name=baseName}}</p>
+  <ol class="merritt-qol-language-list">
+    {{#each languages}}
+    <li class="language" data-id="{{id}}">
+      <input type="text" value="{{name}}" aria-label="{{localize "MERRITT_QOL.Languages.Name"}}">
+      {{#if original}}<span class="original">{{original}}</span>{{/if}}
+      <a data-action="removeLanguage" data-tooltip="MERRITT_QOL.Languages.Remove"><i class="fa-solid fa-trash fa-fw" inert></i></a>
+    </li>
+    {{/each}}
+  </ol>
+  {{#if (or known.length unknown.length)}}
+  <fieldset>
+    <legend>{{localize "MERRITT_QOL.Languages.Removed"}}</legend>
+    <div class="merritt-qol-removed-languages">
+      {{#if known.length}}
+      <p class="hint">{{localize "MERRITT_QOL.Languages.RemovedHint"}}</p>
+      <ol>{{#each known}}{{> removedRow}}{{/each}}</ol>
+      {{/if}}
+      {{#if unknown.length}}
+      <details {{#unless known.length}}open{{/unless}}>
+        <summary>{{localize "MERRITT_QOL.Languages.NobodyKnows" count=unknown.length}}</summary>
+        <ol>{{#each unknown}}{{> removedRow}}{{/each}}</ol>
+      </details>
+      {{/if}}
+    </div>
+  </fieldset>
+  {{/if}}
+  {{/if}}
+</section>

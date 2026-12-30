@@ -1,0 +1,380 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL token list",
+  ".type": "module",
+  ".description": "The list of tokens an actor can switch between and the switch itself. The list is the actor flag tokenLooks: { id, name, rename, src, width, height, scaleX, scaleY }; unlinked tokens use the list of their base actor. The flag tokenLook on the token and prototype holds the chosen row and, while a row's name is in use, the token's own name. Linked tokens switch the prototype and all linked tokens; an unlinked token switches alone.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/TokenEditor/looks.mjs",
+  ".sourceHash": "7af1f37d0261e180ed60aaaea32e20e5d3216a76f1bf141a0c3bb36d4e233606",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./linked.mjs",
+      ".names": [
+        {
+          "local": "PROTOTYPE",
+          "imported": "PROTOTYPE"
+        },
+        {
+          "local": "PUSHED",
+          "imported": "PUSHED"
+        },
+        {
+          "local": "fitToToken",
+          "imported": "fitToToken"
+        },
+        {
+          "local": "pf1Size",
+          "imported": "pf1Size"
+        },
+        {
+          "local": "pushToLinked",
+          "imported": "pushToLinked"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/TokenEditor/linked.mjs"
+  ],
+  "LOOKS_FLAG": {
+    ".name": "LOOKS_FLAG",
+    ".type": "constant",
+    ".description": "Actor flag of the list.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "LOOK_FLAG": {
+    ".name": "LOOK_FLAG",
+    ".type": "constant",
+    ".description": "Token flag of the chosen row.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "SCALE_KEYS": {
+    ".name": "SCALE_KEYS",
+    ".type": "constant",
+    ".description": "Texture scale keys.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module",
+    ".valueType": "string[]"
+  },
+  "looksOwner": {
+    ".name": "looksOwner",
+    ".type": "function",
+    ".description": "Actor that stores the list: the base actor of an unlinked token.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "Actor",
+      ".description": "Actor."
+    }
+  },
+  "looksOf": {
+    ".name": "looksOf",
+    ".type": "function",
+    ".description": "Copy of the actor's list.",
+    ".descriptionSource": "reviewed",
+    ".line": 12,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Rows."
+    }
+  },
+  "saveLooks": {
+    ".name": "saveLooks",
+    ".type": "function",
+    ".description": "Stores the list.",
+    ".descriptionSource": "reviewed",
+    ".line": 16,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Updates the actor."
+    ],
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      },
+      {
+        ".name": "looks",
+        ".type": "object[]",
+        ".description": "Rows."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<Actor>",
+      ".description": "Updated actor."
+    }
+  },
+  "tokenSource": {
+    ".name": "tokenSource",
+    ".type": "function",
+    ".description": "Source data of the unlinked token or of the prototype token.",
+    ".descriptionSource": "reviewed",
+    ".line": 20,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Source data."
+    }
+  },
+  "storedLook": {
+    ".name": "storedLook",
+    ".type": "function",
+    ".description": "Stored tokenLook flag.",
+    ".descriptionSource": "reviewed",
+    ".line": 24,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "source",
+        ".type": "object",
+        ".description": "Source data of a token or prototype token."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "{ id, givenName, ownName } or an empty object."
+    }
+  },
+  "activeLook": {
+    ".name": "activeLook",
+    ".type": "function",
+    ".description": "Row in use: the chosen row while its image is shown, otherwise the first row with the image.",
+    ".descriptionSource": "reviewed",
+    ".line": 28,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "looks",
+        ".type": "object[]",
+        ".description": "Rows."
+      },
+      {
+        ".name": "source",
+        ".type": "object",
+        ".description": "Source data of a token or prototype token."
+      }
+    ],
+    ".return": {
+      ".type": "object|null",
+      ".description": "Row or null."
+    }
+  },
+  "currentLook": {
+    ".name": "currentLook",
+    ".type": "function",
+    ".description": "New row from the current token, without the creature's token scale.",
+    ".descriptionSource": "reviewed",
+    ".line": 34,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Row."
+    }
+  },
+  "lookChanges": {
+    ".name": "lookChanges",
+    ".type": "function",
+    ".description": "Changes that show a row. Name changes are included when the row renames or the previous row's name is in use.",
+    ".descriptionSource": "reviewed",
+    ".line": 50,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "source",
+        ".type": "object",
+        ".description": "Source data of a token or prototype token."
+      },
+      {
+        ".name": "look",
+        ".type": "object",
+        ".description": "Row of the token list."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "Changes by path."
+    }
+  },
+  "switchActor": {
+    ".name": "switchActor",
+    ".type": "function",
+    ".description": "Switches the prototype token and the linked tokens, or the unlinked token of a synthetic actor. Turns off a wildcard image.",
+    ".descriptionSource": "reviewed",
+    ".line": 67,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Updates the actor and tokens."
+    ],
+    ".parameters": [
+      {
+        ".name": "actor",
+        ".type": "Actor",
+        ".description": "Actor."
+      },
+      {
+        ".name": "look",
+        ".type": "object",
+        ".description": "Row of the token list."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when switched."
+    }
+  },
+  "switchToken": {
+    ".name": "switchToken",
+    ".type": "function",
+    ".description": "Switches a placed token; a linked one switches its actor.",
+    ".descriptionSource": "reviewed",
+    ".line": 77,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Updates the token, or the actor and tokens."
+    ],
+    ".parameters": [
+      {
+        ".name": "token",
+        ".type": "TokenDocument",
+        ".description": "Token."
+      },
+      {
+        ".name": "look",
+        ".type": "object",
+        ".description": "Row of the token list."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when switched."
+    }
+  },
+  "isAutoScale": {
+    ".name": "isAutoScale",
+    ".type": "function",
+    ".description": "Whether a texture change is the scale pf1 derives from the prototype and the creature's size.",
+    ".descriptionSource": "reviewed",
+    ".line": 82,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "token",
+        ".type": "TokenDocument",
+        ".description": "Token."
+      },
+      {
+        ".name": "texture",
+        ".type": "object",
+        ".description": "Texture changes."
+      },
+      {
+        ".name": "size",
+        ".type": "object",
+        ".description": "pf1 token size."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "True for pf1's own scale."
+    }
+  },
+  "keepLookScale": {
+    ".name": "keepLookScale",
+    ".type": "function",
+    ".description": "preUpdateToken handler: when pf1 resizes an unlinked token, uses the scale of its row instead of the prototype's.",
+    ".descriptionSource": "reviewed",
+    ".line": 87,
+    ".access": "module",
+    ".effects": [
+      "Changes the pending update."
+    ],
+    ".parameters": [
+      {
+        ".name": "token",
+        ".type": "TokenDocument",
+        ".description": "Token."
+      },
+      {
+        ".name": "changes",
+        ".type": "object",
+        ".description": "Changes by path."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "registerLookScale": {
+    ".name": "registerLookScale",
+    ".type": "function",
+    ".description": "Registers the preUpdateToken hook.",
+    ".descriptionSource": "reviewed",
+    ".line": 96,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Registers a hook."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL hybrid sheets",
+  ".type": "module",
+  ".description": "Registers the personal Hybrid choice and loads the sheet changes the first time the choice is not off.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/HybridSheet/main.mjs",
+  ".sourceHash": "34a8d696a9767d1ca2bc8d98026c3ad63874fbcc0de52b87c71766dd5703b5a1",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./config.mjs",
+      ".names": [
+        {
+          "local": "HYBRID_SETTING",
+          "imported": "HYBRID_SETTING"
+        },
+        {
+          "local": "HybridSheetConfig",
+          "imported": "HybridSheetConfig"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/HybridSheet/sheet.mjs",
+    "lang/en.json"
+  ],
+  "LANG": {
+    ".name": "LANG",
+    ".type": "constant",
+    ".description": "Language key prefix.",
+    ".descriptionSource": "reviewed",
+    ".line": 4,
+    ".access": "module"
+  },
+  "MENU": {
+    ".name": "MENU",
+    ".type": "constant",
+    ".description": "Settings menu key.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module"
+  },
+  "CHOICES": {
+    ".name": "CHOICES",
+    ".type": "constant",
+    ".description": "Setting choices.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module"
+  },
+  "sheets": {
+    ".name": "sheets",
+    ".type": "variable",
+    ".description": "The loaded sheet module, or null while nothing has needed it.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module"
+  },
+  "applyChoice": {
+    ".name": "applyChoice",
+    ".type": "function",
+    ".description": "Loads the sheet module when needed and passes it the current choice.",
+    ".descriptionSource": "reviewed",
+    ".line": 10,
+    ".access": "module",
+    ".parameters": [],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when applied."
+    },
+    ".async": true
+  },
+  "onChoiceChanged": {
+    ".name": "onChoiceChanged",
+    ".type": "function",
+    ".description": "Applies the new choice and renders open actor sheets again.",
+    ".descriptionSource": "reviewed",
+    ".line": 17,
+    ".access": "module",
+    ".parameters": [],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when applied."
+    },
+    ".async": true
+  },
+  "registerHybridSheet": {
+    ".name": "registerHybridSheet",
+    ".type": "function",
+    ".description": "Registers the setting and its menu and applies the choice. Must run during init.",
+    ".descriptionSource": "reviewed",
+    ".line": 22,
+    ".access": "internal",
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".exported": true,
+    ".effects": [
+      "Registers a setting and a menu."
+    ]
+  }
+}

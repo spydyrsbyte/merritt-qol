@@ -1,0 +1,19 @@
+<section class="merritt-qol-presets">
+  {{#if rows.length}}
+  <ol>
+    {{#each rows}}
+    <li data-preset="{{id}}">
+      <div class="preset-name">
+        <strong>{{name}}</strong>
+        <span class="hint">{{details}}</span>
+      </div>
+      <button type="button" data-action="loadPreset"><i class="fa-solid fa-play" inert></i> {{localize "MERRITT_QOL.Presets.Load"}}</button>
+      <button type="button" class="icon fa-solid fa-file-export" data-action="exportPreset" data-tooltip aria-label="{{localize "MERRITT_QOL.Presets.Export"}}"></button>
+      <button type="button" class="icon fa-solid fa-trash" data-action="deletePreset" data-tooltip aria-label="{{localize "MERRITT_QOL.Presets.Delete"}}"></button>
+    </li>
+    {{/each}}
+  </ol>
+  {{else}}
+  <p class="hint">{{localize "MERRITT_QOL.Presets.None"}}</p>
+  {{/if}}
+</section>

@@ -7,7 +7,7 @@
     {
       ".name": "merritt-qol",
       ".type": "module",
-      ".description": "Foundry module entry point: settings, Logging menu, health log, coin editor, feature scripts, archetypes, Character Setup, Summary, Item Editor, Token Editor and actor options registration.",
+      ".description": "Foundry module entry point: loads the features that are on and registers them.",
       ".source": "scripts/merritt-qol.js",
       ".contract": "scripts/.contracts/Internal/scripts/merritt-qol.js.jsc"
     },
@@ -59,6 +59,48 @@
       ".description": "Converts removed coins on existing documents.",
       ".source": "scripts/QOL/Coins/holdings.mjs",
       ".contract": "scripts/.contracts/Internal/scripts/QOL/Coins/holdings.mjs.jsc"
+    },
+    {
+      ".name": "QOL languages",
+      ".type": "module",
+      ".description": "Language setting, menu and applying languages to pf1.",
+      ".source": "scripts/QOL/Languages/main.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Languages/main.mjs.jsc"
+    },
+    {
+      ".name": "QOL language data",
+      ".type": "module",
+      ".description": "Stored language changes, keys and validation.",
+      ".source": "scripts/QOL/Languages/data.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Languages/data.mjs.jsc"
+    },
+    {
+      ".name": "QOL removed languages",
+      ".type": "module",
+      ".description": "What characters and items know once a language is removed.",
+      ".source": "scripts/QOL/Languages/known.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Languages/known.mjs.jsc"
+    },
+    {
+      ".name": "QOL language packs",
+      ".type": "module",
+      ".description": "Language pack file and module packs.",
+      ".source": "scripts/QOL/Languages/packs.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Languages/packs.mjs.jsc"
+    },
+    {
+      ".name": "QOL language speakers",
+      ".type": "module",
+      ".description": "Which characters know each language.",
+      ".source": "scripts/QOL/Languages/speakers.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Languages/speakers.mjs.jsc"
+    },
+    {
+      ".name": "QOL language editor",
+      ".type": "module",
+      ".description": "Languages settings window.",
+      ".source": "scripts/QOL/Languages/config.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Languages/config.mjs.jsc"
     },
     {
       ".name": "QOL feature scripts",
@@ -164,6 +206,41 @@
       ".description": "Token Editor sub-tab of the actor gear tab.",
       ".source": "scripts/QOL/TokenEditor/main.mjs",
       ".contract": "scripts/.contracts/Internal/scripts/QOL/TokenEditor/main.mjs.jsc"
+    },
+    {
+      ".name": "QOL hotkeys",
+      ".type": "module",
+      ".description": "Shared registration of the module's hotkeys.",
+      ".source": "scripts/QOL/Hotkeys/registry.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Hotkeys/registry.mjs.jsc"
+    },
+    {
+      ".name": "QOL linked tokens",
+      ".type": "module",
+      ".description": "Copies every change of an actor's prototype token to the placed tokens linked to the actor, in all scenes.",
+      ".source": "scripts/QOL/TokenEditor/linked.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/TokenEditor/linked.mjs.jsc"
+    },
+    {
+      ".name": "QOL token list",
+      ".type": "module",
+      ".description": "The list of tokens an actor can switch between and the switch itself.",
+      ".source": "scripts/QOL/TokenEditor/looks.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/TokenEditor/looks.mjs.jsc"
+    },
+    {
+      ".name": "QOL token list form",
+      ".type": "module",
+      ".description": "Token list in the Token Editor sub-tab: add, edit, reorder, delete and switch.",
+      ".source": "scripts/QOL/TokenEditor/looks-form.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/TokenEditor/looks-form.mjs.jsc"
+    },
+    {
+      ".name": "QOL token switching",
+      ".type": "module",
+      ".description": "Token HUD palette with the actor's token list, and the unbound Switch to Next Token hotkey for the selected tokens.",
+      ".source": "scripts/QOL/TokenEditor/switching.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/TokenEditor/switching.mjs.jsc"
     },
     {
       ".name": "QOL archetypes",
@@ -297,6 +374,118 @@
       ".description": "Requirements of an option on the Supplements tab of the item sheet.",
       ".source": "scripts/QOL/Picks/needs-form.mjs",
       ".contract": "scripts/.contracts/Internal/scripts/QOL/Picks/needs-form.mjs.jsc"
+    },
+    {
+      ".name": "QOL preset storage",
+      ".type": "module",
+      ".description": "Reads and writes the preset list.",
+      ".source": "scripts/QOL/Presets/storage.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Presets/storage.mjs.jsc"
+    },
+    {
+      ".name": "QOL preset data",
+      ".type": "module",
+      ".description": "Reads the world and user settings, compares them with their defaults and builds presets: { id, name, created, world, system, modules, settings, folders }.",
+      ".source": "scripts/QOL/Presets/data.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Presets/data.mjs.jsc"
+    },
+    {
+      ".name": "QOL preset loading",
+      ".type": "module",
+      ".description": "Loads a preset in two steps, because a module's settings exist only while it is on: the module list and a reload, then the settings and a reload.",
+      ".source": "scripts/QOL/Presets/apply.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Presets/apply.mjs.jsc"
+    },
+    {
+      ".name": "QOL preset setting windows",
+      ".type": "module",
+      ".description": "Windows that list settings with checkboxes, grouped by package: PresetSave shows default and current values, PresetReview shows current and preset values.",
+      ".source": "scripts/QOL/Presets/picker.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Presets/picker.mjs.jsc"
+    },
+    {
+      ".name": "QOL setup presets",
+      ".type": "module",
+      ".description": "Setup Presets menu for GMs: save, load, export, import and delete presets.",
+      ".source": "scripts/QOL/Presets/main.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Presets/main.mjs.jsc"
+    },
+    {
+      ".name": "QOL personal settings data",
+      ".type": "module",
+      ".description": "Personal settings are the client and user settings.",
+      ".source": "scripts/QOL/Personal/data.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Personal/data.mjs.jsc"
+    },
+    {
+      ".name": "QOL personal settings windows",
+      ".type": "module",
+      ".description": "Personal Settings window: save to and load from a file for everyone, and the new players' settings for GMs.",
+      ".source": "scripts/QOL/Personal/windows.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Personal/windows.mjs.jsc"
+    },
+    {
+      ".name": "QOL personal settings",
+      ".type": "module",
+      ".description": "Registers personal settings and gives a player the world's starting settings the first time they join.",
+      ".source": "scripts/QOL/Personal/main.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Personal/main.mjs.jsc"
+    },
+    {
+      ".name": "QOL pointer assist",
+      ".type": "module",
+      ".description": "Hotkeys to ping or pull views to the pointer.",
+      ".source": "scripts/QOL/PointerAssist/main.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/PointerAssist/main.mjs.jsc"
+    },
+    {
+      ".name": "QOL pointer assist settings",
+      ".type": "module",
+      ".description": "Pointer Assist settings window.",
+      ".source": "scripts/QOL/PointerAssist/config.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/PointerAssist/config.mjs.jsc"
+    },
+    {
+      ".name": "QOL feature list",
+      ".type": "module",
+      ".description": "Features that can be turned on or off.",
+      ".source": "scripts/QOL/Features/list.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Features/list.mjs.jsc"
+    },
+    {
+      ".name": "QOL feature loader",
+      ".type": "module",
+      ".description": "Loads the features that are on.",
+      ".source": "scripts/QOL/Features/loader.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Features/loader.mjs.jsc"
+    },
+    {
+      ".name": "QOL features window",
+      ".type": "module",
+      ".description": "Setting and window that turn features on or off.",
+      ".source": "scripts/QOL/Features/config.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/Features/config.mjs.jsc"
+    },
+    {
+      ".name": "QOL hybrid sheet settings",
+      ".type": "module",
+      ".description": "Hybrid Sheets settings window.",
+      ".source": "scripts/QOL/HybridSheet/config.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/HybridSheet/config.mjs.jsc"
+    },
+    {
+      ".name": "QOL hybrid sheets",
+      ".type": "module",
+      ".description": "Hybrid choice and loading.",
+      ".source": "scripts/QOL/HybridSheet/main.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/HybridSheet/main.mjs.jsc"
+    },
+    {
+      ".name": "QOL hybrid sheet mode",
+      ".type": "module",
+      ".description": "Play and Edit at once on actor sheets.",
+      ".source": "scripts/QOL/HybridSheet/sheet.mjs",
+      ".contract": "scripts/.contracts/Internal/scripts/QOL/HybridSheet/sheet.mjs.jsc"
     }
   ]
 }

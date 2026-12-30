@@ -11,7 +11,7 @@ export const HEALTH_LOG_FONT_SIZE = "healthLogFontSize";
 export const HEALTH_LOG_BOLD = "healthLogBold";
 export const HEALTH_LOG_ITALIC = "healthLogItalic";
 export const HEALTH_LOG_DETAILS = ["off", "summary", "detailed"];
-export const HEALTH_LOG_AUDIENCES = ["everyone", "owners", "gm"];
+export const HEALTH_LOG_AUDIENCES = ["everyone", "hiddenNpcs", "owners", "gm"];
 export const HEALTH_LOG_ACTOR_TYPES = ["all", "characters", "npcs"];
 
 export const LOGGING_SETTINGS = [

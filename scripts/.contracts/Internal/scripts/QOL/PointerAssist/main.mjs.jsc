@@ -1,0 +1,169 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL pointer assist",
+  ".type": "module",
+  ".description": "Unbound hotkeys that ping the place under the pointer or pull every view on the scene to it. A world setting for each holds the lowest role allowed; the sender and every receiver check it. Foundry's own long-press ping is unchanged.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/PointerAssist/main.mjs",
+  ".sourceHash": "72dc9095de974596f4085cd166d35df5734c0812c4d6ffe1de23a2c999eb6760",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "../Hotkeys/registry.mjs",
+      ".names": [
+        {
+          "local": "registerHotkey",
+          "imported": "registerHotkey"
+        }
+      ]
+    },
+    {
+      ".from": "./config.mjs",
+      ".names": [
+        {
+          "local": "POINTER_ROLES",
+          "imported": "POINTER_ROLES"
+        },
+        {
+          "local": "PointerAssistConfig",
+          "imported": "PointerAssistConfig"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/Hotkeys/registry.mjs",
+    "lang/en.json"
+  ],
+  "LANG": {
+    ".name": "LANG",
+    ".type": "constant",
+    ".description": "Language key prefix.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module"
+  },
+  "MARKER": {
+    ".name": "MARKER",
+    ".type": "constant",
+    ".description": "Ping option that marks a Pointer Assist ping.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module"
+  },
+  "ACTIONS": {
+    ".name": "ACTIONS",
+    ".type": "constant",
+    ".description": "Setting, hotkey, label, default role and ping style of each action.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module"
+  },
+  "ROLE_LABELS": {
+    ".name": "ROLE_LABELS",
+    ".type": "constant",
+    ".description": "Language keys by role.",
+    ".descriptionSource": "reviewed",
+    ".line": 12,
+    ".access": "module"
+  },
+  "mayPoint": {
+    ".name": "mayPoint",
+    ".type": "function",
+    ".description": "Whether the user's role allows the action.",
+    ".descriptionSource": "reviewed",
+    ".line": 14,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "user",
+        ".type": "User",
+        ".description": "User who points."
+      },
+      {
+        ".name": "action",
+        ".type": "string",
+        ".description": "ping or pull."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "True when allowed."
+    }
+  },
+  "point": {
+    ".name": "point",
+    ".type": "function",
+    ".description": "Hotkey handler: sends the ping from the pointer position, or warns when the role is too low.",
+    ".descriptionSource": "reviewed",
+    ".line": 18,
+    ".access": "module",
+    ".effects": [
+      "Broadcasts a ping."
+    ],
+    ".parameters": [
+      {
+        ".name": "action",
+        ".type": "string",
+        ".description": "ping or pull."
+      }
+    ],
+    ".return": {
+      ".type": "boolean",
+      ".description": "Whether the key was used."
+    }
+  },
+  "pointerControls": {
+    ".name": "pointerControls",
+    ".type": "function",
+    ".description": "Controls layer that checks the sender's role and also pans for allowed senders who are not GMs, which Foundry ignores.",
+    ".descriptionSource": "reviewed",
+    ".line": 29,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "ControlsLayer",
+        ".type": "Function",
+        ".description": "Configured controls layer class."
+      }
+    ],
+    ".return": {
+      ".type": "Function",
+      ".description": "Class."
+    }
+  },
+  "registerPointerAssist": {
+    ".name": "registerPointerAssist",
+    ".type": "function",
+    ".description": "Registers the settings, their menu and the hotkeys and replaces the controls layer class. Must run during init.",
+    ".descriptionSource": "reviewed",
+    ".line": 43,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Changes CONFIG.Canvas.layers.controls."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "MENU": {
+    ".name": "MENU",
+    ".type": "constant",
+    ".description": "Settings menu key.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module"
+  }
+}

@@ -2,66 +2,12 @@
   ".schemaVersion": 1,
   ".name": "merritt-qol",
   ".type": "module",
-  ".description": "Registers the settings, the Logging menu, the health log hooks, the coin editor, the feature script engine, the archetype Item type, the Character Setup, Summary, Item Editor and Token Editor sub-tabs (in that order, which is the default tab order) and the actor options tab during Foundry's init hook. The sub-tabs register before the actor options tab calls its registration hook.",
+  ".description": "Entry point. Arranges for the features that are on to be loaded before init, then registers the Features menu, Archetypes and the loaded features during init. Archetypes always loads and cannot be turned off.",
   ".descriptionSource": "reviewed",
   ".language": "JavaScript",
   ".source": "scripts/merritt-qol.js",
-  ".sourceHash": "4f4060e504861ea831a0433b1ee2cc71e24fc5173798bc4ce082ddbd7087e429",
+  ".sourceHash": "4d9bb5bf7f4f3b755e46ba9f9af5badebdc2d561db101869e9f564ce6468f5e6",
   ".imports": [
-    {
-      ".from": "./QOL/settings.mjs",
-      ".names": [
-        {
-          "local": "registerSettings",
-          "imported": "registerSettings"
-        }
-      ]
-    },
-    {
-      ".from": "./QOL/Logging/config.mjs",
-      ".names": [
-        {
-          "local": "registerLoggingMenu",
-          "imported": "registerLoggingMenu"
-        }
-      ]
-    },
-    {
-      ".from": "./QOL/DamageParts/main.mjs",
-      ".names": [
-        {
-          "local": "registerDamageParts",
-          "imported": "registerDamageParts"
-        }
-      ]
-    },
-    {
-      ".from": "./QOL/HealthLog/main.mjs",
-      ".names": [
-        {
-          "local": "registerHealthLog",
-          "imported": "registerHealthLog"
-        }
-      ]
-    },
-    {
-      ".from": "./QOL/Coins/main.mjs",
-      ".names": [
-        {
-          "local": "registerCoins",
-          "imported": "registerCoins"
-        }
-      ]
-    },
-    {
-      ".from": "./QOL/Scripts/main.mjs",
-      ".names": [
-        {
-          "local": "registerScripts",
-          "imported": "registerScripts"
-        }
-      ]
-    },
     {
       ".from": "./QOL/Archetypes/main.mjs",
       ".names": [
@@ -72,56 +18,24 @@
       ]
     },
     {
-      ".from": "./QOL/Picks/main.mjs",
+      ".from": "./QOL/Features/config.mjs",
       ".names": [
         {
-          "local": "registerPicks",
-          "imported": "registerPicks"
+          "local": "registerFeaturesMenu",
+          "imported": "registerFeaturesMenu"
         }
       ]
     },
     {
-      ".from": "./QOL/CharacterSetup/main.mjs",
+      ".from": "./QOL/Features/loader.mjs",
       ".names": [
         {
-          "local": "registerCharacterSetup",
-          "imported": "registerCharacterSetup"
-        }
-      ]
-    },
-    {
-      ".from": "./QOL/Summary/main.mjs",
-      ".names": [
+          "local": "loadFeaturesBeforeInit",
+          "imported": "loadFeaturesBeforeInit"
+        },
         {
-          "local": "registerSummary",
-          "imported": "registerSummary"
-        }
-      ]
-    },
-    {
-      ".from": "./QOL/ItemEditor/main.mjs",
-      ".names": [
-        {
-          "local": "registerItemEditor",
-          "imported": "registerItemEditor"
-        }
-      ]
-    },
-    {
-      ".from": "./QOL/TokenEditor/main.mjs",
-      ".names": [
-        {
-          "local": "registerTokenEditor",
-          "imported": "registerTokenEditor"
-        }
-      ]
-    },
-    {
-      ".from": "./QOL/ActorOptions/main.mjs",
-      ".names": [
-        {
-          "local": "registerActorOptions",
-          "imported": "registerActorOptions"
+          "local": "registerLoadedFeatures",
+          "imported": "registerLoadedFeatures"
         }
       ]
     }

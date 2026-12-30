@@ -1,0 +1,237 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL preset setting windows",
+  ".type": "module",
+  ".description": "Windows that list settings with checkboxes, grouped by package: PresetSave shows default and current values, PresetReview shows current and preset values.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Presets/picker.mjs",
+  ".sourceHash": "14c2f3ec5064a3ef17feb302accf2b4aa24f5b2c0fd53259792a00133d53b044",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./apply.mjs",
+      ".names": [
+        {
+          "local": "applySettings",
+          "imported": "applySettings"
+        },
+        {
+          "local": "clearPending",
+          "imported": "clearPending"
+        },
+        {
+          "local": "settingChanges",
+          "imported": "settingChanges"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "changedSettings",
+          "imported": "changedSettings"
+        },
+        {
+          "local": "createPreset",
+          "imported": "createPreset"
+        }
+      ]
+    },
+    {
+      ".from": "./storage.mjs",
+      ".names": [
+        {
+          "local": "addPreset",
+          "imported": "addPreset"
+        },
+        {
+          "local": "loadPresets",
+          "imported": "loadPresets"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "templates/presets/picker.hbs",
+    "lang/en.json",
+    "styles/merritt-qol.css"
+  ],
+  "LANG": {
+    ".name": "LANG",
+    ".type": "constant",
+    ".description": "Language key prefix.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module"
+  },
+  "SHORT": {
+    ".name": "SHORT",
+    ".type": "constant",
+    ".description": "Longest value text shown.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module"
+  },
+  "LONG": {
+    ".name": "LONG",
+    ".type": "constant",
+    ".description": "Longest value text in a tooltip.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "module"
+  },
+  "packageTitle": {
+    ".name": "packageTitle",
+    ".type": "function",
+    ".description": "Title of Foundry, the system or a module.",
+    ".descriptionSource": "reviewed",
+    ".line": 11,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "namespace",
+        ".type": "string",
+        ".description": "Setting namespace."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Title."
+    }
+  },
+  "cut": {
+    ".name": "cut",
+    ".type": "function",
+    ".description": "Shortens text.",
+    ".descriptionSource": "reviewed",
+    ".line": 17,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "text",
+        ".type": "string",
+        ".description": "Text."
+      },
+      {
+        ".name": "length",
+        ".type": "number",
+        ".description": "Longest length."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Text."
+    }
+  },
+  "valueText": {
+    ".name": "valueText",
+    ".type": "function",
+    ".description": "Text of a value: Yes or No, choice label, text or JSON.",
+    ".descriptionSource": "reviewed",
+    ".line": 21,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "setting",
+        ".type": "SettingConfig",
+        ".description": "Registered setting."
+      },
+      {
+        ".name": "value",
+        ".type": "any",
+        ".description": "Value."
+      }
+    ],
+    ".return": {
+      ".type": "string",
+      ".description": "Text."
+    }
+  },
+  "rowGroups": {
+    ".name": "rowGroups",
+    ".type": "function",
+    ".description": "Rows for the template by package: Foundry, the system, then modules by title.",
+    ".descriptionSource": "reviewed",
+    ".line": 29,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "rows",
+        ".type": "object[]",
+        ".description": "Rows."
+      }
+    ],
+    ".return": {
+      ".type": "object[]",
+      ".description": "Groups."
+    }
+  },
+  "SettingPicker": {
+    ".name": "SettingPicker",
+    ".type": "class",
+    ".description": "Base window: group checkboxes, the chosen rows, and one task at a time with errors shown.",
+    ".descriptionSource": "reviewed",
+    ".line": 60,
+    ".access": "internal",
+    ".members": [
+      "chosenRows",
+      "work"
+    ],
+    ".exported": true
+  },
+  "PresetSave": {
+    ".name": "PresetSave",
+    ".type": "class",
+    ".description": "Names and saves a preset; a used name asks to replace.",
+    ".descriptionSource": "reviewed",
+    ".line": 120,
+    ".access": "internal",
+    ".exported": true,
+    ".members": [
+      "onSubmit"
+    ]
+  },
+  "PresetReview": {
+    ".name": "PresetReview",
+    ".type": "class",
+    ".description": "Applies the ticked settings of a preset. Closing it after the module step forgets the preset.",
+    ".descriptionSource": "reviewed",
+    ".line": 158,
+    ".access": "internal",
+    ".exported": true,
+    ".members": [
+      "title",
+      "onSubmit"
+    ]
+  },
+  "changeSummary": {
+    ".name": "changeSummary",
+    ".type": "function",
+    ".description": "Lines about matching, missing and rejected settings.",
+    ".descriptionSource": "reviewed",
+    ".line": 53,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "changes",
+        ".type": "object",
+        ".description": "Result of settingChanges."
+      }
+    ],
+    ".return": {
+      ".type": "string[]",
+      ".description": "Lines."
+    }
+  }
+}

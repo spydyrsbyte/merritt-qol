@@ -7,6 +7,6 @@
     ".description": "Contracts for the Merritt QOL module.",
     ".type": "project",
     ".contract": "scripts/.contracts/merritt-qol.jsc",
-    ".sourceCount": 42
+    ".sourceCount": 69
   }
 }

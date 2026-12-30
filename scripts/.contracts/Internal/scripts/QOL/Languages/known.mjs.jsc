@@ -1,0 +1,64 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL removed languages",
+  ".type": "module",
+  ".description": "Swaps removed languages for their outcome when pf1 prepares an actor's or item's languages. Documents are not updated: the stored keys stay as they were, and restoring a language or turning the feature off shows them again.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Languages/known.mjs",
+  ".sourceHash": "ca94621eda5c617a78d53b4ae742f83946178544feef343547d099f0c92fee61",
+  ".imports": [
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "OUTCOMES",
+          "imported": "OUTCOMES"
+        }
+      ]
+    }
+  ],
+  "resolveWith": {
+    ".name": "resolveWith",
+    ".type": "function",
+    ".description": "Builds the function that maps a set of known language keys to what they become. Replacements are followed until they reach a language that is not removed.",
+    ".descriptionSource": "reviewed",
+    ".line": 3,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "removed",
+        ".type": "object[]",
+        ".description": "Removed languages."
+      }
+    ],
+    ".return": {
+      ".type": "function",
+      ".description": "Takes an iterable of keys, returns a Set."
+    }
+  },
+  "resolveRemovedLanguages": {
+    ".name": "resolveRemovedLanguages",
+    ".type": "function",
+    ".description": "Does nothing when no language is removed. Otherwise replaces pf1.components.Trait with a subclass that resolves its keys when it is built on pf1.config.languages, and wraps TraitSelector#_initialize so pf1's language picker opens with the resolved languages; saving that picker stores them.",
+    ".descriptionSource": "reviewed",
+    ".line": 15,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "removed",
+        ".type": "object[]",
+        ".description": "Removed languages."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    },
+    ".effects": [
+      "Replaces pf1.components.Trait.",
+      "Wraps pf1.applications.TraitSelector.prototype._initialize."
+    ]
+  }
+}

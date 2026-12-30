@@ -1,0 +1,656 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL language editor",
+  ".type": "module",
+  ".description": "The Languages settings window. The Languages view is a searchable list where each name can be edited or removed, and a Removed section with what each language becomes and who knows it. The Language Packs view saves, uploads, downloads and deletes packs and imports them into the list. The list is a draft until Save, which validates, stores the setting and asks to reload; pack changes are written at once.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Languages/config.mjs",
+  ".sourceHash": "b60eaec36890ce98f13bf0fa94b063385e185e05cd3c90385ddcf74be58fab3b",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "LANGUAGES_SETTING",
+          "imported": "LANGUAGES_SETTING"
+        },
+        {
+          "local": "OUTCOMES",
+          "imported": "OUTCOMES"
+        },
+        {
+          "local": "defaultLanguages",
+          "imported": "defaultLanguages"
+        },
+        {
+          "local": "languageKey",
+          "imported": "languageKey"
+        },
+        {
+          "local": "languageProblems",
+          "imported": "languageProblems"
+        },
+        {
+          "local": "pf1DefaultLanguages",
+          "imported": "pf1DefaultLanguages"
+        },
+        {
+          "local": "removedLanguages",
+          "imported": "removedLanguages"
+        },
+        {
+          "local": "sameName",
+          "imported": "sameName"
+        },
+        {
+          "local": "storedLanguages",
+          "imported": "storedLanguages"
+        }
+      ]
+    },
+    {
+      ".from": "./packs.mjs",
+      ".names": [
+        {
+          "local": "deletePack",
+          "imported": "deletePack"
+        },
+        {
+          "local": "downloadPack",
+          "imported": "downloadPack"
+        },
+        {
+          "local": "loadModulePacks",
+          "imported": "loadModulePacks"
+        },
+        {
+          "local": "loadPacks",
+          "imported": "loadPacks"
+        },
+        {
+          "local": "readPackFile",
+          "imported": "readPackFile"
+        },
+        {
+          "local": "savePacks",
+          "imported": "savePacks"
+        }
+      ]
+    },
+    {
+      ".from": "./speakers.mjs",
+      ".names": [
+        {
+          "local": "languageSpeakers",
+          "imported": "languageSpeakers"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "templates/languages-config.hbs",
+    "lang/en.json",
+    "styles/merritt-qol.css"
+  ],
+  "byName": {
+    ".name": "byName",
+    ".type": "function",
+    ".description": "Sorts by name in the client's language.",
+    ".descriptionSource": "reviewed",
+    ".line": 12,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "a",
+        ".type": "object",
+        ".description": "Language."
+      },
+      {
+        ".name": "b",
+        ".type": "object",
+        ".description": "Language."
+      }
+    ],
+    ".return": {
+      ".type": "number",
+      ".description": "Sort order."
+    }
+  },
+  "LanguageConfig": {
+    ".name": "LanguageConfig",
+    ".type": "class",
+    ".description": "Language editor window. Draft entries hold id, key (null until saved for a new language) and name; removed ones also outcome and replacement (a draft id).",
+    ".descriptionSource": "reviewed",
+    ".line": 16,
+    ".access": "internal",
+    ".exported": true,
+    "#filterRows": {
+      ".name": "#filterRows",
+      ".type": "method",
+      ".description": "Hides rows whose name does not contain the search text. Rows with an empty name stay visible.",
+      ".descriptionSource": "reviewed",
+      ".line": 141,
+      ".access": "internal",
+      ".parameters": [],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "#readForm": {
+      ".name": "#readForm",
+      ".type": "method",
+      ".description": "Copies the name inputs and outcome selects into the draft.",
+      ".descriptionSource": "reviewed",
+      ".line": 149,
+      ".access": "internal",
+      ".parameters": [],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "#result": {
+      ".name": "#result",
+      ".type": "method",
+      ".description": "Builds the setting value, turning replacement ids into keys.",
+      ".descriptionSource": "reviewed",
+      ".line": 328,
+      ".access": "internal",
+      ".parameters": [],
+      ".return": {
+        ".type": "object",
+        ".description": "{base, renamed, added, removed}."
+      }
+    },
+    "_prepareContext": {
+      ".name": "_prepareContext",
+      ".type": "method",
+      ".description": "Adds the view, languages, removed languages split by whether a character knows them, packs (loaded when that view shows) and footer buttons.",
+      ".descriptionSource": "reviewed",
+      ".line": 82,
+      ".access": "internal",
+      ".parameters": [
+        {
+          ".name": "options",
+          ".type": "object",
+          ".description": "Render options."
+        }
+      ],
+      ".return": {
+        ".type": "Promise<object>",
+        ".description": "Context."
+      },
+      ".async": true
+    },
+    "_onRender": {
+      ".name": "_onRender",
+      ".type": "method",
+      ".description": "Wires the search box, pack name Enter key and file chooser, and applies the search.",
+      ".descriptionSource": "reviewed",
+      ".line": 124,
+      ".access": "internal",
+      ".parameters": [
+        {
+          ".name": "context",
+          ".type": "object",
+          ".description": "Render context."
+        },
+        {
+          ".name": "options",
+          ".type": "object",
+          ".description": "Render options."
+        }
+      ],
+      ".return": {
+        ".type": "Promise<void>",
+        ".description": "No return value."
+      },
+      ".async": true
+    },
+    "onAddLanguage": {
+      ".name": "onAddLanguage",
+      ".type": "method",
+      ".description": "Adds an empty row at the top and focuses it.",
+      ".descriptionSource": "reviewed",
+      ".line": 242,
+      ".access": "internal",
+      ".parameters": [],
+      ".return": {
+        ".type": "Promise<void>",
+        ".description": "No return value."
+      },
+      ".async": true
+    },
+    "onRemoveLanguage": {
+      ".name": "onRemoveLanguage",
+      ".type": "method",
+      ".description": "Moves a language to the removed section with the keep outcome; one that has no key yet is dropped.",
+      ".descriptionSource": "reviewed",
+      ".line": 250,
+      ".access": "internal",
+      ".parameters": [
+        {
+          ".name": "event",
+          ".type": "PointerEvent",
+          ".description": "Click event."
+        },
+        {
+          ".name": "target",
+          ".type": "HTMLElement",
+          ".description": "Clicked control."
+        }
+      ],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "onRestoreLanguage": {
+      ".name": "onRestoreLanguage",
+      ".type": "method",
+      ".description": "Moves a removed language back to the list.",
+      ".descriptionSource": "reviewed",
+      ".line": 261,
+      ".access": "internal",
+      ".parameters": [
+        {
+          ".name": "event",
+          ".type": "PointerEvent",
+          ".description": "Click event."
+        },
+        {
+          ".name": "target",
+          ".type": "HTMLElement",
+          ".description": "Clicked control."
+        }
+      ],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "onResetLanguages": {
+      ".name": "onResetLanguages",
+      ".type": "method",
+      ".description": "Returns the draft to the default list and its names. Nothing is stored until Save.",
+      ".descriptionSource": "reviewed",
+      ".line": 271,
+      ".access": "internal",
+      ".parameters": [],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "onSubmit": {
+      ".name": "onSubmit",
+      ".type": "method",
+      ".description": "Shows the problems found, or stores the setting, closes and asks to reload the world.",
+      ".descriptionSource": "reviewed",
+      ".line": 339,
+      ".access": "internal",
+      ".parameters": [],
+      ".return": {
+        ".type": "Promise<void>",
+        ".description": "No return value."
+      },
+      ".async": true,
+      ".calls": [
+        "languageProblems",
+        "game.settings.set",
+        "SettingsConfig.reloadConfirm"
+      ]
+    },
+    "#defaultName": {
+      ".name": "#defaultName",
+      ".type": "method",
+      ".description": "Name of a language in the default list.",
+      ".descriptionSource": "reviewed",
+      ".line": 69,
+      ".access": "internal",
+      ".parameters": [
+        {
+          ".name": "key",
+          ".type": "string",
+          ".description": "Language key."
+        }
+      ],
+      ".return": {
+        ".type": "string|null",
+        ".description": "Name, or null when not in it."
+      }
+    },
+    "#allPacks": {
+      ".name": "#allPacks",
+      ".type": "method",
+      ".description": "pf1's languages, module packs and server packs, in that order.",
+      ".descriptionSource": "reviewed",
+      ".line": 73,
+      ".access": "internal",
+      ".async": true,
+      ".parameters": [],
+      ".return": {
+        ".type": "Promise<object[]>",
+        ".description": "Packs."
+      }
+    },
+    "#keepMissingReplacements": {
+      ".name": "#keepMissingReplacements",
+      ".type": "method",
+      ".description": "Returns removed languages to the keep outcome when the language they change to is not in the list.",
+      ".descriptionSource": "reviewed",
+      ".line": 162,
+      ".access": "internal",
+      ".parameters": [],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "#useDefaults": {
+      ".name": "#useDefaults",
+      ".type": "method",
+      ".description": "Makes a list the default and the whole draft. Languages not in it move to the removed section: one with the same name as a listed language changes to that language, others are kept as custom text, and earlier outcomes stay.",
+      ".descriptionSource": "reviewed",
+      ".line": 169,
+      ".access": "internal",
+      ".parameters": [
+        {
+          ".name": "defaults",
+          ".type": "object[]",
+          ".description": "Languages."
+        },
+        {
+          ".name": "base",
+          ".type": "object|null",
+          ".description": "Default pack, null for pf1."
+        }
+      ],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "#assignKeys": {
+      ".name": "#assignKeys",
+      ".type": "method",
+      ".description": "Gives keys to new languages. One named like a removed language takes back that language's key and leaves the removed section.",
+      ".descriptionSource": "reviewed",
+      ".line": 183,
+      ".access": "internal",
+      ".parameters": [],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "#showProblems": {
+      ".name": "#showProblems",
+      ".type": "method",
+      ".description": "Shows a notification per problem in the draft.",
+      ".descriptionSource": "reviewed",
+      ".line": 194,
+      ".access": "internal",
+      ".parameters": [],
+      ".return": {
+        ".type": "boolean",
+        ".description": "True when there are problems."
+      }
+    },
+    "#work": {
+      ".name": "#work",
+      ".type": "method",
+      ".description": "Runs one pack task at a time and shows its error.",
+      ".descriptionSource": "reviewed",
+      ".line": 200,
+      ".access": "internal",
+      ".async": true,
+      ".parameters": [
+        {
+          ".name": "task",
+          ".type": "function",
+          ".description": "Async task."
+        }
+      ],
+      ".return": {
+        ".type": "Promise<void>",
+        ".description": "No return value."
+      }
+    },
+    "#store": {
+      ".name": "#store",
+      ".type": "method",
+      ".description": "Saves packs, asking first when names are already in use.",
+      ".descriptionSource": "reviewed",
+      ".line": 213,
+      ".access": "internal",
+      ".async": true,
+      ".parameters": [
+        {
+          ".name": "packs",
+          ".type": "object[]",
+          ".description": "Packs."
+        }
+      ],
+      ".return": {
+        ".type": "Promise<void>",
+        ".description": "No return value."
+      }
+    },
+    "#storeUploaded": {
+      ".name": "#storeUploaded",
+      ".type": "method",
+      ".description": "Saves the packs of an uploaded file.",
+      ".descriptionSource": "reviewed",
+      ".line": 228,
+      ".access": "internal",
+      ".async": true,
+      ".parameters": [
+        {
+          ".name": "file",
+          ".type": "File|undefined",
+          ".description": "Chosen file."
+        }
+      ],
+      ".return": {
+        ".type": "Promise<void>",
+        ".description": "No return value."
+      }
+    },
+    "#packOf": {
+      ".name": "#packOf",
+      ".type": "method",
+      ".description": "Pack of the clicked row.",
+      ".descriptionSource": "reviewed",
+      ".line": 232,
+      ".access": "internal",
+      ".parameters": [
+        {
+          ".name": "target",
+          ".type": "HTMLElement",
+          ".description": "Clicked control."
+        }
+      ],
+      ".return": {
+        ".type": "object",
+        ".description": "Pack."
+      }
+    },
+    "onShowView": {
+      ".name": "onShowView",
+      ".type": "method",
+      ".description": "Switches between the views.",
+      ".descriptionSource": "reviewed",
+      ".line": 236,
+      ".access": "internal",
+      ".parameters": [
+        {
+          ".name": "event",
+          ".type": "PointerEvent",
+          ".description": "Click event."
+        },
+        {
+          ".name": "target",
+          ".type": "HTMLElement",
+          ".description": "Clicked control."
+        }
+      ],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "onSavePack": {
+      ".name": "onSavePack",
+      ".type": "method",
+      ".description": "Saves the draft's languages as a pack under the typed name.",
+      ".descriptionSource": "reviewed",
+      ".line": 278,
+      ".access": "internal",
+      ".parameters": [],
+      ".return": {
+        ".type": "Promise<void>|undefined",
+        ".description": "The task."
+      }
+    },
+    "onUploadPack": {
+      ".name": "onUploadPack",
+      ".type": "method",
+      ".description": "Opens the file chooser.",
+      ".descriptionSource": "reviewed",
+      ".line": 288,
+      ".access": "internal",
+      ".parameters": [],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "onUseAsDefault": {
+      ".name": "onUseAsDefault",
+      ".type": "method",
+      ".description": "Makes the pack the draft's default list and shows the Languages view.",
+      ".descriptionSource": "reviewed",
+      ".line": 292,
+      ".access": "internal",
+      ".parameters": [
+        {
+          ".name": "event",
+          ".type": "PointerEvent",
+          ".description": "Click event."
+        },
+        {
+          ".name": "target",
+          ".type": "HTMLElement",
+          ".description": "Clicked control."
+        }
+      ],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "onAddFromPack": {
+      ".name": "onAddFromPack",
+      ".type": "method",
+      ".description": "Adds the pack's languages whose key and name are both absent from the draft, taking them out of the removed section.",
+      ".descriptionSource": "reviewed",
+      ".line": 299,
+      ".access": "internal",
+      ".parameters": [
+        {
+          ".name": "event",
+          ".type": "PointerEvent",
+          ".description": "Click event."
+        },
+        {
+          ".name": "target",
+          ".type": "HTMLElement",
+          ".description": "Clicked control."
+        }
+      ],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "onDownloadPack": {
+      ".name": "onDownloadPack",
+      ".type": "method",
+      ".description": "Downloads the pack.",
+      ".descriptionSource": "reviewed",
+      ".line": 311,
+      ".access": "internal",
+      ".parameters": [
+        {
+          ".name": "event",
+          ".type": "PointerEvent",
+          ".description": "Click event."
+        },
+        {
+          ".name": "target",
+          ".type": "HTMLElement",
+          ".description": "Clicked control."
+        }
+      ],
+      ".return": {
+        ".type": "void",
+        ".description": "No return value."
+      }
+    },
+    "onDeletePack": {
+      ".name": "onDeletePack",
+      ".type": "method",
+      ".description": "Deletes a server pack after asking.",
+      ".descriptionSource": "reviewed",
+      ".line": 315,
+      ".access": "internal",
+      ".async": true,
+      ".parameters": [
+        {
+          ".name": "event",
+          ".type": "PointerEvent",
+          ".description": "Click event."
+        },
+        {
+          ".name": "target",
+          ".type": "HTMLElement",
+          ".description": "Clicked control."
+        }
+      ],
+      ".return": {
+        ".type": "Promise<void>",
+        ".description": "No return value."
+      }
+    }
+  },
+  "LANG": {
+    ".name": "LANG",
+    ".type": "constant",
+    ".description": "Localization prefix.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "VIEWS": {
+    ".name": "VIEWS",
+    ".type": "constant",
+    ".description": "View IDs.",
+    ".descriptionSource": "reviewed",
+    ".line": 10,
+    ".access": "module",
+    ".valueType": "string[]"
+  }
+}

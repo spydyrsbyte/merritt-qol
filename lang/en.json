@@ -5,24 +5,93 @@
     }
   },
   "MERRITT_QOL": {
+    "Features": {
+      "Title": "Features",
+      "Label": "Turn Features On or Off",
+      "Hint": "Choose which Merritt QOL features this world uses. A feature that is off is not loaded, for anyone.",
+      "Disabled": "Features Turned Off",
+      "Needs": "Needs {features}.",
+      "List": {
+        "DamageParts": {
+          "Name": "Untyped Damage",
+          "Hint": "Lets pf1 update old damage entries that have no damage type."
+        },
+        "HealthLog": {
+          "Name": "Health Monitor",
+          "Hint": "Chat notices when a character's health changes."
+        },
+        "Coins": {
+          "Name": "Coins",
+          "Hint": "Your own list of coins. When off, pf1's coins are used."
+        },
+        "Languages": {
+          "Name": "Languages",
+          "Hint": "Your own list of languages. When off, pf1's languages are used."
+        },
+        "Scripts": {
+          "Name": "Feature Scripts",
+          "Hint": "Extra moments when an item's scripts run: attacks, damage, checks, turns and combat. When off, those scripts do not run."
+        },
+        "Picks": {
+          "Name": "Picks",
+          "Hint": "Choices listed under the feature that gives them."
+        },
+        "ActorOptions": {
+          "Name": "Actor Option Tabs",
+          "Hint": "The gear tab on actor sheets in edit mode, which holds the tabs below and any that other modules add."
+        },
+        "CharacterSetup": {
+          "Name": "Character Setup",
+          "Hint": "Gear tab with links to a character's setup options."
+        },
+        "Summary": {
+          "Name": "Summary",
+          "Hint": "Gear tab that rates a character's numbers and wealth for their level."
+        },
+        "ItemEditor": {
+          "Name": "Item Editor",
+          "Hint": "Gear tab that lists every item for quick renaming."
+        },
+        "TokenEditor": {
+          "Name": "Token Editor",
+          "Hint": "Gear tab for the prototype token, several tokens per actor, and switching between them on the Token HUD or by hotkey."
+        },
+        "Presets": {
+          "Name": "Setup Presets",
+          "Hint": "Save how a world is set up and load it into another."
+        },
+        "Personal": {
+          "Name": "Personal Settings",
+          "Hint": "Save your own settings to a file, and give new players starting settings."
+        },
+        "PointerAssist": {
+          "Name": "Pointer Assist",
+          "Hint": "Hotkeys to ping a place or pull everyone's view to it."
+        },
+        "HybridSheet": {
+          "Name": "Hybrid Sheets",
+          "Hint": "Lets each player choose a sheet mode that is Play and Edit at once."
+        }
+      }
+    },
     "Logging": {
-      "Title": "Logging",
-      "Label": "Configure Logging",
-      "Hint": "Chat logging of game events."
+      "Title": "Health Monitor",
+      "Label": "Configure Health Monitor",
+      "Hint": "Post a chat notice when a character's health changes, and choose who sees it."
     },
     "HealthLog": {
-      "Title": "Health Logging",
       "Detail": {
-        "Label": "Health Logging",
-        "Hint": "Posts a chat message when an actor's hit points, temporary hit points or nonlethal damage change. Summary shows the net change; Detailed also lists each pool.",
+        "Label": "Health Monitor",
+        "Hint": "Off turns the monitor off. Otherwise it posts a chat message when an actor's hit points, temporary hit points or nonlethal damage change. Summary shows the net change; Detailed also lists each pool.",
         "off": "Off",
         "summary": "Summary",
         "detailed": "Detailed"
       },
       "Audience": {
         "Label": "Shown To",
-        "Hint": "Who sees health log messages.",
+        "Hint": "Who sees health notices. Hidden NPCs: everyone sees a notice when at least one player has Limited or better permission on the character; otherwise only GMs see it.",
         "everyone": "Everyone",
+        "hiddenNpcs": "Hidden NPCs",
         "owners": "GM and the actor's owners",
         "gm": "GM only"
       },
@@ -43,11 +112,11 @@
       },
       "TextColor": {
         "Label": "Text Colour",
-        "Hint": "Colour of the text in health log messages."
+        "Hint": "Colour of the text in health notices."
       },
       "Font": {
         "Label": "Font",
-        "Hint": "Font of health log messages.",
+        "Hint": "Font of health notices.",
         "Default": "Chat default"
       },
       "FontSize": {
@@ -56,11 +125,11 @@
       },
       "Bold": {
         "Label": "Bold",
-        "Hint": "Show health log messages in bold."
+        "Hint": "Show health notices in bold."
       },
       "Italic": {
         "Label": "Italic",
-        "Hint": "Show health log messages in italics."
+        "Hint": "Show health notices in italics."
       },
       "Pools": {
         "hp": "HP",
@@ -110,6 +179,55 @@
         "Title": "Convert Removed Coins",
         "Content": "These hold removed coins ({coins}). Their coins will be converted into the remaining coins at their worth. {count} affected:",
         "Locked": "Unlock these compendiums before removing coins they hold: {packs}"
+      }
+    },
+    "Languages": {
+      "Title": "Languages",
+      "Label": "Edit Languages",
+      "Hint": "Rename, add and remove the languages characters can know, and keep lists of them in language packs.",
+      "Search": "Search languages",
+      "Name": "Language name",
+      "Add": "Add Language",
+      "Remove": "Remove",
+      "Removed": "Removed Languages",
+      "RemovedHint": "These characters know a language that is no longer listed. Choose what happens to each language.",
+      "Restore": "Put back",
+      "Reset": "Reset to Default",
+      "Outcome": {
+        "Keep": "Keep it as custom text",
+        "Forget": "Drop it",
+        "Replace": "Change to {name}"
+      },
+      "Problems": {
+        "Name": "Every language needs a name.",
+        "Duplicate": "\"{name}\" is listed more than once."
+      },
+      "Default": "Default list: {name}",
+      "NobodyKnows": "Known by no character ({count})",
+      "Views": {
+        "list": "Languages",
+        "packs": "Language Packs"
+      },
+      "Packs": {
+        "Pf1": "pf1 Languages",
+        "Count": "{count} languages",
+        "Name": "New pack name",
+        "Save": "Save as Pack",
+        "Upload": "Upload",
+        "Use": "Use as Default",
+        "UseHint": "Replaces the list with this pack. Languages that are not in it are removed.",
+        "Add": "Add Missing",
+        "AddHint": "Adds the languages from this pack that are not in the list.",
+        "Added": "{count} languages added.",
+        "Download": "Download",
+        "Delete": "Delete Pack",
+        "DeleteText": "Delete the language pack {name}? Worlds that already use it keep their languages.",
+        "Replace": "Replace Pack",
+        "ReplaceText": "Replace what is saved in {names}?",
+        "NeedsName": "Name the pack first.",
+        "Empty": "There are no languages to save.",
+        "NotSaved": "The language packs were not saved.",
+        "NotPacks": "{file} does not hold language packs."
       }
     },
     "Scripts": {
@@ -225,9 +343,124 @@
       "Label": "Character Setup",
       "NoManeuvers": "No Combat Maneuvers"
     },
+    "Presets": {
+      "Title": "Setup Presets",
+      "Open": "Open Presets",
+      "Hint": "Save how this world is set up and load it into other worlds on this server: modules, settings, role permissions and compendium folders. Users are not included.",
+      "Name": "Preset name",
+      "Save": "Save This Setup",
+      "SaveButton": "Save Preset",
+      "SaveSummary": "Saves the {count} modules that are on, and the ticked settings. These are the settings changed from their default.",
+      "Replace": "Replace Preset",
+      "ReplaceText": "A preset with this name exists. Replace it?",
+      "Import": "Import",
+      "Imported": "Added to the preset list: {names}",
+      "Export": "Export",
+      "Load": "Load",
+      "LoadTitle": "Load Preset: {name}",
+      "Delete": "Delete Preset",
+      "DeleteText": "Delete {name}?",
+      "None": "No presets yet.",
+      "Details": "{world}, {date}: {modules} modules, {settings} settings",
+      "Setting": "Setting",
+      "Default": "Default",
+      "Now": "Now",
+      "InPreset": "Preset",
+      "Apply": "Apply and Reload",
+      "Nothing": "No settings to change.",
+      "ModulesText": "The world reloads after the modules change. You then choose the settings.",
+      "ChangeModules": "Change Modules and Reload",
+      "TurnOn": "Turn on",
+      "TurnOff": "Turn off",
+      "FeaturesOn": "Turn on in Merritt QOL",
+      "FeaturesOff": "Turn off in Merritt QOL",
+      "NotInstalled": "Not installed, skipped",
+      "MissingModules": "Not installed, skipped: {modules}",
+      "Same": "Settings that already match: {count}",
+      "MissingSettings": "Skipped, no such setting in this world: {keys}",
+      "InvalidSettings": "Skipped, value no longer allowed: {keys}",
+      "BackupName": "Backup of {world} before {preset}, {date}",
+      "NotSaved": "The presets file could not be saved.",
+      "NotAPreset": "{file} is not a preset file.",
+      "Note": {
+        "secret": "May hold a password. Anyone who can reach this server can read the presets file.",
+        "internal": "Looks like the module's own record keeping.",
+        "document": "Points at something in the world it was saved from.",
+        "own": "Each person usually sets this for their own computer or taste."
+      }
+    },
+    "Personal": {
+      "Title": "Personal Settings",
+      "Open": "Open Personal Settings",
+      "Hint": "Save your own settings, including hotkeys, to a file and load them again in any world or on another computer.",
+      "FileText": "Your own settings: hotkeys, volumes, interface and other choices that affect you alone.",
+      "SaveFile": "Save to File",
+      "LoadFile": "Load from File",
+      "WorldTitle": "New Players",
+      "WorldText": "Settings a player starts with the first time they join this world. They are applied once. After that every choice is the player's own.",
+      "WorldNone": "New players start with Foundry's defaults.",
+      "WorldCount": "New players start with {count} settings.",
+      "SetWorld": "Choose Settings",
+      "ClearWorld": "Clear",
+      "SaveFileButton": "Save File",
+      "SetWorldButton": "Use for New Players",
+      "SaveSummary": "These are your settings that differ from their default. Settings at their default are saved too, so loading the file returns them.",
+      "SetWorldSummary": "These are your own settings that differ from their default. New players start with the ticked ones as you have them now.",
+      "WorldSaved": "New players will start with {count} settings.",
+      "NotAFile": "{file} is not a personal settings file.",
+      "Applied": "This world's starting settings were applied. You can change any of them."
+    },
+    "HybridSheet": {
+      "Title": "Hybrid Sheets",
+      "Label": "Configure Hybrid Sheets",
+      "Hint": "Use Play and Edit at the same time on actor sheets. This is your own setting; each player chooses for themselves.",
+      "Mode": "Hybrid",
+      "ModeHint": "In Hybrid Mode<br>Click to swap to play mode.",
+      "EditHint": "In Edit Mode<br>Click to swap to hybrid mode.",
+      "Choice": {
+        "Label": "Hybrid Mode",
+        "Hint": "In Hybrid you can roll, use and edit without switching. For numbers that only Edit can change, such as ability scores and skill ranks, click to roll and right-click to edit.",
+        "off": "Off: Play and Edit only",
+        "always": "Always: every sheet is Hybrid",
+        "selectable": "Selectable: Hybrid is a third mode"
+      }
+    },
+    "PointerAssist": {
+      "Title": "Pointer Assist",
+      "Label": "Configure Pointer Assist",
+      "Hint": "Choose who can ping the map or pull everyone's view with a hotkey. Set the keys in Configure Controls.",
+      "NotAllowed": "Your role is not allowed to do this in this world.",
+      "Ping": {
+        "Role": "Who Can Ping",
+        "RoleHint": "Lowest role that can use the Ping at Pointer hotkey.",
+        "Hotkey": "Ping at Pointer",
+        "HotkeyHint": "Shows everyone on the scene the place under your pointer."
+      },
+      "Pull": {
+        "Role": "Who Can Pull Views",
+        "RoleHint": "Lowest role that can use the Pull Views to Pointer hotkey.",
+        "Hotkey": "Pull Views to Pointer",
+        "HotkeyHint": "Moves the view of everyone on the scene to the place under your pointer, at your zoom."
+      }
+    },
     "TokenEditor": {
       "Label": "Prototype Token Setup",
-      "FullConfig": "Full Token Configuration"
+      "FullConfig": "Full Token Configuration",
+      "Looks": {
+        "Label": "Tokens",
+        "Name": "Name",
+        "Switch": "Switch token",
+        "Add": "Add token",
+        "AddHint": "Adds a row with the token's current image, size and scale.",
+        "Image": "Image",
+        "Width": "Width",
+        "Height": "Height",
+        "Rename": "Rename",
+        "RenameHint": "Also gives the token this row's name. The token's own name returns when you switch to a row without this.",
+        "AutoSize": "Set by the size of the creature. Turn on Static Size in the full token configuration to change it.",
+        "Hotkey": "Switch to Next Token",
+        "HotkeyHint": "Switches each selected token to the next one on its actor's list."
+      }
     },
     "Archetypes": {
       "Many": "Archetypes",

@@ -1,0 +1,354 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL preset loading",
+  ".type": "module",
+  ".description": "Loads a preset in two steps, because a module's settings exist only while it is on: the module list and a reload, then the settings and a reload. All settings are written in one batch, because changing some settings reloads the page at once. A backup preset is saved before the first change.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Presets/apply.mjs",
+  ".sourceHash": "73e3c4019ef441fb4edeb88474cc91b8a714713f165429a2a721c985e0bb6901",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "../Features/list.mjs",
+      ".names": [
+        {
+          "local": "DISABLED_FEATURES",
+          "imported": "DISABLED_FEATURES"
+        },
+        {
+          "local": "FEATURES",
+          "imported": "FEATURES"
+        }
+      ]
+    },
+    {
+      ".from": "../Features/config.mjs",
+      ".names": [
+        {
+          "local": "featureName",
+          "imported": "featureName"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "COMPENDIUMS",
+          "imported": "COMPENDIUMS"
+        },
+        {
+          "local": "MODULES",
+          "imported": "MODULES"
+        },
+        {
+          "local": "PENDING_SETTING",
+          "imported": "PENDING_SETTING"
+        },
+        {
+          "local": "backupPreset",
+          "imported": "backupPreset"
+        },
+        {
+          "local": "canStore",
+          "imported": "canStore"
+        },
+        {
+          "local": "currentValue",
+          "imported": "currentValue"
+        },
+        {
+          "local": "sameValue",
+          "imported": "sameValue"
+        },
+        {
+          "local": "settingDocument",
+          "imported": "settingDocument"
+        },
+        {
+          "local": "toStored",
+          "imported": "toStored"
+        }
+      ]
+    },
+    {
+      ".from": "./storage.mjs",
+      ".names": [
+        {
+          "local": "addPreset",
+          "imported": "addPreset"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/Presets/data.mjs",
+    "scripts/QOL/Presets/storage.mjs"
+  ],
+  "requiredModules": {
+    ".name": "requiredModules",
+    ".type": "function",
+    ".description": "Modules the world or system requires.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "module",
+    ".parameters": [],
+    ".return": {
+      ".type": "string[]",
+      ".description": "Module IDs."
+    }
+  },
+  "moduleChanges": {
+    ".name": "moduleChanges",
+    ".type": "function",
+    ".description": "Compares the preset's modules with the active ones. Merritt QOL and required modules stay on.",
+    ".descriptionSource": "reviewed",
+    ".line": 21,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "preset",
+        ".type": "object",
+        ".description": "Preset."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "{ wanted, on, off, missing }."
+    }
+  },
+  "reloadWorld": {
+    ".name": "reloadWorld",
+    ".type": "function",
+    ".description": "Reloads every connected client.",
+    ".descriptionSource": "reviewed",
+    ".line": 33,
+    ".access": "module",
+    ".effects": [
+      "Reloads the page for everyone."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "applyModules": {
+    ".name": "applyModules",
+    ".type": "function",
+    ".description": "Saves a backup, remembers the preset, sets the module list and reloads.",
+    ".descriptionSource": "reviewed",
+    ".line": 38,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Changes settings, uploads the presets file, reloads.",
+      "Writes the turned-off Merritt QOL features."
+    ],
+    ".parameters": [
+      {
+        ".name": "preset",
+        ".type": "object",
+        ".description": "Preset."
+      },
+      {
+        ".name": "changes",
+        ".type": "object",
+        ".description": "Result of moduleChanges: wanted module IDs and features to turn off."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves before the reload."
+    }
+  },
+  "settingChanges": {
+    ".name": "settingChanges",
+    ".type": "function",
+    ".description": "Compares the preset's settings with the world's.",
+    ".descriptionSource": "reviewed",
+    ".line": 46,
+    ".access": "internal",
+    ".exported": true,
+    ".parameters": [
+      {
+        ".name": "preset",
+        ".type": "object",
+        ".description": "Preset."
+      },
+      {
+        ".name": "scopes",
+        ".type": "string[]",
+        ".description": "Setting scopes; setup presets' by default."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "{ rows, same, missing, invalid }."
+    }
+  },
+  "matchFolders": {
+    ".name": "matchFolders",
+    ".type": "function",
+    ".description": "Finds the preset's compendium folders by name and parent and creates the missing ones.",
+    ".descriptionSource": "reviewed",
+    ".line": 68,
+    ".access": "module",
+    ".effects": [
+      "Creates folders."
+    ],
+    ".parameters": [
+      {
+        ".name": "stored",
+        ".type": "object[]",
+        ".description": "Stored folders."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<Map>",
+      ".description": "World folder IDs by stored ID."
+    }
+  },
+  "compendiumValue": {
+    ".name": "compendiumValue",
+    ".type": "function",
+    ".description": "Compendium configuration with this world's folder IDs, added to the current one.",
+    ".descriptionSource": "reviewed",
+    ".line": 85,
+    ".access": "module",
+    ".effects": [
+      "Creates folders."
+    ],
+    ".parameters": [
+      {
+        ".name": "preset",
+        ".type": "object",
+        ".description": "Preset."
+      },
+      {
+        ".name": "setting",
+        ".type": "SettingConfig",
+        ".description": "Registered setting."
+      },
+      {
+        ".name": "value",
+        ".type": "any",
+        ".description": "Value."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<object>",
+      ".description": "Value."
+    }
+  },
+  "applySettings": {
+    ".name": "applySettings",
+    ".type": "function",
+    ".description": "Writes the chosen settings in one batch, clears the remembered preset and reloads.",
+    ".descriptionSource": "reviewed",
+    ".line": 91,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Changes settings, may upload the presets file, reloads."
+    ],
+    ".parameters": [
+      {
+        ".name": "preset",
+        ".type": "object",
+        ".description": "Preset."
+      },
+      {
+        ".name": "chosen",
+        ".type": "object[]",
+        ".description": "Rows."
+      },
+      {
+        ".name": "backup",
+        ".type": "boolean",
+        ".description": "Whether to save a backup first."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves before the reload."
+    }
+  },
+  "clearPending": {
+    ".name": "clearPending",
+    ".type": "function",
+    ".description": "Forgets the remembered preset.",
+    ".descriptionSource": "reviewed",
+    ".line": 124,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Changes a setting."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "Promise<any>",
+      ".description": "Resolves when saved."
+    }
+  },
+  "storeSettings": {
+    ".name": "storeSettings",
+    ".type": "function",
+    ".description": "Writes settings of any scope: browser settings directly, the others in one batch. The caller reloads.",
+    ".descriptionSource": "reviewed",
+    ".line": 102,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Changes settings."
+    ],
+    ".parameters": [
+      {
+        ".name": "values",
+        ".type": "object[]",
+        ".description": "{ setting, value } rows."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when saved."
+    }
+  },
+  "OWN_FEATURE": {
+    ".name": "OWN_FEATURE",
+    ".type": "constant",
+    ".description": "Setup Presets' own feature ID. It stays on while a preset loads, because it continues the load after the reload.",
+    ".descriptionSource": "reviewed",
+    ".line": 7,
+    ".access": "module"
+  },
+  "featureChanges": {
+    ".name": "featureChanges",
+    ".type": "function",
+    ".description": "Compares the preset's turned-off Merritt QOL features with this world's. A preset without that setting leaves the features as they are.",
+    ".descriptionSource": "reviewed",
+    ".line": 13,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "preset",
+        ".type": "object",
+        ".description": "Preset."
+      }
+    ],
+    ".return": {
+      ".type": "object",
+      ".description": "The features to turn off, and the names of those that go on and off."
+    }
+  }
+}

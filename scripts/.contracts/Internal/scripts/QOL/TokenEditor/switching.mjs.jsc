@@ -1,0 +1,176 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL token switching",
+  ".type": "module",
+  ".description": "Token HUD palette with the actor's token list, and the unbound Switch to Next Token hotkey for the selected tokens. Both are for owners. The palette is added synchronously because Foundry restores the open palette right after render.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/TokenEditor/switching.mjs",
+  ".sourceHash": "271bb49d1c766ebbba76add9393520534d38d9e052477d8f690f9b0e5ce21a3b",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "../Hotkeys/registry.mjs",
+      ".names": [
+        {
+          "local": "registerHotkey",
+          "imported": "registerHotkey"
+        }
+      ]
+    },
+    {
+      ".from": "./looks.mjs",
+      ".names": [
+        {
+          "local": "activeLook",
+          "imported": "activeLook"
+        },
+        {
+          "local": "looksOf",
+          "imported": "looksOf"
+        },
+        {
+          "local": "switchToken",
+          "imported": "switchToken"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "scripts/QOL/TokenEditor/looks.mjs",
+    "scripts/QOL/Hotkeys/registry.mjs",
+    "lang/en.json",
+    "styles/merritt-qol.css"
+  ],
+  "PALETTE": {
+    ".name": "PALETTE",
+    ".type": "constant",
+    ".description": "Palette ID.",
+    ".descriptionSource": "reviewed",
+    ".line": 5,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "LABEL": {
+    ".name": "LABEL",
+    ".type": "constant",
+    ".description": "Language key of the HUD button.",
+    ".descriptionSource": "reviewed",
+    ".line": 6,
+    ".access": "module",
+    ".valueType": "string"
+  },
+  "lookButton": {
+    ".name": "lookButton",
+    ".type": "function",
+    ".description": "Image or video that switches the HUD's token.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "app",
+        ".type": "TokenHUD",
+        ".description": "Token HUD."
+      },
+      {
+        ".name": "look",
+        ".type": "object",
+        ".description": "Row of the token list."
+      },
+      {
+        ".name": "active",
+        ".type": "boolean",
+        ".description": "Whether the row is in use."
+      }
+    ],
+    ".return": {
+      ".type": "HTMLElement",
+      ".description": "Element."
+    }
+  },
+  "addPalette": {
+    ".name": "addPalette",
+    ".type": "function",
+    ".description": "renderTokenHUD handler: adds the button and palette when the list has rows.",
+    ".descriptionSource": "reviewed",
+    ".line": 25,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "app",
+        ".type": "TokenHUD",
+        ".description": "Token HUD."
+      },
+      {
+        ".name": "element",
+        ".type": "HTMLElement",
+        ".description": "HUD element."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  },
+  "nextLook": {
+    ".name": "nextLook",
+    ".type": "function",
+    ".description": "Row after the one in use.",
+    ".descriptionSource": "reviewed",
+    ".line": 45,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "token",
+        ".type": "TokenDocument",
+        ".description": "Token."
+      }
+    ],
+    ".return": {
+      ".type": "object|null",
+      ".description": "{ token, look }, or null for an empty list."
+    }
+  },
+  "switchSelected": {
+    ".name": "switchSelected",
+    ".type": "function",
+    ".description": "Switches each selected token to its next row, once per actor.",
+    ".descriptionSource": "reviewed",
+    ".line": 52,
+    ".access": "module",
+    ".effects": [
+      "Updates actors and tokens."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "boolean",
+      ".description": "Whether a token had a list."
+    }
+  },
+  "registerSwitching": {
+    ".name": "registerSwitching",
+    ".type": "function",
+    ".description": "Registers the HUD hook and the hotkey.",
+    ".descriptionSource": "reviewed",
+    ".line": 60,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Registers a hook and a keybinding."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

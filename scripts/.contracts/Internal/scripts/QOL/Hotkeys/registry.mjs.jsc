@@ -1,0 +1,47 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL hotkeys",
+  ".type": "module",
+  ".description": "Shared registration of the module's hotkeys. Users assign keys in Foundry's Configure Controls window.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Hotkeys/registry.mjs",
+  ".sourceHash": "62a28027d7a139e75e700d117cee5a0c1a4982e60616c161d11adf589e053781",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "lang/en.json"
+  ],
+  "registerHotkey": {
+    ".name": "registerHotkey",
+    ".type": "function",
+    ".description": "Registers a keybinding under merritt-qol; without keys it starts unbound. Must run during init.",
+    ".descriptionSource": "reviewed",
+    ".line": 3,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Registers a keybinding."
+    ],
+    ".parameters": [
+      {
+        ".name": "hotkey",
+        ".type": "object",
+        ".description": "{ id, label, hint, onDown, keys, restricted }."
+      }
+    ],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

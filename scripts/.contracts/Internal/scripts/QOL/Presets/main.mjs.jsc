@@ -1,0 +1,197 @@
+{
+  ".schemaVersion": 1,
+  ".name": "QOL setup presets",
+  ".type": "module",
+  ".description": "Setup Presets menu for GMs: save, load, export, import and delete presets. Continues a load after the module reload, for the user who started it.",
+  ".descriptionSource": "reviewed",
+  ".language": "JavaScript",
+  ".source": "scripts/QOL/Presets/main.mjs",
+  ".sourceHash": "6b0dc22ed2d025656a1149afbbd3f509bdb376b907d4b1747af18ae7f5bf86d1",
+  ".imports": [
+    {
+      ".from": "../settings.mjs",
+      ".names": [
+        {
+          "local": "MODULE_ID",
+          "imported": "MODULE_ID"
+        }
+      ]
+    },
+    {
+      ".from": "./apply.mjs",
+      ".names": [
+        {
+          "local": "applyModules",
+          "imported": "applyModules"
+        },
+        {
+          "local": "clearPending",
+          "imported": "clearPending"
+        },
+        {
+          "local": "moduleChanges",
+          "imported": "moduleChanges"
+        }
+      ]
+    },
+    {
+      ".from": "./data.mjs",
+      ".names": [
+        {
+          "local": "PENDING_SETTING",
+          "imported": "PENDING_SETTING"
+        }
+      ]
+    },
+    {
+      ".from": "./picker.mjs",
+      ".names": [
+        {
+          "local": "PresetReview",
+          "imported": "PresetReview"
+        },
+        {
+          "local": "PresetSave",
+          "imported": "PresetSave"
+        }
+      ]
+    },
+    {
+      ".from": "./storage.mjs",
+      ".names": [
+        {
+          "local": "deletePreset",
+          "imported": "deletePreset"
+        },
+        {
+          "local": "exportPreset",
+          "imported": "exportPreset"
+        },
+        {
+          "local": "importPresets",
+          "imported": "importPresets"
+        },
+        {
+          "local": "loadPresets",
+          "imported": "loadPresets"
+        }
+      ]
+    }
+  ],
+  ".relatedSources": [
+    "templates/presets/list.hbs",
+    "templates/presets/modules.hbs",
+    "lang/en.json",
+    "styles/merritt-qol.css"
+  ],
+  "LANG": {
+    ".name": "LANG",
+    ".type": "constant",
+    ".description": "Language key prefix.",
+    ".descriptionSource": "reviewed",
+    ".line": 8,
+    ".access": "module"
+  },
+  "MENU": {
+    ".name": "MENU",
+    ".type": "constant",
+    ".description": "Settings menu key.",
+    ".descriptionSource": "reviewed",
+    ".line": 9,
+    ".access": "module"
+  },
+  "MODULES_TEMPLATE": {
+    ".name": "MODULES_TEMPLATE",
+    ".type": "constant",
+    ".description": "Template of the module confirmation.",
+    ".descriptionSource": "reviewed",
+    ".line": 10,
+    ".access": "module"
+  },
+  "attempt": {
+    ".name": "attempt",
+    ".type": "function",
+    ".description": "Runs a task and shows its error.",
+    ".descriptionSource": "reviewed",
+    ".line": 12,
+    ".access": "module",
+    ".parameters": [
+      {
+        ".name": "task",
+        ".type": "Function",
+        ".description": "Task."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<any>",
+      ".description": "Result, or null after an error."
+    }
+  },
+  "startPreset": {
+    ".name": "startPreset",
+    ".type": "function",
+    ".description": "Confirms the module changes, or opens the settings review when there are none.",
+    ".descriptionSource": "reviewed",
+    ".line": 22,
+    ".access": "module",
+    ".effects": [
+      "May change modules and reload."
+    ],
+    ".parameters": [
+      {
+        ".name": "preset",
+        ".type": "object",
+        ".description": "Preset."
+      }
+    ],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when started."
+    }
+  },
+  "PresetList": {
+    ".name": "PresetList",
+    ".type": "class",
+    ".description": "Preset list window.",
+    ".descriptionSource": "reviewed",
+    ".line": 40,
+    ".access": "module",
+    ".members": [
+      "onSave",
+      "onImport",
+      "onLoad",
+      "onExport",
+      "onDelete"
+    ]
+  },
+  "resumePreset": {
+    ".name": "resumePreset",
+    ".type": "function",
+    ".description": "Opens the settings review of the remembered preset.",
+    ".descriptionSource": "reviewed",
+    ".line": 121,
+    ".access": "module",
+    ".parameters": [],
+    ".return": {
+      ".type": "Promise<void>",
+      ".description": "Resolves when open."
+    }
+  },
+  "registerPresets": {
+    ".name": "registerPresets",
+    ".type": "function",
+    ".description": "Registers the setting, the menu and the ready hook.",
+    ".descriptionSource": "reviewed",
+    ".line": 129,
+    ".access": "internal",
+    ".exported": true,
+    ".effects": [
+      "Registers a setting, a menu and a hook."
+    ],
+    ".parameters": [],
+    ".return": {
+      ".type": "void",
+      ".description": "No return value."
+    }
+  }
+}

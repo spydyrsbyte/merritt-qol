@@ -1,0 +1,11 @@
+<section class="merritt-qol-features scrollable">
+  {{#each features}}
+  <div class="form-group">
+    <label for="{{@root.rootId}}-{{id}}">{{name}}</label>
+    <div class="form-fields">
+      <input type="checkbox" id="{{@root.rootId}}-{{id}}" data-feature="{{id}}" {{checked on}}>
+    </div>
+    <p class="hint">{{localize hint}}{{#if needs}} {{needs}}{{/if}}</p>
+  </div>
+  {{/each}}
+</section>

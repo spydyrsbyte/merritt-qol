@@ -295,7 +295,6 @@
     ".descriptionSource": "reviewed",
     ".line": 65,
     ".access": "internal",
-    ".exported": true,
     ".parameters": [],
     ".return": {
       ".type": "class",
@@ -305,7 +304,8 @@
       "pf1.models.item.utils.level.addItems",
       "pf1.models.item.utils.level.removeItems",
       "uniformUuid"
-    ]
+    ],
+    ".exported": true
   },
   "replacedFeaturesOf": {
     ".name": "replacedFeaturesOf",
